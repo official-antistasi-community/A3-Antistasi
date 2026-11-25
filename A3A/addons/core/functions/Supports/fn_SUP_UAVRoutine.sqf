@@ -17,11 +17,9 @@ FIX_LINE_NUMBERS()
 
 params ["_suppData", "_resPool", "_airport", "_planeType", "_sleepTime", "_reveal"];
 _suppData params ["_supportName", "_side", "_suppType", "_suppCenter", "_suppRadius", "_suppTarget"];
-// Doesn't actually process targets at the moment, it's just a dummy
 
 //Sleep to simulate preparation time
 sleep _sleepTime;
-
 private _spawnPos = markerPos _airport vectorAdd [0,0,300];
 private _uav = createVehicle [_planeType, _spawnPos, [], 0, "FLY"];
 [_side, _uav] call A3A_fnc_createVehicleCrew;
@@ -33,17 +31,24 @@ private _groupVeh = group driver _uav;
 _groupVeh setCombatMode "WHITE";                         // Don't fire, just in case they have some OP shit, but allow search movement
 private _wp = _groupVeh addWayPoint [_suppCenter, 0];
 _wp setWaypointBehaviour "AWARE";
-_wp setWaypointType "SAD";
+_wp setWaypointType "LOITER";
+_wp setWaypointLoiterType "CIRCLE_L";
+_wp setWaypointSpeed "NORMAL";
+_wp setWaypointLoiterRadius 600;
 _groupVeh setCurrentWaypoint _wp;
-_uav flyInHeight 500;
+_uav flyInHeight 400;           // maybe not necessary if we lock the waypoint
 _groupVeh lockWP true;          // prevent exiting the SAD waypoint
 
-// do we just run for 20mins and then RTB?
-private _timeout = time + 1200;
-private _enemySide = [Invaders, Occupants] select (_side == Invaders);
+private _timeout = time + 600; //10 min seems fair enough
+private _enemySide = [Occupants, Invaders] select (_side == Invaders);
+
 while {time < _timeout && canMove _uav} do
 {
-    waitUntil { sleep 5; _uav distance2d _suppCenter < 500 };
+    waitUntil { sleep 5; _uav distance2d _suppCenter < 1200 || !alive _uav};
+    // check if launcher/crew are intact
+    if !(canFire _uav and gunner _uav call A3A_fnc_canFight || alive _uav) exitWith {
+        Info_1("%1 has been destroyed or disabled, aborting routine", _supportName);
+    };
 
     private _area = [_suppCenter, 1000, 1000, 0, false];         // inArea still needs long defaults in 2.18
     private _friendGroups = groups _side select {local _x} select {leader _x inArea _area};
@@ -63,9 +68,13 @@ while {time < _timeout && canMove _uav} do
         //{ [_group, [_x, 2]] remoteExec ["reveal", leader _group] } forEach _spottedEnemies;
     } forEach _friendGroups;
 
-    sleep 60;
-};
+    // check if we're past the active time/missiles
+    if (time > _timeout) exitWith {
+        Info_1("%1 has timed out, aborting", _supportName);
+    };
 
+    sleep 10;
+};
 
 _suppData set [4, 0];           // Set activesupport radius to zero, prevents adding further targets
 
