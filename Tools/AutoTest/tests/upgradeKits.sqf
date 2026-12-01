@@ -108,15 +108,26 @@ ASSERT_EQ(_refundStranger, -1, "non-member return refused");
 ASSERT(_crate in A3A_upgradeKits, "refused return keeps the crate");
 ASSERT_EQ(call _funds, _before, "refused return pays nothing");
 
-private _refund = [_crate, _member] call A3A_fnc_upgradeKitReturn;
+// Refund and measurement in one unscheduled block: a background money update cannot land between them
+private _refund = 0;
+private _gain = 0;
+isNil {
+    _before = call _funds;
+    _refund = [_crate, _member] call A3A_fnc_upgradeKitReturn;
+    _gain = (call _funds) - _before;
+};
 ASSERT_EQ(_refund, _price, "return refunds the price paid");
-ASSERT_EQ((call _funds) - _before, _price, "refund reaches faction funds");
+ASSERT_EQ(_gain, _price, "refund reaches faction funds");
 ASSERT(isNull _crate or {!(_crate in A3A_upgradeKits)}, "returned crate is gone");
 
-_before = call _funds;
-private _refundOld = [_oldCrate, _member] call A3A_fnc_upgradeKitReturn;
+private _refundOld = 0;
+isNil {
+    _before = call _funds;
+    _refundOld = [_oldCrate, _member] call A3A_fnc_upgradeKitReturn;
+    _gain = (call _funds) - _before;
+};
 ASSERT_EQ(_refundOld, 1234, "older save kit refunds its own price paid");
-ASSERT_EQ((call _funds) - _before, 1234, "older save kit refund reaches faction funds");
+ASSERT_EQ(_gain, 1234, "older save kit refund reaches faction funds");
 
 // Membership off: everyone may buy
 membershipEnabled = false;
