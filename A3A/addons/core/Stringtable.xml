@@ -17064,37 +17064,7 @@
         <Original>%1 is at level %2, the highest level available for now.</Original>
       </Key>
       <Key ID="STR_A3A_fn_siteUpgrades_wrongLevel">
-        <Original>%1 is at level %2, only a level %3 kit fits it.</Original>
-      </Key>
-      <Key ID="STR_A3A_fn_siteUpgrades_kitInTransit">
-        <Original>A kit for %1 is already on its way. Install or return it first.</Original>
-      </Key>
-      <Key ID="STR_A3A_fn_siteUpgrades_levelName">
-        <Original>Level %1</Original>
-      </Key>
-      <Key ID="STR_A3A_fn_siteUpgrades_bought">
-        <Original>Level %1 kit for %2 bought for %3 €. Haul the crate to the site and install it within %4 m of its centre.</Original>
-      </Key>
-      <Key ID="STR_A3A_fn_siteUpgrades_kitLabel">
-        <Original>SITE UPGRADE LEVEL %1</Original>
-      </Key>
-      <Key ID="STR_A3A_fn_siteUpgrades_kitStale">
-        <Original>This level %1 kit no longer fits %2, the site's level has changed. Return it at HQ for a refund.</Original>
-      </Key>
-      <Key ID="STR_A3A_fn_siteUpgrades_tooFar">
-        <Original>Too far from the centre of %1. Install within %2 m.</Original>
-      </Key>
-      <Key ID="STR_A3A_fn_siteUpgrades_installing">
-        <Original>Installing level %1 at %2: %3 s left. Stay next to the crate.</Original>
-      </Key>
-      <Key ID="STR_A3A_fn_siteUpgrades_installCancelled">
-        <Original>Installation cancelled.</Original>
-      </Key>
-      <Key ID="STR_A3A_fn_siteUpgrades_placing">
-        <Original>Placing the level %1 building for %2. Build within %3 m of the site centre.</Original>
-      </Key>
-      <Key ID="STR_A3A_fn_siteUpgrades_installed">
-        <Original>%1 raised to level %2 by %3.</Original>
+        <Original>%1 is at level %2, only level %3 can be ordered next.</Original>
       </Key>
       <Key ID="STR_A3A_fn_siteUpgrades_levelLost">
         <Original>%1 fell to the enemy and lost a level, it is now level %2.</Original>
@@ -17170,6 +17140,48 @@
       </Key>
       <Key ID="STR_A3A_fn_siteUpgrades_bonus_seaport_7">
         <Original>Landing point: 10% off AI recruits per level 7 sea port, at most 50%</Original>
+      </Key>
+      <Key ID="STR_A3A_fn_siteUpgrades_noHR">
+        <Original>An upgrade truck needs %1 HR for its driver.</Original>
+      </Key>
+      <Key ID="STR_A3A_fn_siteUpgrades_truckInTransit">
+        <Original>An upgrade truck is already on its way to %1.</Original>
+      </Key>
+      <Key ID="STR_A3A_fn_siteUpgrades_truckSent">
+        <Original>Level %1 upgrade truck for %2 sent from HQ by %3 (%4 €, %5 HR, not refundable). Keep it alive until it is done.</Original>
+      </Key>
+      <Key ID="STR_A3A_fn_siteUpgrades_truckNoSpawn">
+        <Original>No upgrade truck could leave HQ for %1. The money and HR were given back.</Original>
+      </Key>
+      <Key ID="STR_A3A_fn_siteUpgrades_truckMarker">
+        <Original>Upgrade truck (Lv %1)</Original>
+      </Key>
+      <Key ID="STR_A3A_fn_siteUpgrades_truckArrived">
+        <Original>The upgrade truck reached %1. Level %3 is ready in %2 s, keep enemies away from the truck.</Original>
+      </Key>
+      <Key ID="STR_A3A_fn_siteUpgrades_truckPaused">
+        <Original>Enemies near the upgrade truck at %1: work paused, %2 s left.</Original>
+      </Key>
+      <Key ID="STR_A3A_fn_siteUpgrades_truckResumed">
+        <Original>The upgrade truck at %1 is back at work, %2 s left.</Original>
+      </Key>
+      <Key ID="STR_A3A_fn_siteUpgrades_truckDone">
+        <Original>%1 is now level %2.</Original>
+      </Key>
+      <Key ID="STR_A3A_fn_siteUpgrades_truckLost_destroyed">
+        <Original>The upgrade truck for %1 was destroyed. Level %2 is lost.</Original>
+      </Key>
+      <Key ID="STR_A3A_fn_siteUpgrades_truckLost_driverKilled">
+        <Original>The driver of the upgrade truck for %1 is down. Level %2 is lost.</Original>
+      </Key>
+      <Key ID="STR_A3A_fn_siteUpgrades_truckLost_siteLost">
+        <Original>%1 is no longer in rebel hands. The level %2 upgrade truck is lost.</Original>
+      </Key>
+      <Key ID="STR_A3A_fn_siteUpgrades_truckLost_stuck">
+        <Original>The upgrade truck for %1 got stuck on the way. Level %2 is lost.</Original>
+      </Key>
+      <Key ID="STR_A3A_fn_siteUpgrades_truckLost_siteChanged">
+        <Original>The level of %1 changed while the truck was on its way. Level %2 was not installed.</Original>
       </Key>
     </Container>
     <Container name="A3A_fn_townUpgrades">

@@ -2,11 +2,14 @@
 Maintainer: Shoter
     Loads the site upgrade save keys. Called from A3A_fnc_loadStat after the garrisons and sides are loaded.
     Markers that no longer exist (map template changed) and levels out of range are skipped.
-    Enemy-held sites keep their level, unlike town upgrades. A building is rebuilt only while its level is still held.
+    Enemy-held sites keep their level, unlike town upgrades.
+    Version 1 saves also hold the positions of the old level 3, 5 and 7 buildings: those are dropped, sites no longer get buildings.
+    Upgrade trucks that were on their way (version 2) start again from HQ once the server init is done, without a new charge.
+    Site kit crates of old saves ("siteKits") are not created any more, their price paid goes back to the faction money.
     A save without these keys never calls this, every site then stays at level 0.
 
 Arguments:
-    <STRING> Save key, "siteUpgrades" or "siteKits"
+    <STRING> Save key, "siteUpgrades", "siteKits" or "factoryBuilds"
     <ARRAY> Saved value, see A3A_fnc_siteUpgradeSaveData
 
 Return Value:
@@ -15,7 +18,7 @@ Return Value:
 Scope: Server
 Environment: Unscheduled
 Public: No
-Dependencies: A3A_fnc_siteType, A3A_fnc_siteLevelSet, A3A_fnc_siteBuildingCreate, A3A_fnc_upgradeKitCreate
+Dependencies: A3A_fnc_siteType, A3A_fnc_siteLevelSet, A3A_fnc_siteTruckRun, A3A_fnc_resourcesFIA, A3A_siteUpgradeTrucks
 
 Example:
     ["siteUpgrades", _varValue] call A3A_fnc_siteUpgradeLoad;
@@ -27,8 +30,9 @@ if !(isServer) exitWith { Error("Attempted to call server function as non-server
 params [["_varName", "", [""]], ["_varValue", [], [[]]]];
 
 if (_varName == "siteUpgrades") exitWith {
-    _varValue params [["_version", 0, [0]], ["_levels", [], [[]]], ["_buildings", [], [[]]]];
-    if (_version != 1) exitWith { Error_1("Unknown site upgrade save version %1, site levels not loaded", _version) };
+    _varValue params [["_version", 0, [0]], ["_levels", [], [[]]], ["_trucks", [], [[]]]];
+    if !(_version in [1, 2]) exitWith { Error_1("Unknown site upgrade save version %1, site levels not loaded", _version) };
+    if (_version == 1) then { _trucks = [] };          // building positions, not loaded
 
     {
         _x params [["_marker", "", [""]], ["_level", 0, [0]]];
@@ -37,23 +41,36 @@ if (_varName == "siteUpgrades") exitWith {
     } forEach _levels;
     publicVariable "A3A_siteLevels";
 
+    // Trucks on their way: registered now so nobody orders the same site again, sent once the server is up
+    private _resumed = [];
     {
-        _x params [["_marker", "", [""]], ["_level", 0, [0]], ["_posWorld", [], [[]]], ["_vecDir", [0,1,0], [[]]], ["_vecUp", [0,0,1], [[]]]];
-        if ([_marker, false] call A3A_fnc_siteLevel < _level or {!(_level in [3, 5, 7])}) then { Error_2("Skipping saved site building %1 for %2", _level, _marker); continue };
-        [_marker, _level, _posWorld, _vecDir, _vecUp] call A3A_fnc_siteBuildingCreate;
-    } forEach _buildings;
+        _x params [["_marker", "", [""]], ["_level", 0, [0]], ["_price", 0, [0]]];
+        if ([_marker] call A3A_fnc_siteType == "" or {_level != ([_marker, false] call A3A_fnc_siteLevel) + 1}) then { Error_2("Skipping saved site upgrade truck %1 for %2", _level, _marker); continue };
+        A3A_siteUpgradeTrucks set [_marker, [_level, _price, objNull]];
+        _resumed pushBack [_marker, _level, _price];
+    } forEach _trucks;
+    publicVariable "A3A_siteUpgradeTrucks";
+    if (_resumed isNotEqualTo []) then {
+        _resumed spawn {
+            waitUntil { sleep 1; !isNil "serverInitDone" };
+            { _x spawn A3A_fnc_siteTruckRun; sleep 5 } forEach _this;
+        };
+    };
 
     { [_x] call A3A_fnc_mrkUpdate } forEach keys A3A_siteLevels;
-    Info_1("Site upgrade levels loaded: %1", A3A_siteLevels);
+    Info_2("Site upgrade levels loaded: %1, trucks sent again: %2", A3A_siteLevels, _resumed);
 };
 
 if (_varName == "siteKits") exitWith {
+    private _refund = 0;
     {
-        _x params ["_level", "_marker", "_paid", "_pos", "_dir"];
-        if !(["site", "valid", [_level, _marker]] call A3A_fnc_upgradeKitCall) then { Error_2("Skipping saved site kit %1 for %2", _level, _marker); continue };
-        // A kit whose level no longer follows the site still loads, it can be returned for its price paid
-        ["site", _level, _marker, _paid, _pos, _dir] call A3A_fnc_upgradeKitCreate;
+        _x params ["_level", "_marker", ["_paid", 0]];
+        if (_paid isEqualType 0) then { _refund = _refund + (0 max _paid) };
     } forEach _varValue;
+    if (_refund > 0) then {
+        [0, _refund, true] call A3A_fnc_resourcesFIA;
+        Info_2("Refunded %1 for %2 site kit crates of an old save", _refund, count _varValue);
+    };
 };
 
 if (_varName == "factoryBuilds") exitWith {

@@ -56,6 +56,7 @@ private _commanderButtonsGroup = _display displayCtrl A3A_IDC_COMMANDERBUTTONSGR
 private _deployFlagButton = _display displayCtrl A3A_IDC_DEPLOYFLAGBUTTON;
 private _subCommandersButton = _display displayCtrl A3A_IDC_SUBCOMMANDERSBUTTON;
 private _missionAreaButton = _display displayCtrl A3A_IDC_MISSIONAREABUTTON;
+private _siteUpgradesButton = _display displayCtrl A3A_IDC_SITEUPGRADESCMDBUTTON;
 private _squadComposerButton = _display displayCtrl A3A_IDC_SQUADCOMPOSERBUTTON;
 private _missionAreaControlsGroup = _display displayCtrl A3A_IDC_MISSIONAREACONTROLSGROUP;
 private _baseButtons = [_airSupportButton,_garbageCleanButton,_arsenalLimitsButton,_customizeLoadoutsButton,_recruitSquadButton,_requestMissionButton,_garrisonButton,_persistentSaveButton,_HCSquadsButton,_commanderButtonsGroup];
@@ -87,7 +88,7 @@ switch (_mode) do
 
         // Sub-commanders only get their high command squads, squad recruiting and the squad composer, the rest of the tab is the commander's
         private _isBoss = player isEqualTo theBoss;
-        {_x ctrlShow _isBoss} forEach [_airSupportButton,_garbageCleanButton,_arsenalLimitsButton,_customizeLoadoutsButton,_requestMissionButton,_garrisonButton,_persistentSaveButton,_deployFlagButton,_subCommandersButton,_missionAreaButton];
+        {_x ctrlShow _isBoss} forEach [_airSupportButton,_garbageCleanButton,_arsenalLimitsButton,_customizeLoadoutsButton,_requestMissionButton,_garrisonButton,_persistentSaveButton,_deployFlagButton,_subCommandersButton,_missionAreaButton,_siteUpgradesButton];
         // Commander: recruit squad in row 2, squad composer below it in row 3 (see CommanderButtonsGroup).
         // Sub-commander: both move into the first row of the then empty button group, side by side
         _recruitSquadButton ctrlSetPosition [2 * GRID_W, ([0, 10] select _isBoss) * GRID_H];

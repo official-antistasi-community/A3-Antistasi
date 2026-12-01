@@ -1,7 +1,6 @@
 /*
 Maintainer: Shoter
     Stores the upgrade level of a site, broadcasts A3A_siteLevels and refreshes the site's map marker.
-    Buildings are not touched, see A3A_fnc_siteBuildingCreate and A3A_fnc_siteLevelDrop.
 
 Arguments:
     <STRING> Site marker

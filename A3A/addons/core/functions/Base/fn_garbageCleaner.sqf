@@ -34,6 +34,7 @@ sleep 0.5;
 	if (_x getVariable ["A3A_airTaxi", false]) then { continue };			// AI-flown taxi on its way back to the garage
 	if !(_x isNil "A3A_garrisonResupply") then { continue };				// AI-driven ammo truck on a garrison resupply run
 	if (_x getVariable ["A3A_deliverVehicle", false]) then { continue };		// AI-driven vehicle on its way to a player
+	if !(_x isNil "A3A_siteUpgradeTruck") then { continue };				// AI-driven site upgrade truck
 	if !(_x isKindOf "StaticWeapon" or unitIsUAV _x) then { [_x, 500] call _fnc_distCheck };
 } forEach (vehicles select {_x getVariable ["ownerSide", sideUnknown] == teamPlayer});
 

@@ -152,6 +152,9 @@ switch (_mode) do
         private _commanderUserMarkersEH = _fastTravelMap ctrlAddEventHandler ["Draw","_this call A3A_GUI_fnc_mapDrawUserMarkersEH"];
         Debug_1("Adding user markers Draw EH to Fast Travel map: %1", _commanderUserMarkersEH);
 
+        // Site upgrades subtab map and panel, before any tab is shown: its onLoad hides the map
+        ["onLoad"] call FUNC(siteUpgradesTab);
+
         // Open on the tab shown last, unless a high command selection asks for the commander tab.
         // A tab requested by whoever opened the dialog (A3A_mainDialogOpenTab, set by the HQ dialog back button) wins over both.
         // A remembered or requested tab the player may no longer use (lost command or admin) falls back to the player tab.
@@ -302,6 +305,14 @@ switch (_mode) do
                 _selectedTabIDC = A3A_IDC_TOWNSTAB;
             };
 
+            case ("sites"):
+            {
+                // Sub tab of the Commander tab, opened by its Site Upgrades button. The server checks every order and build again
+                if ([player] call FUNCMAIN(isCommandStaff)) then {
+                    _selectedTabIDC = A3A_IDC_SITESTAB;
+                };
+            };
+
             case ("garrisons"):
             {
                 // No permission check needed, the tab hides its commander controls itself
@@ -369,7 +380,7 @@ switch (_mode) do
         };
 
         // Array of IDCs for all the tabs, including subtabs (like AI & player management)
-        // Commander and fast travel maps are also hidden here, and shown again in updateCommanderTab
+        // Commander, fast travel and sites maps are also hidden here, and shown again by their tab below
         private _allTabs = [
             A3A_IDC_PLAYERTAB,
             A3A_IDC_COMMANDERTAB,
@@ -384,6 +395,8 @@ switch (_mode) do
             A3A_IDC_PLAYERMANAGEMENTTAB,
             A3A_IDC_WARSTATUSTAB,
             A3A_IDC_TOWNSTAB,
+            A3A_IDC_SITESTAB,
+            A3A_IDC_SITEUPGRADESMAP,
             A3A_IDC_GARRISONSTAB,
             A3A_IDC_CHRONICLETAB,
             A3A_IDC_PLAYERSTATSTAB,
@@ -498,6 +511,20 @@ switch (_mode) do
             case ("towns"):
             {
                 ["update"] call FUNC(townsTab);
+            };
+
+            case ("sites"):
+            {
+                // The map lives outside the tab group. "update" sets the factory controls after the group is shown
+                (_display displayCtrl A3A_IDC_SITEUPGRADESMAP) ctrlShow true;
+                ["update"] call FUNC(siteUpgradesTab);
+                // Back to the Commander tab
+                private _backButton = _display displayCtrl A3A_IDC_MAINDIALOGBACKBUTTON;
+                _backButton ctrlRemoveAllEventHandlers "MouseButtonClick";
+                _backButton ctrlAddEventHandler ["MouseButtonClick", {
+                    ["switchTab", ["commander"]] call FUNC(mainDialog);
+                }];
+                _backButton ctrlShow true;
             };
 
             case ("garrisons"):

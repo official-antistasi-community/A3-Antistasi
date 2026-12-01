@@ -1,8 +1,7 @@
 /*
 Maintainer: Shoter
     Lowers a site's upgrade level by one after the enemy took it from the rebels.
-    Removes the building of the lost level when it had one (3, 5, 7), the buildings of lower levels stay.
-    Kits in transit are left alone, their install refuses them and they can only be returned.
+    An upgrade truck on its way to the site gives up by itself, the site is no longer rebel (A3A_fnc_siteTruckRun).
     Called from A3A_fnc_markerChange right after the side change.
 
 Arguments:
@@ -35,14 +34,6 @@ private _newLevel = _level - 1;
 if (_marker in A3A_factoryBuilds) then {
     A3A_factoryBuilds deleteAt _marker;
     publicVariable "A3A_factoryBuilds";
-};
-
-if (_level in [3, 5, 7]) then {
-    private _key = format ["%1|%2", _marker, _level];
-    private _building = A3A_siteBuildings getOrDefault [_key, objNull];
-    A3A_siteBuildings deleteAt _key;
-    A3A_siteBuildingData deleteAt _key;
-    if (!isNull _building) then { deleteVehicle _building };
 };
 
 [localize "STR_A3A_fn_siteUpgrades_title", format [localize "STR_A3A_fn_siteUpgrades_levelLost", [_marker] call A3A_fnc_siteName, _newLevel]] remoteExec ["A3A_fnc_customHint", teamPlayer];
