@@ -1770,14 +1770,16 @@ class A3A_MainDialog : A3A_TabbedDialog
                     h = 14 * GRID_H;
                 };
 
-                // Commander actions: two columns (x = 2 and 28) of six rows, 8 high on a 10 pitch (y = 0, 10, 20, 30, 40, 50).
-                // Not scrollable, all rows fit. Rows, left | right:
+                // Commander actions: two columns (x = 2 and 28) of seven rows, 8 high on a 10 pitch (y = 0, 10, ..., 60).
+                // Not scrollable, all rows fit (y 24 to 92 of the tab). Nothing else in the tab is shown with this group:
+                // every other view hides it (the _baseButtons of fn_commanderTab). Rows, left | right:
                 //   Deploy Rally Flag | Air Support        white
                 //   Recruit Squad     | Garrisons          green
                 //   Squad Composer    | Customize Loadouts green
                 //   Garbage Clean     | Persistent Save    yellow (Clean all / Clean HQ swap in over this row)
                 //   Mission Board     | Mission Area       yellow
                 //   Arsenal Limits    | Sub-commanders     white
+                //   Site Upgrades     | (empty)            green
                 // Sub-commanders only see Recruit Squad and Squad Composer, which the commander tab update moves to row 1.
                 class CommanderButtonsGroup : A3A_ControlsGroupNoScrollbars
                 {
@@ -1785,7 +1787,7 @@ class A3A_MainDialog : A3A_TabbedDialog
                     x = 8 * GRID_W;
                     y = 24 * GRID_H;
                     w = 58 * GRID_W;
-                    h = 58 * GRID_H;
+                    h = 68 * GRID_H;
 
                     class controls
                     {
@@ -2020,6 +2022,25 @@ class A3A_MainDialog : A3A_TabbedDialog
                             y = 50 * GRID_H;
                             w = 24 * GRID_W;
                             h = 8 * GRID_H;
+                        };
+
+                        // Row 7 (green)
+
+                        // Opens the site upgrades subtab (SitesTab + SitesMap). Commander only, hidden for sub-commanders by the commander tab update.
+                        class SiteUpgradesButton : A3A_CommanderShortcutButton
+                        {
+                            idc = A3A_IDC_SITEUPGRADESCMDBUTTON;
+                            text = $STR_antistasi_dialogs_main_sites_button;
+                            tooltip = $STR_antistasi_dialogs_main_sites_tooltip;
+                            onButtonClick = "[""switchTab"", [""sites""]] call A3A_GUI_fnc_mainDialog;";
+                            x = 2 * GRID_W;
+                            y = 60 * GRID_H;
+                            w = 24 * GRID_W;
+                            h = 8 * GRID_H;
+                            color[] = A3A_COLOR_BUTTON_TEXT_GREEN;
+                            color2[] = A3A_COLOR_BUTTON_TEXT_GREEN;
+                            colorFocused[] = A3A_COLOR_BUTTON_TEXT_GREEN;
+                            colorDisabled[] = A3A_COLOR_BUTTON_TEXT_GREEN_DISABLED;
                         };
                     };
                 };
@@ -4629,6 +4650,134 @@ class A3A_MainDialog : A3A_TabbedDialog
                     h = 4 * GRID_H;
                 };
             };
+        };
+
+
+        // Site upgrades subtab of the Commander tab (Site Upgrades button, Back returns to the Commander tab):
+        // upgrade levels and factory production of resources, factories and seaports. The left panel is
+        // this group, the map is SitesMap below: a map must not sit inside or under a controls group, so this group
+        // stops left of it. A3A_GUI_fnc_siteUpgradesTab fills the panel, A3A_GUI_fnc_mainDialog "switchTab" shows and hides both.
+        class SitesTab : A3A_DefaultControlsGroup
+        {
+            idc = A3A_IDC_SITESTAB;
+            show = false;
+            w = 52 * GRID_W;
+
+            class Controls
+            {
+                class SiteTitle : A3A_SectionLabelRight
+                {
+                    idc = A3A_IDC_SITEUPGRADESTITLE;
+                    text = "";
+                    x = 2 * GRID_W;
+                    y = 3 * GRID_H;
+                    w = 48 * GRID_W;
+                    h = 5 * GRID_H;
+                };
+
+                // Overlaps the factory production controls below on purpose: fn_siteUpgradesTab "update" shrinks it
+                // to h = 36 * GRID_H while a factory is selected, and sets it back to 72 for other sites
+                class SiteInfo : A3A_StructuredText
+                {
+                    idc = A3A_IDC_SITEUPGRADESINFO;
+                    text = "";
+                    x = 2 * GRID_W;
+                    y = 10 * GRID_H;
+                    w = 48 * GRID_W;
+                    h = 72 * GRID_H;
+                };
+
+                // Factory production, shown by fn_siteUpgradesTab "update" only while a factory is selected.
+                // All five start hidden, "update" sets the visibility of each one after the tab group is shown.
+                class BuildLabel : A3A_Text
+                {
+                    idc = A3A_IDC_SITEBUILDLABEL;
+                    show = false;
+                    text = $STR_antistasi_dialogs_buy_site_upgrades_build_label;
+                    x = 2 * GRID_W;
+                    y = 47 * GRID_H;
+                    w = 48 * GRID_W;
+                    h = 4 * GRID_H;
+                };
+
+                // Shares its rectangle with BuildStatus: BuildSearch and BuildList are shown when the factory can
+                // build, BuildStatus instead when it is busy or cannot build (fn_siteUpgradesTab "update")
+                class BuildSearch : A3A_Edit
+                {
+                    idc = A3A_IDC_SITEBUILDSEARCH;
+                    show = false;
+                    onKeyUp = "[""searchChanged""] call A3A_GUI_fnc_siteUpgradesTab; false";
+                    x = 2 * GRID_W;
+                    y = 52 * GRID_H;
+                    w = 48 * GRID_W;
+                    h = 5 * GRID_H;
+                };
+
+                // Shares its rectangle with BuildStatus, see BuildSearch
+                class BuildList : A3A_Listbox
+                {
+                    idc = A3A_IDC_SITEBUILDLIST;
+                    show = false;
+                    onLBSelChanged = "[""listChanged""] call A3A_GUI_fnc_siteUpgradesTab";
+                    x = 2 * GRID_W;
+                    y = 58 * GRID_H;
+                    w = 48 * GRID_W;
+                    h = 20 * GRID_H;
+                };
+
+                // Shares its rectangle with BuildSearch and BuildList, see BuildSearch
+                class BuildStatus : A3A_StructuredText
+                {
+                    idc = A3A_IDC_SITEBUILDSTATUS;
+                    show = false;
+                    text = "";
+                    x = 2 * GRID_W;
+                    y = 52 * GRID_H;
+                    w = 48 * GRID_W;
+                    h = 26 * GRID_H;
+                };
+
+                class BuildButton : A3A_Button
+                {
+                    idc = A3A_IDC_SITEBUILDBUTTON;
+                    show = false;
+                    text = $STR_antistasi_dialogs_buy_site_upgrades_build;
+                    onButtonClick = "[""buildClicked""] call A3A_GUI_fnc_siteUpgradesTab";
+                    x = 2 * GRID_W;
+                    y = 79 * GRID_H;
+                    w = 48 * GRID_W;
+                    h = 6 * GRID_H;
+                };
+
+                class BuyButton : A3A_Button
+                {
+                    idc = A3A_IDC_SITEUPGRADESBUY;
+                    text = "";
+                    onButtonClick = "[""buyClicked""] call A3A_GUI_fnc_siteUpgradesTab";
+                    x = 2 * GRID_W;
+                    y = 86 * GRID_H;
+                    w = 48 * GRID_W;
+                    h = 8 * GRID_H;
+                };
+            };
+        };
+
+        // Site picker of the Sites tab, right of SitesTab. Top level on purpose, see A3A_MapControl.
+        // Same rectangle as no other map: CommanderMap and FastTravelMap are hidden by "switchTab" with every tab,
+        // and this one is shown again only together with SitesTab.
+        class SitesMap : A3A_MapControl
+        {
+            idc = A3A_IDC_SITEUPGRADESMAP;
+            show = false;
+            onMouseButtonClick = "if (_this select 1 == 0) then { [""mapClicked"", [[_this select 2, _this select 3]]] call A3A_GUI_fnc_siteUpgradesTab }";
+            x = DIALOG_X + 54 * GRID_W;
+            y = DIALOG_Y + 2 * GRID_H;
+            w = 104 * GRID_W;
+            h = 96 * GRID_H;
+
+            maxSatelliteAlpha = 0.75;
+            alphaFadeStartScale = 3.0;
+            alphaFadeEndScale = 3.0;
         };
 
 

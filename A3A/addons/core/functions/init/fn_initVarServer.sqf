@@ -521,7 +521,7 @@ ONLY_DECLARE_SERVER_VAR(A3A_townUpgradeHM);
 ONLY_DECLARE_SERVER_VAR(A3A_townUpgradeOrder);
 ONLY_DECLARE_SERVER_VAR(A3A_townUpgradeRadius);
 
-// Site upgrades: levels of resources, factories and seaports, registers the "site" kit kind
+// Site upgrades: levels of resources, factories and seaports, raised by upgrade trucks ordered from the Battle Menu
 call A3A_fnc_initSiteUpgrades;
 ONLY_DECLARE_SERVER_VAR(A3A_siteUpgradeMaxLevel);
 ONLY_DECLARE_SERVER_VAR(A3A_siteUpgradeTypeBase);
@@ -541,7 +541,9 @@ ONLY_DECLARE_SERVER_VAR(A3A_siteUpgradeWorkshopDiscount);
 ONLY_DECLARE_SERVER_VAR(A3A_siteUpgradeVehicleDiscountCap);
 ONLY_DECLARE_SERVER_VAR(A3A_factoryLevelBands);
 ONLY_DECLARE_SERVER_VAR(A3A_factoryBuilds);
-ONLY_DECLARE_SERVER_VAR(A3A_siteUpgradeBuildings);
+ONLY_DECLARE_SERVER_VAR(A3A_siteUpgradeTruckHR);
+ONLY_DECLARE_SERVER_VAR(A3A_siteUpgradeTruckWait);
+ONLY_DECLARE_SERVER_VAR(A3A_siteUpgradeTrucks);
 ONLY_DECLARE_SERVER_VAR(A3A_siteLevels);
 
 // After every kind is registered

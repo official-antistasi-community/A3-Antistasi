@@ -574,10 +574,6 @@ class CfgFunctions
         class SiteUpgrades {
             file = QPATHTOFOLDER(functions\SiteUpgrades);
             class initSiteUpgrades {};
-            class siteBuildingCreate {};
-            class siteKitHandlers {};
-            class siteKitInstallStart {};
-            class siteKitInTransit {};
             class siteLevel {};
             class siteLevelDrop {};
             class siteLevelSet {};
@@ -589,11 +585,12 @@ class CfgFunctions
             class factoryBuildRefusal {};
             class factoryBuildStart {};
             class factoryBuildTick {};
-            class siteUpgradeInstall {};
             class siteUpgradeLoad {};
+            class siteUpgradeOrder {};
             class siteUpgradePrice {};
             class siteUpgradeRefusal {};
             class siteUpgradeSaveData {};
+            class siteTruckRun {};
         };
 
         class TownUpgrades {

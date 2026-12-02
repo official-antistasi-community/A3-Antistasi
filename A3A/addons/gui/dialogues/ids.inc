@@ -556,9 +556,11 @@ Maintainer: DoomMetal
 #define	A3A_IDC_TOWNUPGRADESGROUP	9312
 #define	A3A_IDC_TOWNUPGRADESTOWNCOMBO	9313
 #define	A3A_IDC_TOWNUPGRADESINFO	9314
-#define	A3A_IDC_BUYSITEUPGRADESMAIN	9315
+// Site upgrades: subtab of the Commander tab in the main dialog (moved there from the Buy Vehicle dialog, the IDCs kept
+// their numbers). 9317 is the Site Upgrades button of CommanderButtonsGroup
+#define	A3A_IDC_SITESTAB	9315
 #define	A3A_IDC_SITEUPGRADESMAP	9316
-// 9317 kept free for a site upgrades panel group
+#define	A3A_IDC_SITEUPGRADESCMDBUTTON	9317
 #define	A3A_IDC_SITEUPGRADESTITLE	9318
 #define	A3A_IDC_SITEUPGRADESINFO	9319
 #define	A3A_IDC_SITEUPGRADESBUY	9320

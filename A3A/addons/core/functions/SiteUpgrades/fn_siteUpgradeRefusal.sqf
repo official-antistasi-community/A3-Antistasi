@@ -1,11 +1,11 @@
 /*
 Maintainer: Shoter
-    Why a site upgrade level cannot be bought now, used by the kit handler (client and server) and the Site upgrades tab.
+    Why a site upgrade level cannot be ordered now, used by A3A_fnc_siteUpgradeOrder, A3A_fnc_siteTruckRun and the Sites tab.
 
 Arguments:
     <STRING> Site marker
     <SCALAR> Level to buy
-    <BOOL> Check for a kit already in transit to this site [DEFAULT = true]
+    <BOOL> Check for an upgrade truck already on its way to this site [DEFAULT = true]
 
 Return Value:
     <STRING> "" when the level can be bought, otherwise the refusal text
@@ -13,7 +13,7 @@ Return Value:
 Scope: Any
 Environment: Any
 Public: No
-Dependencies: A3A_fnc_siteType, A3A_fnc_siteLevel, A3A_fnc_siteKitInTransit, A3A_fnc_siteName
+Dependencies: A3A_fnc_siteType, A3A_fnc_siteLevel, A3A_fnc_siteName, A3A_siteUpgradeTrucks
 
 Example:
     private _refusal = [_marker, 1] call A3A_fnc_siteUpgradeRefusal;
@@ -34,6 +34,6 @@ call {
     if (_marker in destroyedSites) exitWith { format [localize "STR_A3A_fn_siteUpgrades_destroyed", _siteName] };
     if (_stored >= _cap) exitWith { format [localize "STR_A3A_fn_siteUpgrades_atCap", _siteName, _cap] };
     if (_level != _stored + 1) exitWith { format [localize "STR_A3A_fn_siteUpgrades_wrongLevel", _siteName, _stored, _stored + 1] };
-    if (_checkTransit and {[_marker] call A3A_fnc_siteKitInTransit}) exitWith { format [localize "STR_A3A_fn_siteUpgrades_kitInTransit", _siteName] };
+    if (_checkTransit and {_marker in A3A_siteUpgradeTrucks}) exitWith { format [localize "STR_A3A_fn_siteUpgrades_truckInTransit", _siteName] };
     "";
 };

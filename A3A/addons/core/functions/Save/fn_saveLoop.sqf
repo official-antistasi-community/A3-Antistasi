@@ -69,7 +69,7 @@ if (!isNull A3A_deployedFlag) then {
 ([] call A3A_fnc_townUpgradeSaveData) params ["_cityInvestSave", "_townKitsSave"];
 ["cityInvest", _cityInvestSave] call A3A_fnc_setStatVariable;
 ["townKits", _townKitsSave] call A3A_fnc_setStatVariable;
-// Site upgrades: levels of every site, their buildings and kit crates still in transit
+// Site upgrades: levels of every site and upgrade trucks still on their way. siteKits is always empty now
 ([] call A3A_fnc_siteUpgradeSaveData) params ["_siteUpgradesSave", "_siteKitsSave", "_factoryBuildsSave"];
 ["siteUpgrades", _siteUpgradesSave] call A3A_fnc_setStatVariable;
 ["siteKits", _siteKitsSave] call A3A_fnc_setStatVariable;
