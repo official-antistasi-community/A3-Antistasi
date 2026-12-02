@@ -8,7 +8,10 @@ Maintainer: Shoter
     Build time: the junkyard repair complexity mapped to A3A_factoryBuildMinHours to A3A_factoryBuildMaxHours,
     halved for rebel faction vehicles, counted in income ticks (6 per hour, at least 1).
 
-    List entry: [<STRING> class, <SCALAR> band, <SCALAR> ticks, <STRING> display name], sorted by display name.
+    List entry: [<STRING> class, <SCALAR> band, <SCALAR> ticks, <STRING> display name, <SCALAR> value in €,
+    <BOOL> armed, <STRING> category "land", "air" or "sea"], sorted by display name.
+    The value is the junkyard price, worked out once per session. Building costs nothing; the value only lets the
+    Build tab of the Battle Menu show and sort what a vehicle is worth. Armed: A3A_fnc_getVehicleWeaponTiers finds a weapon.
 
 Arguments:
     None
@@ -19,7 +22,7 @@ Return Value:
 Scope: Server
 Environment: Scheduled (scans CfgVehicles on the first call)
 Public: No
-Dependencies: A3A_fnc_junkyardPools, A3A_fnc_junkyardPrice, A3A_fnc_junkyardComplexity
+Dependencies: A3A_fnc_junkyardPools, A3A_fnc_junkyardPrice, A3A_fnc_junkyardComplexity, A3A_fnc_getVehicleWeaponTiers
 
 Example:
     [] spawn A3A_fnc_factoryBuildable;
@@ -44,15 +47,22 @@ private _list = [];
         if (_class isKindOf "Wheeled_APC_F" or {_class isKindOf "Ship"}) exitWith { 2 };
         3;
     };
-    private _complexity = (([_class, [_class] call A3A_fnc_junkyardPrice] call A3A_fnc_junkyardComplexity) max 0) min 1;
+    private _price = [_class] call A3A_fnc_junkyardPrice;
+    private _complexity = (([_class, _price] call A3A_fnc_junkyardComplexity) max 0) min 1;
     private _hours = A3A_factoryBuildMinHours + (A3A_factoryBuildMaxHours - A3A_factoryBuildMinHours) * _complexity;
     if (_class in _reb) then { _hours = _hours * 0.5 };
     private _ticks = 1 max round (6 * _hours);
-    _list pushBack [getText (_cfg >> "displayName"), _class, _band, _ticks];
+    private _armed = ([_class] call A3A_fnc_getVehicleWeaponTiers) isNotEqualTo [];
+    private _category = call {
+        if (_class isKindOf "Air") exitWith { "air" };
+        if (_class isKindOf "Ship") exitWith { "sea" };
+        "land";
+    };
+    _list pushBack [getText (_cfg >> "displayName"), _class, _band, _ticks, _price, _armed, _category];
 } forEach _all;
 
 _list sort true;
-_list = _list apply { [_x # 1, _x # 2, _x # 3, _x # 0] };
+_list = _list apply { [_x # 1, _x # 2, _x # 3, _x # 0, _x # 4, _x # 5, _x # 6] };
 
 A3A_factoryBuildList = _list;
 publicVariable "A3A_factoryBuildList";

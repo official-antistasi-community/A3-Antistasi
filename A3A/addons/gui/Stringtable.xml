@@ -2227,7 +2227,107 @@
         <Polish>Ulepszenia obiektów</Polish>
       </Key>
       <Key ID="STR_antistasi_dialogs_main_sites_tooltip">
-        <Original>Upgrade levels and vehicle production of resources, factories and sea ports</Original>
+        <Original>Upgrade levels of resources, factories and sea ports</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_factory_build_button">
+        <Original>Build</Original>
+        <Polish>Budowa</Polish>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_factory_build_tooltip">
+        <Original>Build vehicles at rebel factories, one at a time per factory, for free</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_factory_build_title">
+        <Original>Factory production</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_factory_build_help">
+        <Original>Rebel factories at level 1 or higher build one vehicle at a time, for free. While a factory builds, it adds nothing to the faction income. Finished vehicles go to the faction garage. Level 5 adds armoured cars, wheeled APCs and boats, level 7 every other vehicle.</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_factory_build_factory_label">
+        <Original>Factory</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_factory_build_level_label">
+        <Original>Level</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_factory_build_status_label">
+        <Original>Status</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_factory_build_empty">
+        <Original>No rebel factory is at level 1 or higher. Take a factory and upgrade it from Site Upgrades to build vehicles here.</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_factory_build_status_building">
+        <Original>Building %1, %2 h left</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_factory_build_status_paused">
+        <Original>Building %1, paused while the factory is destroyed</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_factory_build_status_destroyed">
+        <Original>Destroyed</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_factory_build_status_idle">
+        <Original>Ready to build</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_factory_build_row_tooltip">
+        <Original>Choose a vehicle for %1 to build</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_factory_build_picker_title">
+        <Original>%1, level %2: choose a vehicle to build</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_factory_build_search_label">
+        <Original>Name</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_factory_build_search_tooltip">
+        <Original>Show only vehicles whose name contains this text</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_factory_build_category_tooltip">
+        <Original>Show only land, air or sea vehicles</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_factory_build_category_all">
+        <Original>All</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_factory_build_category_land">
+        <Original>Land</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_factory_build_category_air">
+        <Original>Air</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_factory_build_category_sea">
+        <Original>Sea</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_factory_build_armed_label">
+        <Original>Armed only</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_factory_build_armed_tooltip">
+        <Original>Show only vehicles with weapons</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_factory_build_name_label">
+        <Original>Name</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_factory_build_price_label">
+        <Original>Value</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_factory_build_time_label">
+        <Original>Build time</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_factory_build_price_cell">
+        <Original>%1 €</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_factory_build_hours">
+        <Original>%1 h</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_factory_build_count">
+        <Original>%1 of the %2 vehicles this factory can build</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_factory_build_none_selected">
+        <Original>No vehicle selected</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_factory_build_info">
+        <Original>Value: %1 €&lt;br/&gt;Build time: about %2 h of play&lt;br/&gt;Category: %3&lt;br/&gt;Armed: %4&lt;br/&gt;&lt;br/&gt;Building is free, the value only compares vehicles. While it builds, this factory adds nothing to the faction income. The vehicle goes to the faction garage.</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_factory_build_yes">
+        <Original>Yes</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_factory_build_no">
+        <Original>No</Original>
       </Key>
       <Key ID="STR_antistasi_dialogs_main_subcommanders_tooltip">
         <Original>Designate players who recruit their own high command squads and spend faction funds on junkyard vehicles and utility items.</Original>
@@ -7158,12 +7258,6 @@
       <Key ID="STR_antistasi_dialogs_buy_site_upgrades_bonus_later">
         <Original>(in a later update)</Original>
       </Key>
-      <Key ID="STR_antistasi_dialogs_buy_site_upgrades_build_label">
-        <Original>Build a vehicle, search by name:</Original>
-      </Key>
-      <Key ID="STR_antistasi_dialogs_buy_site_upgrades_build_row">
-        <Original>%1 (%2 h)</Original>
-      </Key>
       <Key ID="STR_antistasi_dialogs_buy_site_upgrades_build">
         <Original>Build</Original>
       </Key>
@@ -7173,8 +7267,11 @@
       <Key ID="STR_antistasi_dialogs_buy_site_upgrades_build_select">
         <Original>Select a vehicle in the list first.</Original>
       </Key>
-      <Key ID="STR_antistasi_dialogs_buy_site_upgrades_build_running">
-        <Original>Building %1, %2 h left. It goes to the faction garage when it is done. Only one vehicle at a time.</Original>
+      <Key ID="STR_antistasi_dialogs_buy_site_upgrades_factory_building">
+        <Original>Building %1. Vehicles are built from the Build button of the Commander tab.</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_buy_site_upgrades_factory_idle">
+        <Original>Not building anything. Vehicles are built from the Build button of the Commander tab.</Original>
       </Key>
       <Key ID="STR_antistasi_dialogs_buy_site_upgrades_max">
         <Original>This site is at the highest level.</Original>

@@ -23,6 +23,7 @@ class CfgFunctions {
             class deployedFlagDialog {};
             class donateTab {};
             class factionDebugTab {};
+            class factoryBuildTab {};
             class fastTravelTab {};
             class fireMissionEH {};
             class garrisonsTab {};

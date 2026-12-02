@@ -154,6 +154,8 @@ switch (_mode) do
 
         // Site upgrades subtab map and panel, before any tab is shown: its onLoad hides the map
         ["onLoad"] call FUNC(siteUpgradesTab);
+        // Factory Build subtab: category filter items and the default sort
+        ["onLoad"] call FUNC(factoryBuildTab);
 
         // Open on the tab shown last, unless a high command selection asks for the commander tab.
         // A tab requested by whoever opened the dialog (A3A_mainDialogOpenTab, set by the HQ dialog back button) wins over both.
@@ -313,6 +315,14 @@ switch (_mode) do
                 };
             };
 
+            case ("factorybuild"):
+            {
+                // Sub tab of the Commander tab, opened by its Build button. The server checks every build again
+                if ([player] call FUNCMAIN(isCommandStaff)) then {
+                    _selectedTabIDC = A3A_IDC_FACTORYBUILDTAB;
+                };
+            };
+
             case ("garrisons"):
             {
                 // No permission check needed, the tab hides its commander controls itself
@@ -397,6 +407,7 @@ switch (_mode) do
             A3A_IDC_TOWNSTAB,
             A3A_IDC_SITESTAB,
             A3A_IDC_SITEUPGRADESMAP,
+            A3A_IDC_FACTORYBUILDTAB,
             A3A_IDC_GARRISONSTAB,
             A3A_IDC_CHRONICLETAB,
             A3A_IDC_PLAYERSTATSTAB,
@@ -523,6 +534,19 @@ switch (_mode) do
                 _backButton ctrlRemoveAllEventHandlers "MouseButtonClick";
                 _backButton ctrlAddEventHandler ["MouseButtonClick", {
                     ["switchTab", ["commander"]] call FUNC(mainDialog);
+                }];
+                _backButton ctrlShow true;
+            };
+
+            case ("factorybuild"):
+            {
+                // "update" opens the factory list and hides the picker view, which showing the tab group showed too
+                ["update"] call FUNC(factoryBuildTab);
+                // Back steps from the vehicle picker to the factory list, and from the list to the Commander tab
+                private _backButton = _display displayCtrl A3A_IDC_MAINDIALOGBACKBUTTON;
+                _backButton ctrlRemoveAllEventHandlers "MouseButtonClick";
+                _backButton ctrlAddEventHandler ["MouseButtonClick", {
+                    ["back"] call FUNC(factoryBuildTab);
                 }];
                 _backButton ctrlShow true;
             };
