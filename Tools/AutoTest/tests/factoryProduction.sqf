@@ -13,6 +13,12 @@ ASSERT(count _band1 > 0, "band 1 has vehicles");
 ASSERT(count _band3 > 0, "band 3 has vehicles");
 private _badTicks = A3A_factoryBuildList select { _x # 2 < 1 or {_x # 2 > 6 * A3A_factoryBuildMaxHours} };
 ASSERT_EQ(count _badTicks, 0, "build times within the allowed range");
+// Build tab data: value, armed flag and category on every entry
+private _badEntries = A3A_factoryBuildList select { !(_x params [["_c", "", [""]], ["_b", 0, [0]], ["_t", 0, [0]], ["_n", "", [""]], ["_p", -1, [0]], ["_a", false, [false]], ["_cat", "", [""]]]) or {_p < 0} or {!(_cat in ["land", "air", "sea"])} };
+ASSERT_EQ(count _badEntries, 0, "every entry has value, armed flag and category");
+ASSERT(A3A_factoryBuildList findIf { _x # 5 } != -1, "some buildable vehicles are armed");
+ASSERT(A3A_factoryBuildList findIf { !(_x # 5) } != -1, "some buildable vehicles are unarmed");
+ASSERT(A3A_factoryBuildList findIf { _x # 6 == "air" } != -1, "air vehicles are listed");
 
 private _fact = factories select { !(_x in destroyedSites) } select 0;
 private _oldSide = sidesX getVariable [_fact, sideUnknown];

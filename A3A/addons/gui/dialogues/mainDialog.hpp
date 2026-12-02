@@ -2042,6 +2042,23 @@ class A3A_MainDialog : A3A_TabbedDialog
                             colorFocused[] = A3A_COLOR_BUTTON_TEXT_GREEN;
                             colorDisabled[] = A3A_COLOR_BUTTON_TEXT_GREEN_DISABLED;
                         };
+
+                        // Opens the Factory Build subtab (FactoryBuildTab). Commander only, hidden for sub-commanders by the commander tab update.
+                        class FactoryBuildButton : A3A_CommanderShortcutButton
+                        {
+                            idc = A3A_IDC_FACTORYBUILDCMDBUTTON;
+                            text = $STR_antistasi_dialogs_main_factory_build_button;
+                            tooltip = $STR_antistasi_dialogs_main_factory_build_tooltip;
+                            onButtonClick = "[""switchTab"", [""factorybuild""]] call A3A_GUI_fnc_mainDialog;";
+                            x = 28 * GRID_W;
+                            y = 60 * GRID_H;
+                            w = 24 * GRID_W;
+                            h = 8 * GRID_H;
+                            color[] = A3A_COLOR_BUTTON_TEXT_GREEN;
+                            color2[] = A3A_COLOR_BUTTON_TEXT_GREEN;
+                            colorFocused[] = A3A_COLOR_BUTTON_TEXT_GREEN;
+                            colorDisabled[] = A3A_COLOR_BUTTON_TEXT_GREEN_DISABLED;
+                        };
                     };
                 };
 
@@ -4654,7 +4671,7 @@ class A3A_MainDialog : A3A_TabbedDialog
 
 
         // Site upgrades subtab of the Commander tab (Site Upgrades button, Back returns to the Commander tab):
-        // upgrade levels and factory production of resources, factories and seaports. The left panel is
+        // upgrade levels of resources, factories and seaports (factory production is the Build subtab). The left panel is
         // this group, the map is SitesMap below: a map must not sit inside or under a controls group, so this group
         // stops left of it. A3A_GUI_fnc_siteUpgradesTab fills the panel, A3A_GUI_fnc_mainDialog "switchTab" shows and hides both.
         class SitesTab : A3A_DefaultControlsGroup
@@ -4675,8 +4692,6 @@ class A3A_MainDialog : A3A_TabbedDialog
                     h = 5 * GRID_H;
                 };
 
-                // Overlaps the factory production controls below on purpose: fn_siteUpgradesTab "update" shrinks it
-                // to h = 36 * GRID_H while a factory is selected, and sets it back to 72 for other sites
                 class SiteInfo : A3A_StructuredText
                 {
                     idc = A3A_IDC_SITEUPGRADESINFO;
@@ -4685,68 +4700,6 @@ class A3A_MainDialog : A3A_TabbedDialog
                     y = 10 * GRID_H;
                     w = 48 * GRID_W;
                     h = 72 * GRID_H;
-                };
-
-                // Factory production, shown by fn_siteUpgradesTab "update" only while a factory is selected.
-                // All five start hidden, "update" sets the visibility of each one after the tab group is shown.
-                class BuildLabel : A3A_Text
-                {
-                    idc = A3A_IDC_SITEBUILDLABEL;
-                    show = false;
-                    text = $STR_antistasi_dialogs_buy_site_upgrades_build_label;
-                    x = 2 * GRID_W;
-                    y = 47 * GRID_H;
-                    w = 48 * GRID_W;
-                    h = 4 * GRID_H;
-                };
-
-                // Shares its rectangle with BuildStatus: BuildSearch and BuildList are shown when the factory can
-                // build, BuildStatus instead when it is busy or cannot build (fn_siteUpgradesTab "update")
-                class BuildSearch : A3A_Edit
-                {
-                    idc = A3A_IDC_SITEBUILDSEARCH;
-                    show = false;
-                    onKeyUp = "[""searchChanged""] call A3A_GUI_fnc_siteUpgradesTab; false";
-                    x = 2 * GRID_W;
-                    y = 52 * GRID_H;
-                    w = 48 * GRID_W;
-                    h = 5 * GRID_H;
-                };
-
-                // Shares its rectangle with BuildStatus, see BuildSearch
-                class BuildList : A3A_Listbox
-                {
-                    idc = A3A_IDC_SITEBUILDLIST;
-                    show = false;
-                    onLBSelChanged = "[""listChanged""] call A3A_GUI_fnc_siteUpgradesTab";
-                    x = 2 * GRID_W;
-                    y = 58 * GRID_H;
-                    w = 48 * GRID_W;
-                    h = 20 * GRID_H;
-                };
-
-                // Shares its rectangle with BuildSearch and BuildList, see BuildSearch
-                class BuildStatus : A3A_StructuredText
-                {
-                    idc = A3A_IDC_SITEBUILDSTATUS;
-                    show = false;
-                    text = "";
-                    x = 2 * GRID_W;
-                    y = 52 * GRID_H;
-                    w = 48 * GRID_W;
-                    h = 26 * GRID_H;
-                };
-
-                class BuildButton : A3A_Button
-                {
-                    idc = A3A_IDC_SITEBUILDBUTTON;
-                    show = false;
-                    text = $STR_antistasi_dialogs_buy_site_upgrades_build;
-                    onButtonClick = "[""buildClicked""] call A3A_GUI_fnc_siteUpgradesTab";
-                    x = 2 * GRID_W;
-                    y = 79 * GRID_H;
-                    w = 48 * GRID_W;
-                    h = 6 * GRID_H;
                 };
 
                 class BuyButton : A3A_Button
@@ -4780,6 +4733,291 @@ class A3A_MainDialog : A3A_TabbedDialog
             alphaFadeEndScale = 3.0;
         };
 
+
+        // Factory Build subtab of the Commander tab (Build button, Back steps back one view at a time).
+        // Two views in the same rectangle, swapped by A3A_GUI_fnc_factoryBuildTab "showList" / "showPicker":
+        // FactoryListGroup (one row per rebel factory at level 1 or more, each with its own Build button) and
+        // FactoryPickerGroup (vehicle list with filters and sorting, preview and Build). A3A_GUI_fnc_mainDialog "switchTab"
+        // shows this group, which shows both views, then "update" hides the one not in use.
+        class FactoryBuildTab : A3A_DefaultControlsGroup
+        {
+            idc = A3A_IDC_FACTORYBUILDTAB;
+            show = false;
+
+            class Controls
+            {
+                // Same rectangle as FactoryPickerGroup on purpose: only one of them is shown, see the tab comment
+                class FactoryListGroup : A3A_ControlsGroupNoScrollbars
+                {
+                    idc = A3A_IDC_FACTORYLISTGROUP;
+                    x = 0;
+                    y = 0;
+                    w = DIALOG_W * GRID_W;
+                    h = DIALOG_H * GRID_H;
+
+                    class Controls
+                    {
+                        class ListTitle : A3A_SectionLabelLeft
+                        {
+                            text = $STR_antistasi_dialogs_main_factory_build_title;
+                            x = 8 * GRID_W;
+                            y = 3 * GRID_H;
+                            w = 144 * GRID_W;
+                            h = 5 * GRID_H;
+                        };
+
+                        class ListHelp : A3A_StructuredText
+                        {
+                            text = $STR_antistasi_dialogs_main_factory_build_help;
+                            x = 8 * GRID_W;
+                            y = 9 * GRID_H;
+                            w = 144 * GRID_W;
+                            h = 8 * GRID_H;
+                        };
+
+                        // Column captions over the rows fn_factoryBuildTab "showList" creates (rows group x + row offsets)
+                        class NameCaption : A3A_Text_Small
+                        {
+                            text = $STR_antistasi_dialogs_main_factory_build_factory_label;
+                            x = 9 * GRID_W;
+                            y = 18 * GRID_H;
+                            w = 56 * GRID_W;
+                            h = 4 * GRID_H;
+                        };
+
+                        class LevelCaption : NameCaption
+                        {
+                            text = $STR_antistasi_dialogs_main_factory_build_level_label;
+                            x = 66 * GRID_W;
+                            w = 12 * GRID_W;
+                        };
+
+                        class StatusCaption : NameCaption
+                        {
+                            text = $STR_antistasi_dialogs_main_factory_build_status_label;
+                            x = 78 * GRID_W;
+                            w = 48 * GRID_W;
+                        };
+
+                        // Same rectangle as FactoryListEmpty on purpose: "showList" shows this one when at least one
+                        // factory is listed, FactoryListEmpty otherwise
+                        class FactoryRowsGroup : A3A_ControlsGroupNoHScrollbars
+                        {
+                            idc = A3A_IDC_FACTORYROWSGROUP;
+                            x = 8 * GRID_W;
+                            y = 23 * GRID_H;
+                            w = 144 * GRID_W;
+                            h = 71 * GRID_H;
+
+                            class Controls {};
+                        };
+
+                        // Same rectangle as FactoryRowsGroup, see there
+                        class FactoryListEmpty : A3A_StructuredText
+                        {
+                            idc = A3A_IDC_FACTORYLISTEMPTY;
+                            text = "";
+                            x = 8 * GRID_W;
+                            y = 23 * GRID_H;
+                            w = 144 * GRID_W;
+                            h = 71 * GRID_H;
+                        };
+                    };
+                };
+
+                // Same rectangle as FactoryListGroup on purpose, see the tab comment
+                class FactoryPickerGroup : A3A_ControlsGroupNoScrollbars
+                {
+                    idc = A3A_IDC_FACTORYPICKERGROUP;
+                    x = 0;
+                    y = 0;
+                    w = DIALOG_W * GRID_W;
+                    h = DIALOG_H * GRID_H;
+
+                    class Controls
+                    {
+                        class PickerTitle : A3A_SectionLabelLeft
+                        {
+                            idc = A3A_IDC_FACTORYPICKERTITLE;
+                            text = "";
+                            x = 8 * GRID_W;
+                            y = 3 * GRID_H;
+                            w = 144 * GRID_W;
+                            h = 5 * GRID_H;
+                        };
+
+                        // Filters: name, category, armed only. Left column x 8 to 94
+                        class SearchLabel : A3A_Text
+                        {
+                            text = $STR_antistasi_dialogs_main_factory_build_search_label;
+                            x = 8 * GRID_W;
+                            y = 10 * GRID_H;
+                            w = 10 * GRID_W;
+                            h = 5 * GRID_H;
+                        };
+
+                        class SearchEdit : A3A_Edit
+                        {
+                            idc = A3A_IDC_FACTORYPICKERSEARCH;
+                            text = "";
+                            tooltip = $STR_antistasi_dialogs_main_factory_build_search_tooltip;
+                            onKeyUp = "[""filterChanged""] call A3A_GUI_fnc_factoryBuildTab; false";
+                            x = 18 * GRID_W;
+                            y = 10 * GRID_H;
+                            w = 30 * GRID_W;
+                            h = 5 * GRID_H;
+                        };
+
+                        class CategoryCombo : A3A_ComboBox
+                        {
+                            idc = A3A_IDC_FACTORYPICKERCATEGORY;
+                            tooltip = $STR_antistasi_dialogs_main_factory_build_category_tooltip;
+                            onLBSelChanged = "[""filterChanged""] call A3A_GUI_fnc_factoryBuildTab";
+                            x = 50 * GRID_W;
+                            y = 10 * GRID_H;
+                            w = 20 * GRID_W;
+                            h = 5 * GRID_H;
+                        };
+
+                        class ArmedCheckBox : A3A_CheckBox
+                        {
+                            idc = A3A_IDC_FACTORYPICKERARMED;
+                            tooltip = $STR_antistasi_dialogs_main_factory_build_armed_tooltip;
+                            onCheckedChanged = "[""filterChanged""] call A3A_GUI_fnc_factoryBuildTab";
+                            x = 72 * GRID_W;
+                            y = 10 * GRID_H;
+                            w = 5 * GRID_W;
+                            h = 5 * GRID_H;
+                        };
+
+                        class ArmedLabel : A3A_Text
+                        {
+                            text = $STR_antistasi_dialogs_main_factory_build_armed_label;
+                            x = 77 * GRID_W;
+                            y = 10 * GRID_H;
+                            w = 17 * GRID_W;
+                            h = 5 * GRID_H;
+                        };
+
+                        // Column headers. Name and Value sort the list, clicking the active one flips the direction.
+                        // X positions follow the columns of VehicleList (x 8 + 0, 0.58 and 0.79 of its width)
+                        class NameHeader : A3A_Button
+                        {
+                            idc = A3A_IDC_FACTORYPICKERHEADER_NAME;
+                            text = $STR_antistasi_dialogs_main_factory_build_name_label;
+                            tooltip = $STR_antistasi_dialogs_main_towns_sort_tooltip;
+                            onButtonClick = "[""sortBy"", [0]] call A3A_GUI_fnc_factoryBuildTab;";
+                            sizeEx = GUI_TEXT_SIZE_SMALL;
+                            x = 8 * GRID_W;
+                            y = 16 * GRID_H;
+                            w = 49 * GRID_W;
+                            h = 4 * GRID_H;
+                        };
+
+                        class PriceHeader : NameHeader
+                        {
+                            idc = A3A_IDC_FACTORYPICKERHEADER_PRICE;
+                            text = $STR_antistasi_dialogs_main_factory_build_price_label;
+                            onButtonClick = "[""sortBy"", [1]] call A3A_GUI_fnc_factoryBuildTab;";
+                            x = 58 * GRID_W;
+                            w = 17 * GRID_W;
+                        };
+
+                        class TimeCaption : A3A_Text_Small
+                        {
+                            text = $STR_antistasi_dialogs_main_factory_build_time_label;
+                            x = 76 * GRID_W;
+                            y = 16 * GRID_H;
+                            w = 18 * GRID_W;
+                            h = 4 * GRID_H;
+                        };
+
+                        class VehicleListBackground : A3A_Background
+                        {
+                            x = 8 * GRID_W;
+                            y = 21 * GRID_H;
+                            w = 86 * GRID_W;
+                            h = 68 * GRID_H;
+                        };
+
+                        class VehicleList : A3A_ListNBox
+                        {
+                            idc = A3A_IDC_FACTORYPICKERLIST;
+                            onLBSelChanged = "[""vehicleSelected""] call A3A_GUI_fnc_factoryBuildTab";
+                            onLBDblClick = "[""buildClicked""] call A3A_GUI_fnc_factoryBuildTab";
+                            x = 8 * GRID_W;
+                            y = 21 * GRID_H;
+                            w = 86 * GRID_W;
+                            h = 68 * GRID_H;
+
+                            sizeEx = GUI_TEXT_SIZE_MEDIUM;
+                            rowHeight = 4 * GRID_H;
+                            columns[] = {0, 0.58, 0.79}; // Name, Value, Build time
+                        };
+
+                        class CountText : A3A_Text_Small
+                        {
+                            idc = A3A_IDC_FACTORYPICKERCOUNT;
+                            text = "";
+                            x = 8 * GRID_W;
+                            y = 90 * GRID_H;
+                            w = 86 * GRID_W;
+                            h = 4 * GRID_H;
+                        };
+
+                        // Right column x 98 to 152: preview, name, details and the Build button
+                        class PreviewBackground : A3A_Background
+                        {
+                            x = 98 * GRID_W;
+                            y = 10 * GRID_H;
+                            w = 54 * GRID_W;
+                            h = 30 * GRID_H;
+                        };
+
+                        class PreviewPicture : A3A_Picture
+                        {
+                            idc = A3A_IDC_FACTORYPICKERPREVIEW;
+                            text = "";
+                            x = 98 * GRID_W;
+                            y = 10 * GRID_H;
+                            w = 54 * GRID_W;
+                            h = 30 * GRID_H;
+                        };
+
+                        class VehicleName : A3A_SectionLabelLeft
+                        {
+                            idc = A3A_IDC_FACTORYPICKERNAME;
+                            text = "";
+                            x = 98 * GRID_W;
+                            y = 42 * GRID_H;
+                            w = 54 * GRID_W;
+                            h = 5 * GRID_H;
+                        };
+
+                        class VehicleInfo : A3A_StructuredText
+                        {
+                            idc = A3A_IDC_FACTORYPICKERINFO;
+                            text = "";
+                            x = 98 * GRID_W;
+                            y = 48 * GRID_H;
+                            w = 54 * GRID_W;
+                            h = 36 * GRID_H;
+                        };
+
+                        class BuildButton : A3A_ShortcutButton
+                        {
+                            idc = A3A_IDC_FACTORYPICKERBUILD;
+                            text = $STR_antistasi_dialogs_buy_site_upgrades_build;
+                            onButtonClick = "[""buildClicked""] call A3A_GUI_fnc_factoryBuildTab";
+                            x = 98 * GRID_W;
+                            y = 86 * GRID_H;
+                            w = 54 * GRID_W;
+                            h = 8 * GRID_H;
+                        };
+                    };
+                };
+            };
+        };
 
         // Close and Back buttons
         class BackButton : A3A_BackButton
