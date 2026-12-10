@@ -386,7 +386,7 @@ switch (_mode) do
 
             private _groupCountText = _display ctrlCreate ["A3A_Text", -1, _itemControlsGroup];
             _groupCountText ctrlSetPosition [6 * GRID_W, 8 * GRID_H, 16 * GRID_W, 4 * GRID_H];
-            _groupCountText ctrlSetText format["%1 / %2", _aliveUnits, count _units];
+            _groupCountText ctrlSetText format["%1 / %2", _ableToCombat, _aliveUnits];
             _groupCountText ctrlSetTooltip localize "STR_antistasi_dialogs_main_hc_unit_count_tooltip";
             _groupCountText ctrlCommit 0;
 
