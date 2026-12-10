@@ -17,9 +17,15 @@ if (isMultiplayer) exitWith {_unit setVariable ["respawning",false]; _unit setDa
 _unit spawn {
     sleep 15;
     _group = group _this;
-    _newPlayer = [_group, "a3a_unit_player", getMarkerPos "respawn_guerrila", [],0, "NONE"] call A3A_fnc_createUnit;
-    selectPlayer _newPlayer;
+    private _identity = createHashMapFromArray [
+        ["firstName", name _this],
+        ["face", face _this], 
+        ["speaker", speaker _this],
+        ["pitch", pitch _this]
+    ];
     [_this] joinSilent grpNull;
+    _newPlayer = [_group, "a3a_unit_player", getMarkerPos "respawn_guerrila", [],0, "NONE", _identity] call A3A_fnc_createUnit;
+    selectPlayer _newPlayer;
     [_newPlayer] call A3A_fnc_initRevive;
     private _module = allCurators#0;
     unassignCurator _module;
