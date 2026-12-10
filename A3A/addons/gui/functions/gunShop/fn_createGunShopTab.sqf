@@ -166,8 +166,8 @@ private _createdCtrls = [];
     private _stockArsenalStr = switch true do {
         case (_stockArsenal isEqualTo -1): { format [localize "STR_antistasi_gun_shop_stock_arsenal", "Unlocked"] }; // just in case, but unlocked items shouldn't be here
         case (minWeaps isEqualTo -1): { format [localize "STR_antistasi_gun_shop_stock_arsenal" + "; " + localize "STR_antistasi_gun_shop_unlocks_disabled", _stockArsenal] };
-        case (_className in AllMissileLaunchers && {allowGuidedLaunchers isEqualTo 0});
-        case (_className in AllRocketLaunchers && {allowUnguidedLaunchers isEqualTo 0});
+        case (_className in (AllMissileLaunchers + allMagMissile) && {allowGuidedLaunchers isEqualTo 0});
+        case (_className in (AllRocketLaunchers + allMagRocket) && {allowUnguidedLaunchers isEqualTo 0});
         case (_className in AllExplosives && {allowUnlockedExplosives isEqualTo 0}): { format [localize "STR_antistasi_gun_shop_stock_arsenal" + "; " + localize "STR_antistasi_gun_shop_unlocks_disabled_specific", _stockArsenal] };
         default { format [localize "STR_antistasi_gun_shop_stock_arsenal" + "; ", _stockArsenal] + format [localize "STR_antistasi_gun_shop_unlock_amount", minWeaps] };
     };
