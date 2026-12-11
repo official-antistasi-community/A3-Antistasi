@@ -17,9 +17,18 @@ if (isMultiplayer) exitWith {_unit setVariable ["respawning",false]; _unit setDa
 _unit spawn {
     sleep 15;
     _group = group _this;
-    _newPlayer = [_group, "a3a_unit_player", getMarkerPos "respawn_guerrila", [],0, "NONE"] call A3A_fnc_createUnit;
+    private _identity = createHashMapFromArray [
+        ["firstName", name _this],
+        ["face", face _this], 
+        ["speaker", speaker _this],
+        ["pitch", pitch _this]
+    ];
+    _newPlayer = [_group, "a3a_unit_player", getMarkerPos "respawn_guerrila", [],0, "NONE", _identity] call A3A_fnc_createUnit;
     selectPlayer _newPlayer;
+    _tasks = _this call BIS_fnc_tasksUnit;
+    { [_x, false] call BIS_fnc_taskSetCurrent } forEach _tasks;
     [_this] joinSilent grpNull;
+    _newPlayer joinAsSilent [_group, 1];
     [_newPlayer] call A3A_fnc_initRevive;
     private _module = allCurators#0;
     unassignCurator _module;
@@ -28,4 +37,5 @@ _unit spawn {
     [_newPlayer, _this] call A3A_fnc_onPlayerRespawn;
     _this setDamage 1;
     _this setVariable ["respawning",false];
+    [] spawn A3A_fnc_briefing;
 };
