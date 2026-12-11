@@ -14,7 +14,7 @@ Return Value:
 Scope: Clients
 Environment: Scheduled
 Public: No
-Dependencies: HR_GRG_fnc_confirmPlacement, A3A_fnc_junkyardRepairPurchase, A3A_fnc_junkyardClock
+Dependencies: HR_GRG_fnc_confirmPlacement, A3A_fnc_junkyardRepairPurchase, A3A_fnc_junkyardClock, A3A_fnc_junkyardDiscountedPrice
 
 Example:
     [12, false] spawn A3A_fnc_junkyardRepairBuy;
@@ -33,6 +33,8 @@ if !(player inArea "Synd_HQ") exitWith { [_titleStr, localize "STR_A3A_fn_junkya
 private _index = A3A_junkyardRepairs findIf { _x#0 == _id };
 if (_index == -1) exitWith { [_titleStr, localize "STR_A3A_fn_junkyard_repair_gone"] call A3A_fnc_customHint };
 (A3A_junkyardRepairs # _index) params ["", "_class", "_cost", "", "_readyAt"];
+// Listed price with the Workshop discount of the factories held right now
+_cost = ([_cost] call A3A_fnc_junkyardDiscountedPrice) # 0;
 if (_readyAt > call A3A_fnc_junkyardClock) exitWith { [_titleStr, localize "STR_A3A_fn_junkyard_repair_notReady"] call A3A_fnc_customHint };
 
 if (_useFactionFunds and {!([player] call A3A_fnc_isCommandStaff)}) then { _useFactionFunds = false };

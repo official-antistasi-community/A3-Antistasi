@@ -14,7 +14,7 @@ Return Value:
 Scope: Server
 Environment: Unscheduled
 Public: No
-Dependencies: A3A_fnc_resourcesFIA, A3A_fnc_resourcesPlayer, A3A_fnc_rebelVehPlacedWorker
+Dependencies: A3A_fnc_resourcesFIA, A3A_fnc_resourcesPlayer, A3A_fnc_rebelVehPlacedWorker, A3A_fnc_junkyardDiscountedPrice
 
 Example:
     [_vehicle, player, true] remoteExecCall ["A3A_fnc_junkyardPurchase", 2];
@@ -37,7 +37,8 @@ private _fnc_fail = {
 
 private _index = A3A_junkyardStock findIf { _x#0 == _class };
 if (_index == -1) exitWith { [localize "STR_A3A_fn_junkyard_soldOut"] call _fnc_fail };
-private _cost = A3A_junkyardStock # _index # 1;
+// Listed price with the Workshop discount of the factories held right now
+private _cost = ([A3A_junkyardStock # _index # 1] call A3A_fnc_junkyardDiscountedPrice) # 0;
 
 if (_useFactionFunds and {!([_player] call A3A_fnc_isCommandStaff)}) then { _useFactionFunds = false };
 private _paid = if (_useFactionFunds) then {

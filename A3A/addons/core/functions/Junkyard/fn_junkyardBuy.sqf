@@ -13,7 +13,7 @@ Return Value:
 Scope: Clients
 Environment: Scheduled
 Public: No
-Dependencies: HR_GRG_fnc_confirmPlacement, A3A_fnc_junkyardPurchase, A3A_fnc_junkyardApplyWreckState
+Dependencies: HR_GRG_fnc_confirmPlacement, A3A_fnc_junkyardPurchase, A3A_fnc_junkyardApplyWreckState, A3A_fnc_junkyardDiscountedPrice
 
 Example:
     ["C_Offroad_01_F", false] spawn A3A_fnc_junkyardBuy;
@@ -31,7 +31,8 @@ if !(player inArea "Synd_HQ") exitWith { [_titleStr, localize "STR_A3A_fn_junkya
 
 private _index = A3A_junkyardStock findIf { _x#0 == _class };
 if (_index == -1) exitWith { [_titleStr, localize "STR_A3A_fn_junkyard_soldOut"] call A3A_fnc_customHint };
-private _cost = A3A_junkyardStock # _index # 1;
+// Listed price with the Workshop discount of the factories held right now
+private _cost = ([A3A_junkyardStock # _index # 1] call A3A_fnc_junkyardDiscountedPrice) # 0;
 
 if (_useFactionFunds and {!([player] call A3A_fnc_isCommandStaff)}) then { _useFactionFunds = false };
 private _funds = if (_useFactionFunds) then { server getVariable ["resourcesFIA", 0] } else { player getVariable ["moneyX", 0] };
