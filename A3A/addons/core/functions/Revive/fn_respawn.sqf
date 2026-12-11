@@ -23,9 +23,9 @@ _unit spawn {
         ["speaker", speaker _this],
         ["pitch", pitch _this]
     ];
-    [_this] joinSilent grpNull;
     _newPlayer = [_group, "a3a_unit_player", getMarkerPos "respawn_guerrila", [],0, "NONE", _identity] call A3A_fnc_createUnit;
     selectPlayer _newPlayer;
+    [_this] joinSilent grpNull;
     [_newPlayer] call A3A_fnc_initRevive;
     private _module = allCurators#0;
     unassignCurator _module;
@@ -34,4 +34,5 @@ _unit spawn {
     [_newPlayer, _this] call A3A_fnc_onPlayerRespawn;
     _this setDamage 1;
     _this setVariable ["respawning",false];
+    [] spawn A3A_fnc_briefing;
 };
