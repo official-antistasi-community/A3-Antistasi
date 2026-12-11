@@ -3,8 +3,10 @@ Maintainer: Shoter
     Junkyard price of a wrecked vehicle. Tier table by faction category, with a fallback by vehicle kind
     for classes that belong to no faction in the conflict. Armament and armor raise the price: the strongest weapon
     sets a multiplier by weapon tier (see A3A_fnc_getVehicleWeaponTiers) with a little extra per additional weapon,
-    and the config armor value adds a capped premium. Adds a small random jitter and rounds.
+    and the config armor value adds a capped premium. The result is then compressed at the top end: 300 € stays
+    300 €, 200000 € becomes a third of that, smoothly in between. Adds a small random jitter and rounds.
     Tune the numbers in this file only. Civilian tiers are priced at 3x and everything else at 2x of the original table.
+    The tier table and the fallback hold prices before the compression.
 
 Arguments:
     <STRING> Vehicle class name
@@ -67,7 +69,7 @@ private _tiers = [
     [OccAndInv("vehiclesLightArmed"), 5000],
     [OccAndInv("vehiclesGunBoats"), 6000],
 
-    // Military ground vehicles, before the armament and armor multipliers: up to 20000 after jitter, except tanks, artillery and heavy tanks which go up to 40000
+    // Military ground vehicles, before the armament and armor multipliers and the top end compression
     [OccAndInv("vehiclesLightAPCs"), 5000],
     [OccAndInv("vehiclesAPCs") + OccAndInv("vehiclesAmphibious") + OccAndInv("vehiclesRadar"), 8000],
     [OccAndInv("vehiclesIFVs"), 11000],
@@ -119,6 +121,17 @@ if (_weaponTiers isNotEqualTo []) then {
 
 // Armor premium
 _base = _base * ((1 + (getNumber (_cfg >> "armor") / _armorDivisor)) min _armorMultiplierMax);
+
+// Top end compression: prices above the floor are pulled down on a log scale, so a civilian car keeps its price
+// and the 200000 € reference (a jet before multipliers) costs a third. A3A_fnc_junkyardComplexity uses the same
+// floor and the compressed reference, keep the three numbers in step.
+private _compressFloor = 300;
+private _compressReference = 200000;
+private _compressDivisor = 3;
+if (_base > _compressFloor) then {
+    private _exponent = 1 - (log _compressDivisor) / (log (_compressReference / _compressFloor));
+    _base = _compressFloor * ((_base / _compressFloor) ^ _exponent);
+};
 
 // Jitter and rounding, same brackets as the gun shop
 private _price = _base * (0.85 + random 0.3);
