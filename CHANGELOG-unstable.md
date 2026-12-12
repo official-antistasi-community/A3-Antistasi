@@ -1,5 +1,10 @@
 # Unstable changelog
 
+## 2026-12-11 - Bigger player squads
+
+### Changed
+- A player's own squad can now hold **30 units** instead of 10. The count still includes you, other players in your group, and squad members who lost radio contact, so a solo squad leader can recruit up to 29 AI. Recruited AI run on the squad leader's computer, so a very large squad can cost that player some frame rate.
+
 ## 2026-11-18 - Windows stay open, rotation keys, junkyard repair cancel
 
 ### Added
