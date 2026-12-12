@@ -1,5 +1,15 @@
 # Unstable changelog
 
+## 2026-12-12 - Anti-air units track aircraft
+
+### Changed
+- **Anti-air units always know about enemy aircraft within 5 km.** Every 10 seconds, AI soldiers carrying an anti-air launcher and AI gunners of anti-air statics and anti-air vehicles are told about every enemy aircraft with a crew inside that range, drones included. This applies to occupiers, invaders and rebels alike, including rebel garrisons, your own squad and High Command squads. Before, they only knew what they had spotted themselves.
+- Expect enemy anti-air to react to your helicopters and planes much earlier, and your own anti-air to do the same against enemy air support. They still need a line of sight to shoot.
+- Undercover flights are not affected: civilian aircraft flown undercover and empty aircraft are not reported. After flying a military aircraft near enemy anti-air it can take longer before you are able to go undercover close to them.
+
+### Fixed
+- Soldiers with an anti-air launcher were meant to be told about nearby aircraft when they spawn, but never were. Only vehicle and static gunners got that information.
+
 ## 2026-12-12 - Admin cheat menu
 
 ### Added

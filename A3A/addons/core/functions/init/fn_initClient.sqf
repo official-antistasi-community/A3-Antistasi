@@ -37,6 +37,9 @@ enableEnvironment [false, true];
 if !(isServer) then {
     call A3A_fnc_initVarCommon;
 
+    // AA units local to this machine (HC units, player's own AI) learn about hostile aircraft
+    [] spawn A3A_fnc_airAwarenessLoop;
+
     [] execVM QPATHTOFOLDER(Scripts\fn_advancedTowingInit.sqf);
 
     Info("Running client JNA preload");
