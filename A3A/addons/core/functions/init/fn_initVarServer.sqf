@@ -526,7 +526,7 @@ ONLY_DECLARE_SERVER_VAR(A3A_siteUpgradeLevelCap);
 ONLY_DECLARE_SERVER_VAR(A3A_siteUpgradeResHRPool);
 ONLY_DECLARE_SERVER_VAR(A3A_siteUpgradeSeaHR);
 ONLY_DECLARE_SERVER_VAR(A3A_siteUpgradeHRCap);
-ONLY_DECLARE_SERVER_VAR(A3A_siteUpgradeFortifiedGarrison);
+ONLY_DECLARE_SERVER_VAR(A3A_siteUpgradeResMoneyPool);
 ONLY_DECLARE_SERVER_VAR(A3A_siteUpgradeCompanyTownRange);
 ONLY_DECLARE_SERVER_VAR(A3A_siteUpgradeBonusesActive);
 ONLY_DECLARE_SERVER_VAR(A3A_siteUpgradeLandingDiscount);

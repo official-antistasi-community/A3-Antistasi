@@ -2985,7 +2985,7 @@ class A3A_MainDialog : A3A_TabbedDialog
                     x = 101 * GRID_W;
                     y = 12 * GRID_H;
                     w = 44 * GRID_W;
-                    h = 86 * GRID_H;
+                    h = 88 * GRID_H;
 
                     class controls
                     {
@@ -3016,7 +3016,7 @@ class A3A_MainDialog : A3A_TabbedDialog
                             text = $STR_antistasi_dialogs_main_ai_management_dismiss_button;
                             onButtonClick = "[""dismissButtonClicked""] call A3A_GUI_fnc_aiManagementTab";
                             x = 0 * GRID_W;
-                            y = 12 * GRID_H;
+                            y = 11 * GRID_H;
                             w = 32 * GRID_W;
                             h = 10 * GRID_H;
                         };
@@ -3026,7 +3026,7 @@ class A3A_MainDialog : A3A_TabbedDialog
                             idc = A3A_IDC_AIDISMISSICON;
                             text = A3A_Icon_Dismiss;
                             x = 36 * GRID_W;
-                            y = 13 * GRID_H;
+                            y = 12 * GRID_H;
                             w = 8 * GRID_W;
                             h = 8 * GRID_H;
                         };
@@ -3037,7 +3037,7 @@ class A3A_MainDialog : A3A_TabbedDialog
                             text = $STR_antistasi_dialogs_main_ai_management_auto_rearm_button;
                             onButtonClick = "[""autoLootButtonClicked""] call A3A_GUI_fnc_aiManagementTab";
                             x = 0 * GRID_W;
-                            y = 24 * GRID_H;
+                            y = 22 * GRID_H;
                             w = 32 * GRID_W;
                             h = 10 * GRID_H;
                         };
@@ -3047,7 +3047,29 @@ class A3A_MainDialog : A3A_TabbedDialog
                             idc = A3A_IDC_AIAUTOLOOTICON;
                             text = A3A_Icon_Rearm;
                             x = 36 * GRID_W;
-                            y = 25 * GRID_H;
+                            y = 23 * GRID_H;
+                            w = 8 * GRID_W;
+                            h = 8 * GRID_H;
+                        };
+
+                        // Opens the vehicle service dialog for the vehicle the selected AI sit in, see "rearmVehicleButtonClicked"
+                        class RearmVehicleButton : A3A_ShortcutButton
+                        {
+                            idc = A3A_IDC_AIREARMVEHBUTTON;
+                            text = $STR_antistasi_dialogs_main_ai_management_rearm_vehicle_button;
+                            onButtonClick = "[""rearmVehicleButtonClicked""] call A3A_GUI_fnc_aiManagementTab";
+                            x = 0 * GRID_W;
+                            y = 33 * GRID_H;
+                            w = 32 * GRID_W;
+                            h = 10 * GRID_H;
+                        };
+
+                        class RearmVehicleIcon : A3A_Picture
+                        {
+                            idc = A3A_IDC_AIREARMVEHICON;
+                            text = A3A_Icon_Rearm;
+                            x = 36 * GRID_W;
+                            y = 34 * GRID_H;
                             w = 8 * GRID_W;
                             h = 8 * GRID_H;
                         };
@@ -3058,7 +3080,7 @@ class A3A_MainDialog : A3A_TabbedDialog
                             text = $STR_antistasi_dialogs_main_ai_management_auto_heal_button;
                             onButtonClick = "[""autoHealButtonClicked""] call A3A_GUI_fnc_aiManagementTab";
                             x = 0 * GRID_W;
-                            y = 36 * GRID_H;
+                            y = 44 * GRID_H;
                             w = 32 * GRID_W;
                             h = 10 * GRID_H;
                         };
@@ -3068,7 +3090,7 @@ class A3A_MainDialog : A3A_TabbedDialog
                             idc = A3A_IDC_AIAUTOHEALICON;
                             text = A3A_Icon_Heal;
                             x = 36 * GRID_W;
-                            y = 37 * GRID_H;
+                            y = 45 * GRID_H;
                             w = 8 * GRID_W;
                             h = 8 * GRID_H;
                         };
@@ -3079,7 +3101,7 @@ class A3A_MainDialog : A3A_TabbedDialog
                             text = $STR_antistasi_dialogs_main_convertToSquad_button;
                             onButtonClick = "[""convertSquadButtonClicked""] call A3A_GUI_fnc_aiManagementTab";
                             x = 0 * GRID_W;
-                            y = 48 * GRID_H;
+                            y = 55 * GRID_H;
                             w = 32 * GRID_W;
                             h = 10 * GRID_H;
                         };
@@ -3089,7 +3111,7 @@ class A3A_MainDialog : A3A_TabbedDialog
                             idc = A3A_IDC_AICONVERTTOSQUADICON;
                             text = A3A_Icon_None;
                             x = 36 * GRID_W;
-                            y = 49 * GRID_H;
+                            y = 56 * GRID_H;
                             w = 8 * GRID_W;
                             h = 8 * GRID_H;
                         };
@@ -3101,7 +3123,7 @@ class A3A_MainDialog : A3A_TabbedDialog
                             text = $STR_antistasi_dialogs_main_ai_management_scrap_button;
                             onButtonClick = "[""scrapWreckButtonClicked"", [""scrap""]] call A3A_GUI_fnc_aiManagementTab";
                             x = 0 * GRID_W;
-                            y = 60 * GRID_H;
+                            y = 66 * GRID_H;
                             w = 32 * GRID_W;
                             h = 10 * GRID_H;
                         };
@@ -3111,7 +3133,7 @@ class A3A_MainDialog : A3A_TabbedDialog
                             idc = A3A_IDC_AISCRAPICON;
                             text = A3A_Icon_Repair;
                             x = 36 * GRID_W;
-                            y = 61 * GRID_H;
+                            y = 67 * GRID_H;
                             w = 8 * GRID_W;
                             h = 8 * GRID_H;
                         };
@@ -3122,7 +3144,7 @@ class A3A_MainDialog : A3A_TabbedDialog
                             text = $STR_antistasi_dialogs_main_ai_management_retrieve_button;
                             onButtonClick = "[""scrapWreckButtonClicked"", [""retrieve""]] call A3A_GUI_fnc_aiManagementTab";
                             x = 0 * GRID_W;
-                            y = 72 * GRID_H;
+                            y = 77 * GRID_H;
                             w = 32 * GRID_W;
                             h = 10 * GRID_H;
                         };
@@ -3132,7 +3154,7 @@ class A3A_MainDialog : A3A_TabbedDialog
                             idc = A3A_IDC_AIRETRIEVEICON;
                             text = A3A_Icon_DeliverVehicle;
                             x = 36 * GRID_W;
-                            y = 73 * GRID_H;
+                            y = 78 * GRID_H;
                             w = 8 * GRID_W;
                             h = 8 * GRID_H;
                         };

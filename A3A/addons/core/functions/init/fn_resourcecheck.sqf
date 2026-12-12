@@ -53,11 +53,12 @@ while {true} do
 	[] spawn A3A_fnc_checkCampaignEnd; // check for population win
 
 	// Resources add money, factories and seaports the multiplier. Each site upgrade level adds 10% of the site's part
-	([] call A3A_fnc_siteUpgradeIncome) params ["_siteRes", "_siteFact", "_siteSea", "_siteHR", "_baseRes", "_baseFact", "_baseSea"];
+	([] call A3A_fnc_siteUpgradeIncome) params ["_siteRes", "_siteFact", "_siteSea", "_siteHR", "_baseRes", "_baseFact", "_baseSea", "_siteBoost"];
 	private _resBoost = 1 + _siteFact + _siteSea;
 	// What the site levels added, after the multiplier, goes into the report's upgrade line
-	_upgradeRes = _upgradeRes + (_resAdd + _siteRes) * _resBoost - (_resAdd + _baseRes) * (1 + _baseFact + _baseSea);
-	_resAdd = (_resAdd + _siteRes) * _resBoost;
+	// The Income boost of level 5 resources is flat money on top, outside the multiplier
+	_upgradeRes = _upgradeRes + (_resAdd + _siteRes) * _resBoost - (_resAdd + _baseRes) * (1 + _baseFact + _baseSea) + _siteBoost;
+	_resAdd = (_resAdd + _siteRes) * _resBoost + _siteBoost;
 	_hrAdd = _hrAdd + _siteHR;
 	_upgradeHR = _upgradeHR + _siteHR;
 

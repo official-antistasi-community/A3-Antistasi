@@ -18,6 +18,8 @@ server setVariable ["resourcesFIA", 1000000, true];
 server setVariable ["hr", 100, true];
 A3A_cityInvest = createHashMap;
 A3A_townUpgradeTrucks = createHashMap;
+// The money, HR and town side were just set, a later write would fall back to them for a frame
+SETTLE;
 
 private _group = createGroup teamPlayer;
 private _buyer = _group createUnit [typeOf petros, markerPos "Synd_HQ", [], 0, "NONE"];

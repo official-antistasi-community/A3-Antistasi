@@ -100,8 +100,11 @@ Helpers (`test.hpp` macros, or call the functions directly):
 | `FAIL(msg)` | `A3A_test_fnc_fail` | Records a failure. Combine it with `exitWith` to stop the test. |
 | `INFO(msg)` | `A3A_test_fnc_info` | Note kept in `results.json`, printed with `-ShowInfo`. |
 | `WAIT_UNTIL(cond, timeout)` | `A3A_test_fnc_waitUntil` | Waits for the condition and returns `false` on timeout. |
+| `SETTLE;` | `A3A_test_fnc_settle` | Waits 5 frames. Use it after writing the same broadcast variable in more than one frame, before reading it. See below. |
 
 Arma's preprocessor splits macro arguments on commas, including commas inside `[]`. Put arrays and `format [...]` calls in a local variable first, or call the function form.
+
+Broadcast variables fall back for a moment. On the dedicated server a variable written with `setVariable [name, value, true]` is applied a second time two frames later. If the test or the mission wrote a newer value in between, the variable holds the older value again for a frame or two. Two side changes of one site in a row do this to `sidesX`, and a purchase right after the test set the money does it to `resourcesFIA`. Put `SETTLE;` after such a step, before the test reads the variable or restores it without a broadcast. `publicVariable` does not do this. The runner settles once after every test.
 
 Statuses:
 

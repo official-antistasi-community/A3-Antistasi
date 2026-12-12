@@ -1487,6 +1487,15 @@
       <Key ID="STR_antistasi_dialogs_main_ai_management_retrieve_tooltip">
         <Original>Each selected AI walks to the nearest free wreck the junkyard can repair and retrieves it for the Vehicle repair tab. Pays half of scrapping.</Original>
       </Key>
+      <Key ID="STR_antistasi_dialogs_main_ai_management_rearm_vehicle_button">
+        <Original>Rearm vehicle</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_ai_management_rearm_vehicle_tooltip">
+        <Original>Rearm the vehicle the selected AI sit in, from wherever you are. Needs an ammo truck, container or crate with ammo points within 25m of that vehicle.</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_ai_management_rearm_vehicle_select_tooltip">
+        <Original>Select AI that sit in one vehicle</Original>
+      </Key>
       <Key ID="STR_antistasi_dialogs_main_convertToSquad_button">
         <Original>Convert To HC Squad</Original>
         <Spanish>Convertir a escuadra de alto mando</Spanish>
@@ -7175,6 +7184,9 @@
         <Original>The target vehicle was moved too far away and cannot be repaired.</Original>
         <Czech>Vozidlo je moc daleko a nemůže být opraveno.</Czech>
         <Spanish>El vehículo objetivo fue movido demasiado lejos y no puede ser reparado.</Spanish>
+      </Key>
+      <Key ID="STR_antistasi_vehService_remoteLost">
+        <Original>The vehicle was destroyed and cannot be serviced.</Original>
       </Key>
       <Key ID="STR_antistasi_vehService_tooFarRefuel">
         <Original>The target vehicle was moved too far away and cannot be refueled.</Original>

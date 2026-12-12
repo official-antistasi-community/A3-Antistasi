@@ -1,4 +1,4 @@
-// @description: Site upgrade bonuses of levels 3 to 7: HR pool and cap, Fortified compound garrison and free rebuild, Company town, Smugglers
+// @description: Site upgrade bonuses of levels 3 to 7: HR pool and cap, Income boost money pool, Company town, Smugglers
 // @timeout: 120
 // @start: new
 // @world: Altis
@@ -71,34 +71,30 @@ ASSERT(abs (_hrNoSea - 2 * _pool) < 0.001, "enemy-held seaport gives no voluntee
 private _seaStored = [_sea, false] call A3A_fnc_siteLevel;
 ASSERT_EQ(_seaStored, 4, "captured seaport dropped one level");
 [teamPlayer, _sea, true] call A3A_fnc_markerChange;
+// Two side changes of one site in a row: without this the seaport reads as enemy-held again for a frame
+SETTLE;
 [_sea, 3] call A3A_fnc_siteLevelSet;
 
-// Fortified compound: +50% of the base on top of the level bonus, resources only
+// Income boost: every level 5 resource pays its share of the money pool, a level 3 one nothing
+private _moneyShare = A3A_siteUpgradeResMoneyPool / count resourcesX;
+private _boost1 = ([] call A3A_fnc_siteUpgradeIncome) # 7;
+ASSERT(abs (_boost1 - _moneyShare) < 0.001, "one level 5 resource gives its share of the money pool");
+[_resTown, 5] call A3A_fnc_siteLevelSet;
+private _boost2 = ([] call A3A_fnc_siteUpgradeIncome) # 7;
+ASSERT(abs (_boost2 - 2 * _moneyShare) < 0.001, "two level 5 resources give two shares");
+// A destroyed level 5 resource gives nothing
+destroyedSites pushBackUnique _resTown;
+private _boostDestroyed = ([] call A3A_fnc_siteUpgradeIncome) # 7;
+destroyedSites = destroyedSites - [_resTown];
+ASSERT(abs (_boostDestroyed - _moneyShare) < 0.001, "destroyed resource gives no Income boost");
+[_resTown, 3] call A3A_fnc_siteLevelSet;
+
+// Level 5 adds only the per-level garrison bonus
 if (A3A_rebelGarrisonLimit != -1) then {
     private _limit5 = [_res2] call A3A_fnc_getGarrisonLimit;
-    private _expected5 = round (A3A_rebelGarrisonLimit * 0.5 * (1 + 0.2 * 5 + 0.5));
+    private _expected5 = round (A3A_rebelGarrisonLimit * 0.5 * (1 + 0.2 * 5));
     ASSERT_EQ(_limit5, _expected5, "level 5 resource garrison limit");
-    private _limit3 = [_resTown] call A3A_fnc_getGarrisonLimit;
-    private _expected3 = round (A3A_rebelGarrisonLimit * 0.5 * (1 + 0.2 * 3));
-    ASSERT_EQ(_limit3, _expected3, "level 3 resource has no Fortified bonus");
 };
-
-// Fortified compound: the destroyed level 5 resource is rebuilt for free, a level 3 one costs 5000
-destroyedSites pushBackUnique _res2;
-destroyedSites pushBackUnique _resTown;
-publicVariable "destroyedSites";
-private _fundsBefore = server getVariable "resourcesFIA";
-[_res2] call A3A_fnc_rebuildAssets;
-ASSERT(!(_res2 in destroyedSites), "level 5 resource rebuilt");
-sleep 2;
-private _rebuildSettled = WAIT_UNTIL(!resourcesIsChanging, 10);
-ASSERT(_rebuildSettled, "money settled after the free rebuild");
-private _fundsFree = server getVariable "resourcesFIA";
-ASSERT_EQ(_fundsFree, _fundsBefore, "free rebuild charged nothing");
-[_resTown] call A3A_fnc_rebuildAssets;
-ASSERT(!(_resTown in destroyedSites), "level 3 resource rebuilt");
-private _charged = WAIT_UNTIL((server getVariable "resourcesFIA") == _fundsBefore - 5000, 10);
-ASSERT(_charged, "paid rebuild charged 5000");
 
 // Company town: +1 support for the nearest rebel town, civilian death losses halved
 sidesX setVariable [_town, teamPlayer, true];
@@ -114,6 +110,8 @@ ASSERT_EQ(count _uniqueTowns, count A3A_siteCompanyTowns, "each town counted onc
 if (_expectedTown == _town) then {
     private _support = (A3A_cityData getVariable _town) # 1;
     ASSERT(_support > 60 and {_support <= 63}, "Company town added support once");
+    // The tick broadcast the town data, let that land before the local reset to 60
+    SETTLE;
     call _fnc_support60;
     [-1, _town, false, true] call A3A_fnc_citySupportChange;
     private _afterDeath = (A3A_cityData getVariable _town) # 1;
@@ -137,7 +135,8 @@ private _report = [10, 1000, 0, 0, 0, false, "", 5] call A3A_fnc_incomeReportTex
 private _smugglerLine = format [localize "STR_A3A_fn_siteUpgrades_smugglers", 5];
 ASSERT(_smugglerLine in _report, "income report has the Smugglers line");
 
-// Restore
+// Restore. The town data below is restored without a broadcast, so earlier broadcasts have to land first
+SETTLE;
 A3A_siteLevels = createHashMap;
 publicVariable "A3A_siteLevels";
 A3A_siteCompanyTowns = [];
