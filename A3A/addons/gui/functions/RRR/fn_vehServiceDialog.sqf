@@ -37,15 +37,27 @@ params[
     ["_mode","onLoad"],
     ["_params", []]
 ];
+// Get display
+private _display = findDisplay A3A_IDD_VEHSERVICEDIALOG;
+
+// Remote service: the AI Management tab ("rearmVehicleButtonClicked") sets A3A_GUI_vehServiceTarget right before it opens
+// this dialog. The first call for a new display takes that vehicle over and clears the global, so the normal
+// look-at-a-vehicle use never inherits it. Remote mode services that vehicle and looks for supplies around it, not around the player.
+if (!isNull _display && {isNil {_display getVariable "A3A_serviceRemote"}}) then {
+    private _target = missionNamespace getVariable ["A3A_GUI_vehServiceTarget", objNull];
+    A3A_GUI_vehServiceTarget = nil;
+    _display setVariable ["A3A_serviceRemote", !isNull _target];
+    _display setVariable ["A3A_serviceTarget", _target];
+};
+private _isRemote = !isNull _display && {_display getVariable ["A3A_serviceRemote", false]};
+
 // setup easy reference config paths
-private _veh = cursorObject; // todo; replace across all actions with more forgiving raycast
+private _veh = if (_isRemote) then {_display getVariable ["A3A_serviceTarget", objNull]} else {cursorObject}; // todo; replace across all actions with more forgiving raycast
+private _supplyCenter = if (_isRemote) then {_veh} else {player};       // supply vehicles are searched within 25m of this
 private _vehClass = typeOf _veh;
 private _vehConfig = configFile >> "CfgVehicles" >> _vehClass;
 private _pylonConfig =  _vehConfig >> "Components" >> "TransportPylonsComponent";
 private _vehName = getText (_vehConfig >> "displayName");
-
-// Get display
-private _display = findDisplay A3A_IDD_VEHSERVICEDIALOG;
 
 private _titlebarText = _display displayCtrl A3A_IDC_VEHSERVICE_TITLEBARTEXT;
 private _ammoButton = _display displayCtrl A3A_IDC_VEHSERVICE_AMMOTABBUTTON;
@@ -120,7 +132,7 @@ switch (_mode) do
 
         switch (_selectedTab) do {
             case ("rearm"): {
-                (["rearm", getPosATL player, 25] call A3A_fnc_lookForSupplyVehicle) params ["_selSupplyVehicle", "_remCargo"];
+                (["rearm", getPosATL _supplyCenter, 25] call A3A_fnc_lookForSupplyVehicle) params ["_selSupplyVehicle", "_remCargo"];
                 if (isNull _selSupplyVehicle) then {
                     _resVehicle ctrlSetText "None found";
                 } else {
@@ -130,7 +142,7 @@ switch (_mode) do
                 
 
                 // new format? [magclass, turret, bulletCount, origCount]
-                private _originalMags = typeOf cursorObject call HR_GRG_fnc_getDefaultMags;
+                private _originalMags = typeOf _veh call HR_GRG_fnc_getDefaultMags;
                 private _magsCombinedHM = createHashMap;
                 {
                     _x params ["_mag", "_turret", "_bullets"];
@@ -152,7 +164,7 @@ switch (_mode) do
                     if !(_key in _magsCombinedHM) then {continue};          // Ignore anything that isn't in original loadout (could be pylon, blacklist, whatever)
                     private _val = _magsCombinedHM get _key;
                     _val set [2, (_val#2) + _bullets];
-                } forEach magazinesAllTurrets cursorObject;
+                } forEach magazinesAllTurrets _veh;
 
                 private _magsCombined = values _magsCombinedHM;
                 _magsCombined sort true;
@@ -161,7 +173,7 @@ switch (_mode) do
                 // left out for debugging
                 // edit 3 weeks later: actually dont need this? all mags can be visible regardless
                 //_magsCombined = _magsCombined select {((_x call _fnc_calculateAmmo)#0) < 1};
-                private _weapons = flatten ((allTurrets cursorObject + [[-1]]) apply { cursorObject weaponsTurret _x });
+                private _weapons = flatten ((allTurrets _veh + [[-1]]) apply { _veh weaponsTurret _x });
                 private _dataList = [];
                 private _rowCount = -1;                
                 {
@@ -226,7 +238,7 @@ switch (_mode) do
                 // credit to the listed authors of the master setup file as of 2026.01.05: mharris001, neilzar, kexanone
                 _display setVariable ["A3A_building", true];
 
-                (["pylon", getPosATL player, 25] call A3A_fnc_lookForSupplyVehicle) params ["_selSupplyVehicle", "_remCargo"];
+                (["pylon", getPosATL _supplyCenter, 25] call A3A_fnc_lookForSupplyVehicle) params ["_selSupplyVehicle", "_remCargo"];
                 if (isNull _selSupplyVehicle) then {
                     _resVehicle ctrlSetText "None found";
                 } else {
@@ -393,7 +405,7 @@ switch (_mode) do
         private _prettyPurchaseList = [];
         private _stringSuffix = [_mode, "rearm"] select (_mode isEqualTo "pylon");
 
-        ([_mode, getPosATL player, 25] call A3A_fnc_lookForSupplyVehicle) params ["_selSupplyVehicle", "_remCargo"];
+        ([_mode, getPosATL _supplyCenter, 25] call A3A_fnc_lookForSupplyVehicle) params ["_selSupplyVehicle", "_remCargo"];
         _display setVariable ["A3A_supplyVehicle", _selSupplyVehicle];
 
         switch (_mode) do {
@@ -540,7 +552,7 @@ switch (_mode) do
             };
             case (_remCargo < _totalCost): {
                 private _ammoTruckName = [typeOf _selSupplyVehicle, "CfgVehicles"] call _fnc_getName;
-                format [localize format ["STR_antistasi_vehService_noCargo%1", _stringSuffix], _ammoTruckName, round (player distance _selSupplyVehicle), _remCargo];
+                format [localize format ["STR_antistasi_vehService_noCargo%1", _stringSuffix], _ammoTruckName, round (_supplyCenter distance _selSupplyVehicle), _remCargo];
             };
             default {""};
         };
@@ -568,8 +580,11 @@ switch (_mode) do
         private _stringSuffix = [_mode, "rearm"] select (_mode isEqualTo "pylon");
         if (count _purchaseList == 0) exitWith {};
         closeDialog 0;
-        if (player distance _veh > 25) exitWith {[localize "STR_antistasi_vehService_hintTitle", localize [format "STR_antistasi_vehService_tooFar%1", _stringSuffix]] spawn A3A_fnc_customHint};
         private _supplyVic = _display getVariable ["A3A_supplyVehicle", objNull];
+        // Remote: the AI may have died or driven away from the supplies while the dialog was open. calculateCosts above searched around the vehicle again.
+        if (_isRemote && {!alive _veh}) exitWith {[localize "STR_antistasi_vehService_hintTitle", localize "STR_antistasi_vehService_remoteLost"] spawn A3A_fnc_customHint};
+        if (_isRemote && {isNull _supplyVic}) exitWith {[localize "STR_antistasi_vehService_hintTitle", localize format ["STR_antistasi_vehService_noNear%1", _stringSuffix]] spawn A3A_fnc_customHint};
+        if (!_isRemote && {player distance _veh > 25}) exitWith {[localize "STR_antistasi_vehService_hintTitle", localize format ["STR_antistasi_vehService_tooFar%1", _stringSuffix]] spawn A3A_fnc_customHint};
         [_veh, _mode, _supplyVic, _purchaseList, _totalCost max 0] spawn A3A_GUI_fnc_serviceVehicle;
     };
 
