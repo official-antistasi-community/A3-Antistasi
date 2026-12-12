@@ -30,6 +30,15 @@ FIX_LINE_NUMBERS()
 
 params[["_mode","onLoad"], ["_params",[]]];
 
+// The one vehicle all the given units sit in. objNull when the list is empty, someone is on foot or they are spread over several vehicles.
+private _fnc_sharedVehicle = {
+    params ["_units"];
+    if (_units isEqualTo [] || {_units findIf {isNull objectParent _x} != -1}) exitWith {objNull};
+    private _veh = objectParent (_units#0);
+    if (_units findIf {objectParent _x != _veh} != -1) exitWith {objNull};
+    if (alive _veh) then {_veh} else {objNull}
+};
+
 switch (_mode) do
 {
     case ("update"):
@@ -167,6 +176,13 @@ switch (_mode) do
             [_display displayCtrl A3A_IDC_AIRETRIEVEBUTTON, _display displayCtrl A3A_IDC_AIRETRIEVEICON, "STR_antistasi_dialogs_main_ai_management_retrieve_tooltip"]
         ];
 
+        // Rearm vehicle: the selected AI (driver, gunner, ...) must all sit in the same vehicle
+        private _rearmVehButton = _display displayCtrl A3A_IDC_AIREARMVEHBUTTON;
+        private _canRearmVeh = !isNull ([_unitList] call _fnc_sharedVehicle);
+        _rearmVehButton ctrlEnable _canRearmVeh;
+        _rearmVehButton ctrlSetTooltip localize (["STR_antistasi_dialogs_main_ai_management_rearm_vehicle_select_tooltip", "STR_antistasi_dialogs_main_ai_management_rearm_vehicle_tooltip"] select _canRearmVeh);
+        (_display displayCtrl A3A_IDC_AIREARMVEHICON) ctrlSetTextColor ([[A3A_COLOR_BUTTON_BACKGROUND_DISABLED] call FUNC(configColorToArray), [A3A_COLOR_WHITE] call FUNC(configColorToArray)] select _canRearmVeh);
+
         // If none are selected, disable all the other buttons
         private _aiAutoLootButton = _display displayCtrl A3A_IDC_AIAUTOLOOTBUTTON;
         private _aiAutoLootIcon = _display displayCtrl A3A_IDC_AIAUTOLOOTICON;
@@ -230,6 +246,21 @@ switch (_mode) do
             _units pushBack (objectFromNetId (_aiListBox lbData _x));
         } forEach lbSelection _aiListBox;
         _units spawn A3A_fnc_rearmCall;
+    };
+
+    case ("rearmVehicleButtonClicked"):
+    {
+        // Opens the vehicle service dialog (the REARM button of the player tab) for the vehicle the selected AI sit in.
+        // Ammo sources are searched around that vehicle instead of around the player, see fn_vehServiceDialog
+        private _display = findDisplay A3A_IDD_MAINDIALOG;
+        private _aiListBox = _display displayCtrl A3A_IDC_AILISTBOX;
+        private _units = (lbSelection _aiListBox) apply {objectFromNetId (_aiListBox lbData _x)};
+        private _veh = [_units] call _fnc_sharedVehicle;
+        if (isNull _veh) exitWith {};
+
+        closeDialog 0;
+        A3A_GUI_vehServiceTarget = _veh;
+        if !(createDialog "A3A_vehServiceDialog") then {A3A_GUI_vehServiceTarget = nil};
     };
 
     case ("autoHealButtonClicked"):
