@@ -17124,7 +17124,7 @@
         <Original>Company town: the nearest rebel town within 2 km gets +1 support per tick and loses half as much from civilian deaths</Original>
       </Key>
       <Key ID="STR_A3A_fn_siteUpgrades_bonus_factory_3">
-        <Original>Workshop: 10% off vehicles while you hold one, added to the sea port discount, at most 40%</Original>
+        <Original>Workshop: 10% off vehicles while you hold one, added to the sea port discount, at most 40%. Junkyard and repair shop: 10% off per Workshop, at most 40%</Original>
       </Key>
       <Key ID="STR_A3A_fn_siteUpgrades_bonus_factory_5">
         <Original>Builds wheeled APCs, armoured cars and boats too. From level 1 a factory builds light cars and trucks</Original>

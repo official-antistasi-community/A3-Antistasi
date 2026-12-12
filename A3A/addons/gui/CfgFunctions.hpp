@@ -3,6 +3,7 @@ class CfgFunctions {
     class ADDON {
         class GUI {
             file = QPATHTOFOLDER(functions\GUI);
+            class adminCheatTab {};
             class adminCopyUIDDialog {};
             class adminTab {};
             class adminTakeOverTab {};

@@ -33,7 +33,8 @@ if (_refusal != "") exitWith {
 };
 
 private _entry = A3A_factoryBuildList select (A3A_factoryBuildList findIf { _x # 0 == _class });
-private _ticks = _entry # 2;
+// Build time of the factory's level at the start, a later upgrade does not shorten a running build
+private _ticks = (_entry # 7) # ([_marker] call A3A_fnc_siteLevel);
 A3A_factoryBuilds set [_marker, [_class, _ticks, _ticks]];
 publicVariable "A3A_factoryBuilds";
 

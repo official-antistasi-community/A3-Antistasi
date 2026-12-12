@@ -1,7 +1,7 @@
 /*
 Maintainer: Shoter
     Repair complexity of a vehicle class, 0 to 1 before any random part, shared by the junkyard repair shop and
-    factory production. Mostly the junkyard price on a log scale, from 300 € (civilian car) to 200000 € (jet),
+    factory production. Mostly the junkyard price on a log scale, from 300 € (civilian car) to 66667 € (jet),
     which already carries vehicle tier, armament and armor. Tracked and air vehicles take a little longer,
     boats a little less, and every extra weapon system adds some.
 
@@ -25,7 +25,8 @@ FIX_LINE_NUMBERS()
 
 params [["_class", "", [""]], ["_junkPrice", 300, [0]]];
 
-private _complexity = (log ((_junkPrice max 300) / 300)) / (log (200000 / 300));
+// 200000 / 3: the top of the price scale after the compression in A3A_fnc_junkyardPrice
+private _complexity = (log ((_junkPrice max 300) / 300)) / (log (200000 / 3 / 300));
 _complexity = _complexity + call {
     if (_class isKindOf "Air") exitWith { 0.1 };
     if (_class isKindOf "Tank") exitWith { 0.1 };

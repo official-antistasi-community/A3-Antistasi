@@ -88,6 +88,7 @@ ASSERT_EQ(_withPrice, 5, "unit refund capped at its price paid");
 private _vehType = (A3A_faction_reb get "vehiclesTruck") # 0;
 private _full = server getVariable _vehType;
 private _vehPrice0 = [_vehType] call A3A_fnc_vehiclePrice;
+private _junk0 = [1000] call A3A_fnc_junkyardDiscountedPrice;
 [_fact, 3] call A3A_fnc_siteLevelSet;
 private _vehPrice3 = [_vehType] call A3A_fnc_vehiclePrice;
 private _expectedVeh = if (count seaports > 3) then {
@@ -99,6 +100,19 @@ private _expectedVeh = if (count seaports > 3) then {
 };
 ASSERT_EQ(_vehPrice3, _expectedVeh, "Workshop discount on vehicles");
 ASSERT(_vehPrice3 < _vehPrice0, "Workshop makes vehicles cheaper");
+
+// Junkyard and repair shop: 10% off the listed price per held level 3 factory, at most 40%
+private _junkNone = [1000, 0];
+ASSERT_EQ(_junk0, _junkNone, "junkyard price without a Workshop");
+private _junk1 = [1000] call A3A_fnc_junkyardDiscountedPrice;
+private _junkOne = [900, 0.1];
+ASSERT_EQ(_junk1, _junkOne, "one Workshop takes 10% off junkyard prices");
+private _oldWorkshopDiscount = A3A_siteUpgradeWorkshopDiscount;
+A3A_siteUpgradeWorkshopDiscount = 0.5;
+private _junkCapped = [50000] call A3A_fnc_junkyardDiscountedPrice;
+A3A_siteUpgradeWorkshopDiscount = _oldWorkshopDiscount;
+private _junkCap = [30000, 0.4];
+ASSERT_EQ(_junkCapped, _junkCap, "junkyard discount capped at 40%");
 
 // A vehicle bought with the Workshop discount, after the factory drops below level 3, refunds at most its price paid
 private _veh = _vehType createVehicle [0, 0, 1000];

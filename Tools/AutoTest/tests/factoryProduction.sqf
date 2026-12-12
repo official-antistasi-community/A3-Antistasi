@@ -11,8 +11,22 @@ private _band1 = A3A_factoryBuildList select { _x # 1 == 1 };
 private _band3 = A3A_factoryBuildList select { _x # 1 == 3 };
 ASSERT(count _band1 > 0, "band 1 has vehicles");
 ASSERT(count _band3 > 0, "band 3 has vehicles");
-private _badTicks = A3A_factoryBuildList select { _x # 2 < 1 or {_x # 2 > 6 * A3A_factoryBuildMaxHours} };
-ASSERT_EQ(count _badTicks, 0, "build times within the allowed range");
+private _expectedMaxHours = [24, 24, 24, 24, 18, 14, 10, 8];
+ASSERT_EQ(A3A_factoryBuildMaxHours, _expectedMaxHours, "longest build per factory level");
+// Ticks by level: one per level, at least 1, within the level's longest build, never longer at a higher level
+private _badTicks = A3A_factoryBuildList select {
+    private _byLevel = _x param [7, []];
+    private _ticksLevel1 = _x # 2;
+    private _tooLong = false;
+    { if (_x > 6 * (A3A_factoryBuildMaxHours # _forEachIndex)) then { _tooLong = true } } forEach _byLevel;
+    count _byLevel != 8
+    or {_tooLong}
+    or {_ticksLevel1 != _byLevel # 1}
+    or {_byLevel findIf { _x < 1 } != -1}
+    or {_byLevel # 7 > _byLevel # 1}
+};
+ASSERT_EQ(count _badTicks, 0, "build times within the allowed range of every level");
+ASSERT(A3A_factoryBuildList findIf { (_x # 7 # 7) < (_x # 7 # 1) } != -1, "a level 7 factory builds faster than a level 1 factory");
 // Build tab data: value, armed flag and category on every entry
 private _badEntries = A3A_factoryBuildList select { !(_x params [["_c", "", [""]], ["_b", 0, [0]], ["_t", 0, [0]], ["_n", "", [""]], ["_p", -1, [0]], ["_a", false, [false]], ["_cat", "", [""]]]) or {_p < 0} or {!(_cat in ["land", "air", "sea"])} };
 ASSERT_EQ(count _badEntries, 0, "every entry has value, armed flag and category");
@@ -52,9 +66,9 @@ private _incomeIdle = [] call A3A_fnc_siteUpgradeIncome;
 private _started = [_fact, _class1, _builder] call A3A_fnc_factoryBuildStart;
 ASSERT(_started, "build started");
 private _build = A3A_factoryBuilds get _fact;
-private _expectedTicks = _band1 # 0 # 2;
+private _expectedTicks = _band1 # 0 # 7 # 1;
 ASSERT_EQ(_build # 0, _class1, "build class recorded");
-ASSERT_EQ(_build # 1, _expectedTicks, "build ticks from the list");
+ASSERT_EQ(_build # 1, _expectedTicks, "build ticks of a level 1 factory from the list");
 private _incomeBuilding = [] call A3A_fnc_siteUpgradeIncome;
 private _factDrop = (_incomeIdle # 1) - (_incomeBuilding # 1);
 private _expectedDrop = A3A_rebelCashFactMult * 1.1;
