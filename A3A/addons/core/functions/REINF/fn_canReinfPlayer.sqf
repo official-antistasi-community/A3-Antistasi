@@ -10,7 +10,7 @@ if ([getPosATL player] call A3A_fnc_enemyNearCheck) exitWith {localize "STR_A3A_
 
 if (player != leader group player) exitWith {localize "STR_A3A_fn_reinf_reinfPlayer_no_lead"};
 
-if ((count units group player) + (count units stragglers) > 9) exitWith {localize "STR_A3A_fn_reinf_reinfPlayer_no_full"};
+if ((count units group player) + (count units stragglers) > 29) exitWith {localize "STR_A3A_fn_reinf_reinfPlayer_no_full"};
 
 private _hasWeapons = [_typeUnit] call A3A_fnc_hasWeapons;
 if !(_hasWeapons) exitWith {localize "STR_A3A_fn_reinf_reinfPlayer_no_weapons"};
