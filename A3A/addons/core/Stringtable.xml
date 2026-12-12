@@ -5033,6 +5033,9 @@
       <Key ID="STR_A3A_fn_mission_supplydrop_text">
         <Original>An enemy plane is airdropping supplies on this position. Get there with a truck and recover the crate. Be careful not to shoot down the plane!</Original>
       </Key>
+      <Key ID="STR_A3A_fn_mission_supplydrop_shotdown_text">
+        <Original>The aircraft carrying our shipment has been shot down! Get to the crash site with a truck and recover the crate.</Original>
+      </Key>
       <Key ID="STR_A3A_fn_mission_des_ante_text">
         <Original>We need to destroy or capture a Radio Tower in %1. This will interrupt the coverage of %3 radio propaganda and assist our efforts to convert nearby towns to the rebel cause. Do it before %2 for an extra reward.</Original>
         <Italian>Dobbiamo distruggere o catturare la Torre Radio a %1. Ciò interromperà la Rete di Propaganda %3. Falla entro %2.</Italian>
