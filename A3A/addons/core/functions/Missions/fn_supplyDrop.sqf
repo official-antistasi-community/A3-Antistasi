@@ -77,41 +77,23 @@ private _wp2 = _group addWaypoint [_spawnPos, 0];
 _wp2 setWaypointSpeed "FULL";
 _wp2 setWaypointStatements ["true", "if !(local this) exitWith {}; deleteVehicle (vehicle this); {deleteVehicle _x} forEach thisList"];
 
+private _createCrate = {
+    params ["_spawnPosition", "_spawnVelocity"];
 
-waitUntil {sleep 1; (currentWaypoint _group > 0) || (!alive _plane) || (!canMove _plane)};
-
-if (currentWaypoint _group > 0) then
-{
-    // drop the fucking box
-	private _crate = createVehicle [A3A_faction_occ get "ammobox", _plane modelToWorld [0,-10,-10], [], 0, "CAN_COLLIDE"];
-    _crate setVelocity (velocity _plane vectorMultiply 0.5);
+    private _crate = createVehicle [A3A_faction_occ get "ammobox", _spawnPosition, [], 0, "CAN_COLLIDE"];
+    _crate setVelocity _spawnVelocity;
     _crate allowDamage false;
     _crate setMass 1000;            // twice normal, just to increase fall rate and land closer to target
 
     // Add items. Might take a while, spawn to avoid fucking up the timings
     [_crate, _gear] spawn A3A_fnc_setCargoItems;
 
-    sleep 3;
+    _crate;
+};
 
-    // parachute deploy
-    private _parachute = createVehicle ["B_Parachute_02_F", getPosATL _crate, [], 0, "CAN_COLLIDE"];
-    _crate attachTo [_parachute, [0, 0, 0]];
-
-    // Now the patrol can see the parachute, send them in the right direction
-    [_patrolGroup, "Patrol_Area", 0, 200, -1, true, _targPos] call A3A_fnc_patrolLoop;
-
-    // Now wait for the crate to hit the ground
-    sleep 5;
-    waitUntil {
-        sleep 1;
-        private _pvel = velocity _parachute;
-        _parachute setVelocity [-1 max _pvel#0 min 1, -1 max _pvel#1 min 1, _pvel#2];          // clamp x/y velocity
-        _pvel#2 > -0.1;
-    };
-    sleep 3;
-    detach _parachute;
-    deleteVehicle _parachute;
-    private _smoke = "SmokeShellYellow_Infinite" createVehicle getPosATL _crate;
+private _onCrateLanding = {
+    params ["_crate"];
+	private _smoke = "SmokeShellYellow_Infinite" createVehicle getPosATL _crate;
     _crate setVariable ["A3A_smoke", _smoke];
 
     // Get rid of the task and smoke if the box is deleted or loaded into a vehicle
@@ -149,12 +131,69 @@ if (currentWaypoint _group > 0) then
         waitUntil {sleep 30; _crate distance2d _initPos > 300};
        	[_patrolGroup] spawn A3A_fnc_enemyReturnToBase;
     };
+};
 
+waitUntil {sleep 1; (currentWaypoint _group > 0) || (!alive _plane) || (!canMove _plane)};
+
+if (currentWaypoint _group > 0) then
+{
+    // drop the fucking box
+    private _crate = [_plane modelToWorld [0,-10,-10], (velocity _plane vectorMultiply 0.5)] call _createCrate;
+
+    sleep 3;
+
+    // parachute deploy
+    private _parachute = createVehicle ["B_Parachute_02_F", getPosATL _crate, [], 0, "CAN_COLLIDE"];
+    _crate attachTo [_parachute, [0, 0, 0]];
+
+    // Now the patrol can see the parachute, send them in the right direction
+    [_patrolGroup, "Patrol_Area", 0, 200, -1, true, _targPos] call A3A_fnc_patrolLoop;
+
+    // Now wait for the crate to hit the ground
+    sleep 5;
+    waitUntil {
+        sleep 1;
+        private _pvel = velocity _parachute;
+        _parachute setVelocity [-1 max _pvel#0 min 1, -1 max _pvel#1 min 1, _pvel#2];          // clamp x/y velocity
+        _pvel#2 > -0.1;
+    };
+    sleep 3;
+    detach _parachute;
+    deleteVehicle _parachute;
+
+    // Crate has landed
+    [_crate] call _onCrateLanding;
 } else {
-    // Notify that the drop was shot down. Whoops.
-    [_taskId, "FAILED", true] call BIS_fnc_taskSetState;
-    _taskId spawn { sleep 30; [_this, true, true] call BIS_fnc_deleteTask };
-	[_patrolGroup] spawn A3A_fnc_enemyReturnToBase;
+    // Patrol saw the aircraft get shot down
+    [_patrolGroup, "Patrol_Area", 0, 200, -1, true, (getPosATL _plane vectorMultiply [1, 1, 0])] call A3A_fnc_patrolLoop;
+
+    // Wait for aircraft to collide with the ground
+    waitUntil {sleep 1; ((getPosATL _plane)#2 < 10 && (velocity _plane)#2 < 1)};
+
+    sleep 1;
+
+    private _crateSpawnAt = _plane modelToWorld [random [-50, 0, 50], random [-50, 0, 50], 10];
+
+    if (surfaceIsWater _crateSpawnAt) then {
+        // Shipment lost if aircraft crashes into water
+        [_taskId, "FAILED", true] call BIS_fnc_taskSetState;
+        _taskId spawn { sleep 30; [_this, true, true] call BIS_fnc_deleteTask };
+    } else {
+        // Update task info
+        private _newDescription = localize "STR_A3A_fn_mission_supplydrop_shotdown_text";
+        private _newTitle = localize "STR_A3A_fn_mission_conv_gunshop_title";
+        [_taskId, [_newDescription, _newTitle, ""]] call BIS_fnc_taskSetDescription;
+        [_taskId, _crateSpawnAt] call BIS_fnc_taskSetDestination;
+        [_taskId, "ASSIGNED", true] call BIS_fnc_taskSetState;
+
+        // Create crate
+        private _crate = [_crateSpawnAt, [0, 0, 0]] call _createCrate;
+
+        // Takes time to add all items to crate. If _onCrateLanding is called too early, _fnc_cleanup will get called due to the inventory size difference
+        sleep 6;
+
+        [_crate] call _onCrateLanding;
+    };
 };
 
 // Somewhat lazy plane cleanup
