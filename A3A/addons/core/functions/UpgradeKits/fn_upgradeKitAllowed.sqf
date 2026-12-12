@@ -1,7 +1,7 @@
 /*
 Maintainer: Shoter
-    Whether a player may buy and return upgrade kits of any kind: members and the commander.
-    With membership off every player counts as a member. Dismantling a built town upgrade stays commander-only and does not use this.
+    Whether a player may order site upgrades, town upgrades and factory builds: members and the commander.
+    With membership off every player counts as a member. The name is left from the upgrade kit crates, which are gone.
 
 Arguments:
     <OBJECT> Player

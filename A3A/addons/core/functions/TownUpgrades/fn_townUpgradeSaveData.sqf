@@ -1,7 +1,6 @@
 /*
 Maintainer: Shoter
-    Collects the town upgrade state for the save: installed upgrades per town and town kit crates still in transit.
-    The kit format is the one written before the shared kit layer, so saves stay compatible both ways.
+    Collects the town upgrade state for the save: installed upgrades per town and upgrade trucks still on their way.
     Everything returned is JSON safe (strings, numbers, arrays, string keyed hashmaps).
 
 Arguments:
@@ -9,28 +8,27 @@ Arguments:
 
 Return Value:
     <ARRAY>
-        0: <HASHMAP> copy of A3A_cityInvest, city -> (id -> [posWorld, vectorDir, vectorUp])
-        1: <ARRAY> kits, [[id, city, pricePaid, posATL, dir], ...]
+        0: <HASHMAP> cityInvest value: copy of A3A_cityInvest, city -> (id -> 1).
+           Saves written before 2026-12 hold the building's [posWorld, vectorDir, vectorUp] instead of 1
+        1: <ARRAY> townKits value: always [], town kits are gone. Written so that an old save's kits are refunded only once
+        2: <ARRAY> townTrucks value: [[city, id, pricePaid], ...], the load sends a new truck from HQ for each
 
 Scope: Server
 Environment: Any
 Public: No
 Dependencies:
-    <HASHMAP> A3A_cityInvest
-    <ARRAY> A3A_upgradeKits
+    <HASHMAP> A3A_cityInvest, A3A_townUpgradeTrucks
 
 Example:
-    ([] call A3A_fnc_townUpgradeSaveData) params ["_cityInvest", "_kits"];
+    ([] call A3A_fnc_townUpgradeSaveData) params ["_cityInvest", "_townKits", "_townTrucks"];
 */
 #include "..\..\script_component.hpp"
 FIX_LINE_NUMBERS()
 
-private _kits = [];
+private _trucks = [];
 {
-    if (isNull _x or {!alive _x}) then { continue };
-    (_x getVariable ["A3A_upgradeKit", ["", "", "", 0]]) params ["_kind", "_id", "_city", "_paid"];
-    if (_kind != "town") then { continue };
-    _kits pushBack [_id, _city, _paid, getPosATL _x, getDir _x];
-} forEach A3A_upgradeKits;
+    (_x splitString "|") params [["_city", ""], ["_id", ""]];
+    _trucks pushBack [_city, _id, _y # 0];
+} forEach A3A_townUpgradeTrucks;
 
-[+A3A_cityInvest, _kits];
+[+A3A_cityInvest, [], _trucks];

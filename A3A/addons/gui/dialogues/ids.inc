@@ -560,10 +560,7 @@ Maintainer: DoomMetal
 #define	A3A_IDC_OTHERGROUP        	9308
 #define	A3A_IDC_BUYOBJECTRENDER   	9309
 #define	A3A_IDC_BUYVEHICLEPREVIEW 	9310
-#define	A3A_IDC_BUYTOWNUPGRADESMAIN	9311
-#define	A3A_IDC_TOWNUPGRADESGROUP	9312
-#define	A3A_IDC_TOWNUPGRADESTOWNCOMBO	9313
-#define	A3A_IDC_TOWNUPGRADESINFO	9314
+// 9311 to 9314 were the Town upgrades tab of the Buy Vehicle dialog, town upgrades are ordered from the Sites tab now
 // Site upgrades: subtab of the Commander tab in the main dialog (moved there from the Buy Vehicle dialog, the IDCs kept
 // their numbers). 9317 is the Site Upgrades button of CommanderButtonsGroup
 #define	A3A_IDC_SITESTAB	9315
@@ -572,7 +569,11 @@ Maintainer: DoomMetal
 #define	A3A_IDC_SITEUPGRADESTITLE	9318
 #define	A3A_IDC_SITEUPGRADESINFO	9319
 #define	A3A_IDC_SITEUPGRADESBUY	9320
-// 9321 to 9325 were the factory production controls of the Sites tab, moved to the Build tab below
+// Town order buttons of the Sites tab, one per town upgrade. 9321 to 9325 were its factory production controls
+// until those moved to the Build tab below, 9324 and 9325 are free
+#define	A3A_IDC_SITEUPGRADESTOWNBUY1	9321
+#define	A3A_IDC_SITEUPGRADESTOWNBUY2	9322
+#define	A3A_IDC_SITEUPGRADESTOWNBUY3	9323
 // Factory Build: subtab of the Commander tab, opened by the Build button (9326) of CommanderButtonsGroup.
 // A factory list view and a vehicle picker view, both inside A3A_IDC_FACTORYBUILDTAB
 #define	A3A_IDC_FACTORYBUILDCMDBUTTON	9326

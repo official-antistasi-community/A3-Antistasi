@@ -4848,7 +4848,8 @@ class A3A_MainDialog : A3A_TabbedDialog
 
 
         // Site upgrades subtab of the Commander tab (Site Upgrades button, Back returns to the Commander tab):
-        // upgrade levels of resources, factories and seaports (factory production is the Build subtab). The left panel is
+        // upgrade levels of resources, factories and seaports (factory production is the Build subtab) and the three
+        // upgrades of a town. The left panel is
         // this group, the map is SitesMap below: a map must not sit inside or under a controls group, so this group
         // stops left of it. A3A_GUI_fnc_siteUpgradesTab fills the panel, A3A_GUI_fnc_mainDialog "switchTab" shows and hides both.
         class SitesTab : A3A_DefaultControlsGroup
@@ -4869,6 +4870,8 @@ class A3A_MainDialog : A3A_TabbedDialog
                     h = 5 * GRID_H;
                 };
 
+                // A3A_GUI_fnc_siteUpgradesTab "update" shortens this to 61 * GRID_H while a town is selected, to make room
+                // for the three town buttons
                 class SiteInfo : A3A_StructuredText
                 {
                     idc = A3A_IDC_SITEUPGRADESINFO;
@@ -4879,6 +4882,8 @@ class A3A_MainDialog : A3A_TabbedDialog
                     h = 72 * GRID_H;
                 };
 
+                // Shares its rectangle with TownBuyButton3 on purpose. A3A_GUI_fnc_siteUpgradesTab "update" shows this one
+                // for a resource, factory or seaport and with nothing selected, and the three town buttons for a town.
                 class BuyButton : A3A_Button
                 {
                     idc = A3A_IDC_SITEUPGRADESBUY;
@@ -4888,6 +4893,33 @@ class A3A_MainDialog : A3A_TabbedDialog
                     y = 86 * GRID_H;
                     w = 48 * GRID_W;
                     h = 8 * GRID_H;
+                };
+
+                // Town order buttons, one per upgrade of A3A_townUpgradeOrder, shown by "update" only while a town is
+                // selected. Showing SitesTab shows them too, "update" runs after that and hides them again.
+                class TownBuyButton1 : A3A_Button
+                {
+                    idc = A3A_IDC_SITEUPGRADESTOWNBUY1;
+                    show = false;
+                    text = "";
+                    onButtonClick = "[""buyTownClicked"", [_this select 0]] call A3A_GUI_fnc_siteUpgradesTab";
+                    x = 2 * GRID_W;
+                    y = 73 * GRID_H;
+                    w = 48 * GRID_W;
+                    h = 6 * GRID_H;
+                };
+
+                class TownBuyButton2 : TownBuyButton1
+                {
+                    idc = A3A_IDC_SITEUPGRADESTOWNBUY2;
+                    y = 80 * GRID_H;
+                };
+
+                // Shares its rectangle with BuyButton on purpose, see there: "update" swaps them
+                class TownBuyButton3 : TownBuyButton1
+                {
+                    idc = A3A_IDC_SITEUPGRADESTOWNBUY3;
+                    y = 87 * GRID_H;
                 };
             };
         };

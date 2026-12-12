@@ -56,7 +56,6 @@ class CfgFunctions {
             class teamLeaderRTSPlacerDialog {};
             class townsTab {};
             class siteUpgradesTab {};
-            class townUpgradesTab {};
             class warStatusTab {};
         };
 
