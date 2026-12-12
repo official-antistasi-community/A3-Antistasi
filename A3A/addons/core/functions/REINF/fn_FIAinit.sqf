@@ -5,6 +5,12 @@ params ["_unit"];
 
 _unit addEventHandler ["Killed", A3A_fnc_rebelUnitKilledEH];
 _unit setVariable ["A3A_killedEH", true];
+
+// Rebel AI never turn renegade: start with spare rating, then ignore every engine rating change.
+// Without this a few friendly, civilian or captive kills drop the unit below -2000 and its own side shoots it.
+// addRating has to run before the handler is added, the handler would zero it too.
+_unit addRating 1000;
+_unit addEventHandler ["HandleRating", {0}];
 // TODO: delete EH needed as well? marginal
 
 [_unit] call A3A_fnc_initRevive;
