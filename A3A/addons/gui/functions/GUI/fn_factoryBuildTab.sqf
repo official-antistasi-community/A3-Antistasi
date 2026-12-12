@@ -198,7 +198,8 @@ switch (_mode) do
         // Fills VehicleList from the filters and the sort choice, keeping the selected vehicle when it is still listed
         private _marker = _tab getVariable ["marker", ""];
         (_tab getVariable ["sort", [0, true]]) params ["_sortColumn", "_ascending"];
-        private _band = A3A_factoryLevelBands # ([_marker] call A3A_fnc_siteLevel);
+        private _level = [_marker] call A3A_fnc_siteLevel;
+        private _band = A3A_factoryLevelBands # _level;
         private _filter = toLower ctrlText _search;
         private _categoryIndex = lbCurSel _category;
         private _wantCategory = if (_categoryIndex < 0) then { "" } else { _category lbData _categoryIndex };
@@ -224,7 +225,9 @@ switch (_mode) do
         lnbClear _vehicleList;
         private _reselect = -1;
         {
-            (_x # 2) params ["_class", "_classBand", "_ticks", "_name", ["_price", 0]];
+            (_x # 2) params ["_class", "_classBand", "_ticks", "_name", ["_price", 0], "", "", ["_ticksByLevel", []]];
+            // Build time at this factory's level
+            _ticks = _ticksByLevel param [_level, _ticks];
             private _row = _vehicleList lnbAddRow [
                 _name,
                 format [localize "STR_antistasi_dialogs_main_factory_build_price_cell", _price toFixed 0],
@@ -289,7 +292,9 @@ switch (_mode) do
             _buildButton ctrlSetTooltip localize "STR_antistasi_dialogs_buy_site_upgrades_build_select";
         };
 
-        _entry params ["", "", "_ticks", "_name", ["_price", 0], ["_isArmed", false], ["_classCategory", "land"]];
+        _entry params ["", "", "_ticks", "_name", ["_price", 0], ["_isArmed", false], ["_classCategory", "land"], ["_ticksByLevel", []]];
+        // Build time at this factory's level
+        _ticks = _ticksByLevel param [[_marker] call A3A_fnc_siteLevel, _ticks];
         private _editorPreview = getText (configFile >> "CfgVehicles" >> _class >> "editorPreview");
         _preview ctrlSetText ([_editorPreview, ""] select !(fileExists _editorPreview));
         _vehicleName ctrlSetText _name;

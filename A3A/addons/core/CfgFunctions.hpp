@@ -541,6 +541,7 @@ class CfgFunctions
             class junkyardIsJunk {};
             class junkyardLoop {};
             class junkyardPrice {};
+            class junkyardDiscountedPrice {};
             class junkyardPurchase {};
             class junkyardComplexity {};
             class junkyardPools {};

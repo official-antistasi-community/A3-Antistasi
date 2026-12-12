@@ -72,7 +72,7 @@ A3A_siteUpgradeBonusesActive = [["resource", 3], ["resource", 5], ["resource", 7
 A3A_factoryLevelBands = [0, 1, 1, 1, 1, 2, 2, 3];
 A3A_factoryLightArmor = 150;                // cars below this config armor are band 1, the rest band 2
 A3A_factoryBuildMinHours = 2;
-A3A_factoryBuildMaxHours = 30;
+A3A_factoryBuildMaxHours = [24, 24, 24, 24, 18, 14, 10, 8];    // build time of the most complex vehicle, index = factory level
 A3A_factoryBuilds = createHashMap;          // factory marker -> [class, ticks left, ticks total] (broadcast)
 A3A_factoryDeliveryQueue = [];              // finished classes waiting for a garage slot (server)
 // A3A_factoryBuildList is built by A3A_fnc_factoryBuildable after the server init and broadcast

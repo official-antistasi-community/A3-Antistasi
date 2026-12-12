@@ -101,6 +101,8 @@ if (A3A_junkyardStock isEqualTo []) exitWith {
 private _added = 0;
 {
     _x params ["_className", "_price"];
+    // Shown and paid: the listed price with the Workshop discount
+    _price = ([_price] call A3A_fnc_junkyardDiscountedPrice) # 0;
     private _configClass = configFile >> "CfgVehicles" >> _className;
     if (!isClass _configClass) then { continue };
 
