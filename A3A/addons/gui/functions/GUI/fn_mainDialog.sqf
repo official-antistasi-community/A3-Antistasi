@@ -271,6 +271,14 @@ switch (_mode) do
                 };
             };
 
+            case ("admincheat"):
+            {
+                // Sub tab of the Admin tab. The server checks again before it runs a cheat
+                if ([] call FUNCMAIN(isLocalAdmin)) then {
+                    _selectedTabIDC = A3A_IDC_ADMINCHEATTAB;
+                };
+            };
+
             case ("construct"):
             {
                 _selectedTabIDC = A3A_IDC_CONSTRUCTTAB;
@@ -415,6 +423,7 @@ switch (_mode) do
             A3A_IDC_AIRTAXITAB,
             A3A_IDC_DELIVERVEHICLETAB,
             A3A_IDC_ADMINTAKEOVERTAB,
+            A3A_IDC_ADMINCHEATTAB,
             A3A_IDC_FACTIONDEBUGTAB
         ];
 
@@ -487,6 +496,11 @@ switch (_mode) do
             {
                 ["clearSelectedLocation"] call FUNC(adminTakeOverTab);
                 ["update"] call FUNC(adminTakeOverTab);
+            };
+
+            case ("admincheat"):
+            {
+                ["update"] call FUNC(adminCheatTab);
             };
 
             case ("construct"):

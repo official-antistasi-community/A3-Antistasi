@@ -3319,6 +3319,51 @@
       <Key ID="STR_antistasi_dialogs_main_admin_take_over_refused">
         <Original>Take over refused: %1</Original>
       </Key>
+      <Key ID="STR_antistasi_dialogs_main_admin_cheat_button">
+        <Original>Cheat menu</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_admin_cheat_title">
+        <Original>Cheat Menu</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_admin_cheat_money_label">
+        <Original>Faction money (0 - 1 000 000)</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_admin_cheat_money_button">
+        <Original>Set money</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_admin_cheat_hr_label">
+        <Original>Faction HR (0 - 1000)</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_admin_cheat_hr_button">
+        <Original>Set HR</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_admin_cheat_factories_label">
+        <Original>Finish the build at every factory</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_admin_cheat_factories_button">
+        <Original>Finish builds</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_admin_cheat_junkyard_label">
+        <Original>Finish every repair at the junkyard</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_admin_cheat_junkyard_button">
+        <Original>Finish repairs</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_admin_cheat_money_done">
+        <Original>Faction money set to %1 €.</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_admin_cheat_hr_done">
+        <Original>Faction HR set to %1.</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_admin_cheat_factories_done">
+        <Original>Factory builds finished: %1 (still building: %2).&lt;br/&gt;Delivered to the garage: %3 (waiting for a free slot: %4).</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_admin_cheat_junkyard_done">
+        <Original>Junkyard repairs finished: %1.</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_admin_cheat_not_ready">
+        <Original>The campaign has not started yet.</Original>
+      </Key>
     </Container>
     <Container name="dialog_main_player">
       <Key ID="STR_antistasi_dialogs_main_loot_crate">

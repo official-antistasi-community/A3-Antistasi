@@ -1,5 +1,18 @@
 # Unstable changelog
 
+## 2026-12-12 - Admin cheat menu
+
+### Added
+- **Cheat menu** button on the **Admin** tab of the Battle Menu (`Y`), next to **Take over location**. It opens a page with four cheats for admins:
+  - set the faction money to any amount from 0 to 1 000 000
+  - set the faction HR to any amount from 0 to 1000
+  - finish the vehicle build at every factory at once. Finished vehicles go to the garage as usual and wait when it is full. A destroyed factory keeps its build until it is repaired.
+  - finish every repair in the junkyard's **Vehicle repair** shop at once. The vehicles can be bought right away.
+- Only logged-in or voted admins (and the host) can use it; the server checks again on every cheat.
+
+### Changed
+- **Take over location** on the Admin tab is now half as wide to make room for **Cheat menu**.
+
 ## 2026-12-11 - Bigger player squads
 
 ### Changed
