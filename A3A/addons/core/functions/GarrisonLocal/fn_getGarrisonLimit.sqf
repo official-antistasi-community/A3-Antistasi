@@ -43,11 +43,9 @@ private _limit = switch (true) do {
     case (_marker in airportsX): {
         round (A3A_rebelGarrisonLimit * 1.5)
     };
-    // Site upgrade levels add 20% of the base limit each, a resource's Fortified compound (level 5) another 50%
+    // Site upgrade levels add 20% of the base limit each
     case (_marker in factories || {_marker in resourcesX}): {
-        private _level = [_marker] call A3A_fnc_siteLevel;
-        private _fortified = [0, A3A_siteUpgradeFortifiedGarrison] select (_level >= 5 and {_marker in resourcesX});
-        round (A3A_rebelGarrisonLimit * 0.5 * (1 + 0.2 * _level + _fortified))
+        round (A3A_rebelGarrisonLimit * 0.5 * (1 + 0.2 * ([_marker] call A3A_fnc_siteLevel)))
     };
     case (_marker in seaports): {
         round (A3A_rebelGarrisonLimit * (1 + 0.2 * ([_marker] call A3A_fnc_siteLevel)))
