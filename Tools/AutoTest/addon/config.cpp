@@ -26,6 +26,7 @@ class CfgFunctions {
             class fail {};
             class info {};
             class waitUntil {};
+            class settle {};
         };
     };
 };

@@ -29,6 +29,9 @@ _stranger setVariable ["A3A_playerUID", "A3A_autotest_stranger"];
 private _cratePos = _hqPos vectorAdd [4, 4, 0];
 _cratePos set [2, 0];
 
+// The money was just set, a purchase in a later frame would fall back to it for a frame
+SETTLE;
+
 private _kitsOf = { A3A_upgradeKits select { ((_x getVariable ["A3A_upgradeKit", []]) select [0, 3]) isEqualTo _this } };
 private _funds = { server getVariable ["resourcesFIA", 0] };
 
@@ -102,6 +105,8 @@ private _oldPaid = (_oldCrate getVariable ["A3A_upgradeKit", []]) # 3;
 ASSERT_EQ(_oldPaid, 1234, "older save kit keeps its price paid");
 
 // Return: refused for a non-member, full refund for a member
+// The purchase above is applied a second time two frames later. Until then the money can still read as 100000
+SETTLE;
 _before = call _funds;
 private _refundStranger = [_crate, _stranger] call A3A_fnc_upgradeKitReturn;
 ASSERT_EQ(_refundStranger, -1, "non-member return refused");

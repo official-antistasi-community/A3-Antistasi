@@ -7,3 +7,5 @@
 #define FAIL(MSG) [MSG, __LINE__] call A3A_test_fnc_fail
 #define INFO(MSG) [MSG] call A3A_test_fnc_info
 #define WAIT_UNTIL(COND,TIMEOUT) ([{COND}, TIMEOUT] call A3A_test_fnc_waitUntil)
+// Lets broadcast variables reach their last written value, see fn_settle.sqf. Use as a statement: SETTLE;
+#define SETTLE ([] call A3A_test_fnc_settle)
