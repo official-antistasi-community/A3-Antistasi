@@ -71,6 +71,8 @@ ASSERT(abs (_hrNoSea - 2 * _pool) < 0.001, "enemy-held seaport gives no voluntee
 private _seaStored = [_sea, false] call A3A_fnc_siteLevel;
 ASSERT_EQ(_seaStored, 4, "captured seaport dropped one level");
 [teamPlayer, _sea, true] call A3A_fnc_markerChange;
+// Two side changes of one site in a row: without this the seaport reads as enemy-held again for a frame
+SETTLE;
 [_sea, 3] call A3A_fnc_siteLevelSet;
 
 // Income boost: every level 5 resource pays its share of the money pool, a level 3 one nothing
@@ -108,6 +110,8 @@ ASSERT_EQ(count _uniqueTowns, count A3A_siteCompanyTowns, "each town counted onc
 if (_expectedTown == _town) then {
     private _support = (A3A_cityData getVariable _town) # 1;
     ASSERT(_support > 60 and {_support <= 63}, "Company town added support once");
+    // The tick broadcast the town data, let that land before the local reset to 60
+    SETTLE;
     call _fnc_support60;
     [-1, _town, false, true] call A3A_fnc_citySupportChange;
     private _afterDeath = (A3A_cityData getVariable _town) # 1;
@@ -131,7 +135,8 @@ private _report = [10, 1000, 0, 0, 0, false, "", 5] call A3A_fnc_incomeReportTex
 private _smugglerLine = format [localize "STR_A3A_fn_siteUpgrades_smugglers", 5];
 ASSERT(_smugglerLine in _report, "income report has the Smugglers line");
 
-// Restore
+// Restore. The town data below is restored without a broadcast, so earlier broadcasts have to land first
+SETTLE;
 A3A_siteLevels = createHashMap;
 publicVariable "A3A_siteLevels";
 A3A_siteCompanyTowns = [];

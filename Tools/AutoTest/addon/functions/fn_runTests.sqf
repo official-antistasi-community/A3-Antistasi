@@ -63,6 +63,8 @@ private _passed = 0;
 
     if (_status == "PASS") then { _passed = _passed + 1 };
     ["RESULT", [_index, _name, _status, (round ((diag_tickTime - _start) * 10)) / 10, _message]] call A3A_test_fnc_log;
+    // Broadcast variables the test restored at its end are applied again two frames later, see fn_settle.sqf
+    [] call A3A_test_fnc_settle;
 } forEach _tests;
 
 A3A_test_ctx = nil;
