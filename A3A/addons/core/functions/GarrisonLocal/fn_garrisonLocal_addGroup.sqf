@@ -30,6 +30,8 @@ params ["_marker", "_group", ["_noPatrol", false]];
     if (side _group == teamPlayer) then {
         _x addEventHandler ["Killed", A3A_fnc_rebelUnitKilledEH];
         [_x] call A3A_fnc_initRevive;
+        // HandleRating only fires where the unit is local, so add it again after a locality change
+        _x addEventHandler ["HandleRating", {0}];
     } else {
         _x addEventHandler ["HandleDamage", A3A_fnc_handleDamageAAF];
         _x addEventHandler ["Killed", A3A_fnc_enemyUnitKilledEH];
