@@ -377,6 +377,7 @@ Info("Setting serverInitDone as true");
 A3A_garrisonOps = [];
 [] spawn A3A_fnc_garrisonOpLoop;
 
+[] spawn A3A_fnc_airAwarenessLoop;                 // AA units learn about hostile aircraft, 10-second loop
 [] spawn A3A_fnc_postmortemLoop;                    // Postmortem cleanup loop
 [] spawn A3A_fnc_distance;                          // Marker spawn loop
 [] spawn A3A_fnc_resourcecheck;                     // 10-minute loop

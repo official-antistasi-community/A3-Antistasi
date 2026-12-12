@@ -7,6 +7,7 @@ class CfgFunctions
             file = QPATHTOFOLDER(functions\AI);
             class AIdrag {};
             class AIfollow {};
+            class airAwarenessLoop {};
             class airbomb {};
             class AIreactOnKill {};
             class artySupport {};
@@ -45,6 +46,7 @@ class CfgFunctions
             class hideInBuilding {};
             class inmuneConvoy {};
             class interrogate {};
+            class isAALauncher {};
             class isBuildingPosition {};
             class liberaterefugee {};
             class liberatePOW {};

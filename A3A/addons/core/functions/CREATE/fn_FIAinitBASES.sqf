@@ -34,7 +34,7 @@ _unit selectWeapon (primaryWeapon _unit);
 
 
 //Reveals all air vehicles to the unit, if it is either gunner of a vehicle or equipped with a launcher
-if (_unit == gunner objectParent _unit or {(secondaryWeapon _unit) in allAA}) then
+if (_unit == gunner objectParent _unit or {secondaryWeapon _unit call A3A_fnc_isAALauncher}) then
 {
     {
         if (!isNull driver _x) then { _unit reveal [_x, 1.5] };
