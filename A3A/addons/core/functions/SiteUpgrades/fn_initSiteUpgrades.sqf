@@ -44,7 +44,7 @@ A3A_siteUpgradeMapScale = createHashMapFromArray [
     ["seaport", 1]
 ];
 
-// An upgrade truck within this distance of the site marker centre has arrived
+// An upgrade truck within this distance of the site marker centre has arrived. Town upgrade trucks use it with the town centre
 A3A_siteUpgradeRadius = 250;
 A3A_siteUpgradeTruckHR = 1;                // HR the truck costs on top of the level price, never refunded
 A3A_siteUpgradeTruckWait = 120;            // seconds the truck unloads at the site, paused while enemies are near

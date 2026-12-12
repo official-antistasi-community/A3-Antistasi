@@ -7268,7 +7268,7 @@
         <Original>No site selected</Original>
       </Key>
       <Key ID="STR_antistasi_dialogs_buy_site_upgrades_help">
-        <Original>Click a resource, factory or sea port on the map. Each level adds 10% to the site's income and 20% to its garrison limit. A level is delivered by an AI truck that drives from HQ to the site and works there for a while. When the enemy takes an upgraded site, it loses one level.</Original>
+        <Original>Click a resource, factory, sea port or town on the map. A town has three upgrades instead of levels, each delivered by its own truck. Each level adds 10% to the site's income and 20% to its garrison limit. A level is delivered by an AI truck that drives from HQ to the site and works there for a while. When the enemy takes an upgraded site, it loses one level.</Original>
       </Key>
       <Key ID="STR_antistasi_dialogs_buy_site_upgrades_level">
         <Original>Level %1 of %2</Original>
@@ -7333,28 +7333,38 @@
       <Key ID="STR_antistasi_dialogs_buy_site_upgrades_truck_on_way">
         <Original>Upgrade truck with level %1 on its way.</Original>
       </Key>
+      <Key ID="STR_antistasi_dialogs_buy_town_upgrades_population">
+        <Original>Population: %1. Upgrade prices grow with it.</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_buy_town_upgrades_enemy">
+        <Original>This town is not in rebel hands. Upgrades can only be ordered for rebel towns.</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_buy_town_upgrades_installed">
+        <Original>installed</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_buy_town_upgrades_truck_on_way">
+        <Original>truck on its way</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_buy_town_upgrades_price">
+        <Original>%1 €</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_buy_town_upgrades_buy">
+        <Original>%1: send truck (%2 €, %3 HR)</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_buy_town_upgrades_buy_installed">
+        <Original>%1: installed</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_buy_town_upgrades_buy_on_way">
+        <Original>%1: truck on its way</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_buy_town_upgrades_buy_tooltip">
+        <Original>Sends a %1 upgrade truck from HQ to %2 for %3 € and %4 HR, not refundable. It works %5 s in the town, paused while enemies are near. Protect it on the way.</Original>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_buy_town_upgrades_haul">
+        <Original>An AI truck leaves HQ with the upgrade, for the price plus %1 HR. Nothing is refunded if it is lost. In the town it works %2 s, paused while enemies are near. A town loses its upgrades when it falls or is destroyed, and one at a time while raiders of a punishment attack hold its centre unopposed.</Original>
+      </Key>
     </Container>
     <Container name="dialog_buy_town_upgrades">
-      <Key ID="STR_antistasi_dialogs_buy_town_upgrades_tab_button">
-        <Original>Town upgrades</Original>
-        <Polish>Ulepszenia miast</Polish>
-      </Key>
-      <Key ID="STR_antistasi_dialogs_buy_town_upgrades_town_label">
-        <Original>Town</Original>
-        <Polish>Miasto</Polish>
-      </Key>
-      <Key ID="STR_antistasi_dialogs_buy_town_upgrades_no_towns">
-        <Original>No rebel-held towns.</Original>
-        <Polish>Brak miast pod kontrolą rebeliantów.</Polish>
-      </Key>
-      <Key ID="STR_antistasi_dialogs_buy_town_upgrades_info">
-        <Original>Faction funds: %1 €. Population: %2. Kits are bound to the chosen town, prices grow with its population.</Original>
-        <Polish>Fundusze frakcji: %1 €. Populacja: %2. Zestawy są przypisane do wybranego miasta, ceny rosną z jego populacją.</Polish>
-      </Key>
-      <Key ID="STR_antistasi_dialogs_buy_town_upgrades_button_tooltip">
-        <Original>Buy a %1 kit for %2 for %3 €. Haul the crate to the town and build it within 100 m of the centre.</Original>
-        <Polish>Kup zestaw %1 dla %2 za %3 €. Zawieź skrzynię do miasta i zbuduj w promieniu 100 m od centrum.</Polish>
-      </Key>
       <Key ID="STR_antistasi_dialogs_main_fast_travel_safehouse">
         <Original>Safehouse: travel is free and faster.</Original>
         <Polish>Kryjówka: podróż jest darmowa i szybsza.</Polish>

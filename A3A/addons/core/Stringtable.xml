@@ -17004,38 +17004,14 @@
       </Key>
     </Container>
     <Container name="A3A_fn_upgradeKits">
-      <Key ID="STR_A3A_fn_upgradeKits_title">
-        <Original>Upgrade kits</Original>
-      </Key>
       <Key ID="STR_A3A_fn_upgradeKits_membersOnly">
-        <Original>Only members and the commander can buy or return upgrade kits.</Original>
-      </Key>
-      <Key ID="STR_A3A_fn_upgradeKits_action_install">
-        <Original>Install %1</Original>
-      </Key>
-      <Key ID="STR_A3A_fn_upgradeKits_action_return">
-        <Original>Return kit to HQ (refund)</Original>
-      </Key>
-      <Key ID="STR_A3A_fn_upgradeKits_placingKit">
-        <Original>Buying %1 kit for %2 for %3 €.</Original>
-      </Key>
-      <Key ID="STR_A3A_fn_upgradeKits_returned">
-        <Original>%1 kit for %2 returned, %3 € refunded.</Original>
-      </Key>
-      <Key ID="STR_A3A_fn_upgradeKits_notAtHQ">
-        <Original>Kits are delivered at HQ only.</Original>
-      </Key>
-      <Key ID="STR_A3A_fn_upgradeKits_returnNotAtHQ">
-        <Original>Kits can only be returned at HQ.</Original>
+        <Original>Only members and the commander can order upgrades.</Original>
       </Key>
       <Key ID="STR_A3A_fn_upgradeKits_noMoney">
-        <Original>Not enough faction funds. This kit costs %1 €.</Original>
-      </Key>
-      <Key ID="STR_A3A_fn_upgradeKits_kitExists">
-        <Original>A %1 kit for %2 is already on its way.</Original>
+        <Original>Not enough faction funds. This upgrade costs %1 €.</Original>
       </Key>
       <Key ID="STR_A3A_fn_upgradeKits_notAKit">
-        <Original>This crate is not a valid upgrade kit.</Original>
+        <Original>This is not a site that can be upgraded.</Original>
       </Key>
     </Container>
     <Container name="A3A_fn_siteUpgrades">
@@ -17201,37 +17177,13 @@
         <Original>+%1 support every income tick. Its radio relay counts as a rebel radio tower: support gains x%2. Civilian deaths in this town hurt support half as much.</Original>
       </Key>
       <Key ID="STR_A3A_fn_townUpgrades_desc_militia">
-        <Original>Garrison limit x%1. Fast travel to this town is free and %2 times faster. Lie low here to shake off the enemy after being spotted.</Original>
+        <Original>Garrison limit x%1. Fast travel to this town is free and %2 times faster.</Original>
       </Key>
       <Key ID="STR_A3A_fn_townUpgrades_desc_office">
         <Original>Money income from this town x%1, HR income x%2.</Original>
       </Key>
-      <Key ID="STR_A3A_fn_townUpgrades_kitLabelTo">
-        <Original>TO %1</Original>
-      </Key>
-      <Key ID="STR_A3A_fn_townUpgrades_action_dismantle">
-        <Original>Dismantle %1</Original>
-      </Key>
-      <Key ID="STR_A3A_fn_townUpgrades_action_lieLow">
-        <Original>Lie low</Original>
-      </Key>
-      <Key ID="STR_A3A_fn_townUpgrades_placing">
-        <Original>Placing %1 for %2. Build within %3 m of the town centre.</Original>
-      </Key>
-      <Key ID="STR_A3A_fn_townUpgrades_bought">
-        <Original>%1 kit for %2 bought for %3 €. Haul the crate to %2 and install it within %4 m of the town centre.</Original>
-      </Key>
-      <Key ID="STR_A3A_fn_townUpgrades_installed">
-        <Original>%1 built in %2 by %3.</Original>
-      </Key>
-      <Key ID="STR_A3A_fn_townUpgrades_lost_lost">
-        <Original>The %1 in %2 was destroyed.</Original>
-      </Key>
       <Key ID="STR_A3A_fn_townUpgrades_lost_sabotage">
-        <Original>The %1 in %2 was sabotaged by enemy troops.</Original>
-      </Key>
-      <Key ID="STR_A3A_fn_townUpgrades_lost_dismantled">
-        <Original>The %1 in %2 was dismantled.</Original>
+        <Original>Raiders held the centre of %2 unopposed and wrecked its %1.</Original>
       </Key>
       <Key ID="STR_A3A_fn_townUpgrades_lostAll_flipped">
         <Original>%1 fell to the enemy. Upgrades lost: %2.</Original>
@@ -17245,20 +17197,47 @@
       <Key ID="STR_A3A_fn_townUpgrades_alreadyInstalled">
         <Original>%1 already has a %2.</Original>
       </Key>
-      <Key ID="STR_A3A_fn_townUpgrades_tooFar">
-        <Original>Too far from the centre of %1. Build within %2 m.</Original>
+      <Key ID="STR_A3A_fn_townUpgrades_unknown">
+        <Original>This is not a town upgrade.</Original>
       </Key>
-      <Key ID="STR_A3A_fn_townUpgrades_tooFarFromCrate">
-        <Original>Build closer to the kit crate.</Original>
+      <Key ID="STR_A3A_fn_townUpgrades_truckInTransit">
+        <Original>A %2 upgrade truck is already on its way to %1.</Original>
       </Key>
-      <Key ID="STR_A3A_fn_townUpgrades_enemyNear">
-        <Original>Enemies nearby, you cannot build now.</Original>
+      <Key ID="STR_A3A_fn_townUpgrades_truckSent">
+        <Original>%1 upgrade truck for %2 sent from HQ by %3 (%4 €, %5 HR, not refundable). Keep it alive until it is done.</Original>
       </Key>
-      <Key ID="STR_A3A_fn_townUpgrades_lieLow_ok">
-        <Original>You lie low for a while. The enemy has stopped looking for you.</Original>
+      <Key ID="STR_A3A_fn_townUpgrades_truckMarker">
+        <Original>Upgrade truck (%1)</Original>
       </Key>
-      <Key ID="STR_A3A_fn_townUpgrades_lieLow_enemies">
-        <Original>Enemies nearby, you cannot lie low here.</Original>
+      <Key ID="STR_A3A_fn_townUpgrades_truckArrived">
+        <Original>The upgrade truck reached %1. The %3 is ready in %2 s, keep enemies away from the truck.</Original>
+      </Key>
+      <Key ID="STR_A3A_fn_townUpgrades_truckPaused">
+        <Original>Enemies near the upgrade truck in %1: work paused, %2 s left.</Original>
+      </Key>
+      <Key ID="STR_A3A_fn_townUpgrades_truckResumed">
+        <Original>The upgrade truck in %1 is back at work, %2 s left.</Original>
+      </Key>
+      <Key ID="STR_A3A_fn_townUpgrades_truckNoSpawn">
+        <Original>No upgrade truck could leave HQ for %1. The money and HR were given back.</Original>
+      </Key>
+      <Key ID="STR_A3A_fn_townUpgrades_truckDone">
+        <Original>%1 now has a %2.</Original>
+      </Key>
+      <Key ID="STR_A3A_fn_townUpgrades_truckLost_destroyed">
+        <Original>The upgrade truck for %1 was destroyed. The %2 is lost.</Original>
+      </Key>
+      <Key ID="STR_A3A_fn_townUpgrades_truckLost_driverKilled">
+        <Original>The driver of the upgrade truck for %1 is down. The %2 is lost.</Original>
+      </Key>
+      <Key ID="STR_A3A_fn_townUpgrades_truckLost_siteLost">
+        <Original>%1 is no longer in rebel hands. The %2 upgrade truck is lost.</Original>
+      </Key>
+      <Key ID="STR_A3A_fn_townUpgrades_truckLost_stuck">
+        <Original>The upgrade truck for %1 got stuck on the way. The %2 is lost.</Original>
+      </Key>
+      <Key ID="STR_A3A_fn_townUpgrades_truckLost_siteChanged">
+        <Original>%1 got a %2 while the truck was on its way. Nothing was installed.</Original>
       </Key>
       <Key ID="STR_A3A_fn_townUpgrades_income">
         <Original>Town upgrades: +%1 €, +%2 HR</Original>

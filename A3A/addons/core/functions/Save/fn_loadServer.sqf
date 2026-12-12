@@ -179,6 +179,7 @@ if (isServer) then {
 	// Town upgrades after destroyed cities, garrisons and city markers are settled
 	["cityInvest"] call A3A_fnc_getStatVariable;
 	["townKits"] call A3A_fnc_getStatVariable;
+	["townTrucks"] call A3A_fnc_getStatVariable;
 	// Site upgrade levels before their kits, saves without them leave every site at level 0
 	["siteUpgrades"] call A3A_fnc_getStatVariable;
 	["siteKits"] call A3A_fnc_getStatVariable;

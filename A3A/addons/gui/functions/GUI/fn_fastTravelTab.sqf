@@ -247,13 +247,9 @@ switch (_mode) do
             [_hcGroup,_marker,player] spawn A3A_fnc_fastTravelMove;
         } else {
             closeDialog 1;
-            // Militia post town upgrade: free, faster, and you arrive at the post itself
-            private _safehouseData = [];
-            if (_marker in citiesX && {!isNil "A3A_townUpgradeHM"} && {!isNil "A3A_cityInvest"}) then {
-                _safehouseData = (A3A_cityInvest getOrDefault [_marker, createHashMap]) getOrDefault ["militia", []];
-            };
-            if (_safehouseData isNotEqualTo []) then {
-                [player, ASLToATL (_safehouseData # 0), player, true, (A3A_townUpgradeHM get "militia") # 5] spawn A3A_fnc_fastTravelMove;
+            // Militia post town upgrade: free and faster, you arrive at the town like any other traveller
+            if (_marker in citiesX && {!isNil "A3A_townUpgradeHM"} && {[_marker, "militia"] call A3A_fnc_townUpgradeHas}) then {
+                [player, _marker, player, true, (A3A_townUpgradeHM get "militia") # 5] spawn A3A_fnc_fastTravelMove;
             } else {
                 [player,_marker,player] spawn A3A_fnc_fastTravelMove;
             };

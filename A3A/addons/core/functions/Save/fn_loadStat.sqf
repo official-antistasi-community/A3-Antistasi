@@ -36,7 +36,7 @@ private _specialVarLoads = [
     "chopForest","weather","killZones","jna_datalist","mrkCSAT","nextTick",
     "bombRuns","wurzelGarrison","aggressionOccupants", "aggressionInvaders", "enemyResources", "HQKnowledge",
     "testingTimerIsActive", "version", "HR_Garage", "A3A_fuelAmountleftArray", "arsenalLimits", "rebelLoadouts",
-    "minorSites", "newGarrison", "radioKeys", "cityData", "deployedFlag", "junkyard", "cityInvest", "townKits", "rewardShares", "campaignLog", "subCommanders", "missionArea", "customSquads",
+    "minorSites", "newGarrison", "radioKeys", "cityData", "deployedFlag", "junkyard", "cityInvest", "townKits", "townTrucks", "rewardShares", "campaignLog", "subCommanders", "missionArea", "customSquads",
     "siteUpgrades", "siteKits", "factoryBuilds"
 ];
 
@@ -70,31 +70,8 @@ if (_varName in _specialVarLoads) then {
         A3A_junkyardClockOffset = _clock - serverTime;      // campaign clock continues where the save left it
         publicVariable "A3A_junkyardClockOffset";
     };
-    if (_varName == 'cityInvest') then {
-        _varValue = ["cityInvest", _varValue] call A3A_fnc_townUpgradeMigrate;      // pre 2026-11 saves: six upgrades merged into three
-        // city -> (id -> [posWorld, vectorDir, vectorUp]). Entries that no longer make sense (map change, town lost) are skipped
-        {
-            private _city = _x;
-            {
-                private _id = _x;
-                if !(_city in citiesX and {_id in A3A_townUpgradeHM} and {sidesX getVariable [_city, sideUnknown] == teamPlayer} and {!(_city in destroyedSites)}) then {
-                    Error_2("Skipping saved town upgrade %1 in %2", _id, _city);
-                    continue;
-                };
-                _y params ["_posWorld", "_vecDir", "_vecUp"];
-                [_city, _id, _posWorld, _vecDir, _vecUp] call A3A_fnc_townUpgradeCreate;
-            } forEach _y;
-        } forEach _varValue;
-    };
-    if (_varName == 'townKits') then {
-        _varValue = ["townKits", _varValue] call A3A_fnc_townUpgradeMigrate;
-        {
-            _x params ["_id", "_city", "_paid", "_pos", "_dir"];
-            if !(["town", "valid", [_id, _city]] call A3A_fnc_upgradeKitCall) then { Error_2("Skipping saved town kit %1 for %2", _id, _city); continue };
-            // Same format as before the shared kit layer, the crate keeps the price paid for its refund
-            ["town", _id, _city, _paid, _pos, _dir] call A3A_fnc_upgradeKitCreate;
-        } forEach _varValue;
-    };
+    // Town upgrades have no building any more: old saves keep the upgrades, their buildings and kit crates are not created
+    if (_varName in ['cityInvest', 'townKits', 'townTrucks']) then { [_varName, _varValue] call A3A_fnc_townUpgradeLoad };
     if (_varName in ['siteUpgrades', 'siteKits', 'factoryBuilds']) then { [_varName, _varValue] call A3A_fnc_siteUpgradeLoad };
     if (_varName == 'rewardShares') then {
         _varValue params [["_taxPercent", 0, [0]], ["_cutPercent", 20, [0]]];

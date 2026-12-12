@@ -1,18 +1,21 @@
 /*
 Maintainer: Shoter
-    Runs one site upgrade truck: spawns a rebel truck with an AI driver at HQ, drives it to the site, waits
+    Runs one upgrade truck: spawns a rebel truck with an AI driver at HQ, drives it to the site, waits
     A3A_siteUpgradeTruckWait seconds there and raises the site to the ordered level.
+    With a town upgrade id the site is a town and the truck gives the town that upgrade instead of a level.
 
     The countdown only runs while no enemy is near the truck (A3A_fnc_enemyNearCheck). The order is lost, with
     nothing refunded, when the truck or its driver dies, the truck gets stuck away from the site, or the site
     leaves rebel hands. Only a truck that cannot be spawned at all gives the money and HR back.
     The truck and driver are deleted when the run ends, a wreck or a body is left to the garbage cleaner.
-    A3A_siteUpgradeTrucks holds the order from A3A_fnc_siteUpgradeOrder until this function ends.
+    A3A_siteUpgradeTrucks holds the order from A3A_fnc_siteUpgradeOrder until this function ends,
+    for a town it is A3A_townUpgradeTrucks and A3A_fnc_townUpgradeOrder.
 
 Arguments:
-    <STRING> Site marker
-    <SCALAR> Level ordered
+    <STRING> Site marker, or the city marker for a town upgrade
+    <SCALAR> Level ordered, ignored for a town upgrade
     <SCALAR> Price paid, refunded only when the truck cannot be spawned
+    <STRING> Town upgrade id, "" for a site level [DEFAULT = ""]
 
 Return Value:
     <BOOL> True when the site got the level
@@ -21,10 +24,12 @@ Scope: Server
 Environment: Scheduled
 Public: No
 Dependencies: A3A_fnc_findHQVehicleSlot, A3A_fnc_findPath, A3A_fnc_vehicleConvoyTravel, A3A_fnc_enemyNearCheck,
-    A3A_fnc_siteUpgradeRefusal, A3A_fnc_siteLevelSet, A3A_siteUpgradeTrucks
+    A3A_fnc_siteUpgradeRefusal, A3A_fnc_siteLevelSet, A3A_siteUpgradeTrucks,
+    A3A_fnc_townUpgradeRefusal, A3A_fnc_townUpgradeSet, A3A_townUpgradeTrucks
 
 Example:
     [_marker, _level, _price] spawn A3A_fnc_siteTruckRun;
+    ["Kavala", 0, _price, "clinic"] spawn A3A_fnc_siteTruckRun;
 */
 #include "..\..\script_component.hpp"
 FIX_LINE_NUMBERS()
@@ -37,18 +42,43 @@ FIX_LINE_NUMBERS()
 #define TRUCK_PARK_DIST 40
 
 if !(isServer) exitWith { Error("Attempted to call server function as non-server"); false };
-params [["_marker", "", [""]], ["_level", 0, [0]], ["_price", 0, [0]]];
+params [["_marker", "", [""]], ["_level", 0, [0]], ["_price", 0, [0]], ["_townId", "", [""]]];
 
-private _titleStr = localize "STR_A3A_fn_siteUpgrades_title";
-private _siteName = [_marker] call A3A_fnc_siteName;
+// A town upgrade uses its own registry and texts. _what stands where the site texts name the level
+private _isTown = _townId != "";
+private _townKey = _marker + "|" + _townId;
+private _strBase = ["STR_A3A_fn_siteUpgrades_", "STR_A3A_fn_townUpgrades_"] select _isTown;
+private _what = if (_isTown) then { localize format ["STR_A3A_fn_townUpgrades_name_%1", _townId] } else { _level };
+
+private _titleStr = localize (_strBase + "title");
+private _siteName = if (_isTown) then { _marker } else { [_marker] call A3A_fnc_siteName };
 private _sitePos = markerPos _marker;
 private _fnc_hint = {
     params ["_text"];
     [_titleStr, _text] remoteExecCall ["A3A_fnc_customHint", [teamPlayer, civilian]];
 };
+private _fnc_register = {
+    params ["_truck"];
+    if (_isTown) then {
+        A3A_townUpgradeTrucks set [_townKey, [_price, _truck]];
+        publicVariable "A3A_townUpgradeTrucks";
+    } else {
+        A3A_siteUpgradeTrucks set [_marker, [_level, _price, _truck]];
+        publicVariable "A3A_siteUpgradeTrucks";
+    };
+};
 private _fnc_unregister = {
-    A3A_siteUpgradeTrucks deleteAt _marker;
-    publicVariable "A3A_siteUpgradeTrucks";
+    if (_isTown) then {
+        A3A_townUpgradeTrucks deleteAt _townKey;
+        publicVariable "A3A_townUpgradeTrucks";
+    } else {
+        A3A_siteUpgradeTrucks deleteAt _marker;
+        publicVariable "A3A_siteUpgradeTrucks";
+    };
+};
+// Why the ordered upgrade can no longer be installed, "" when it can
+private _fnc_refusal = {
+    if (_isTown) then { [_marker, _townId, false] call A3A_fnc_townUpgradeRefusal } else { [_marker, _level, false] call A3A_fnc_siteUpgradeRefusal };
 };
 
 ///////////
@@ -62,7 +92,7 @@ if (isNull _veh) exitWith {
     Error_2("No upgrade truck could be spawned for %1, tried %2", _marker, _classes);
     [A3A_siteUpgradeTruckHR, _price, true] call A3A_fnc_resourcesFIA;
     call _fnc_unregister;
-    [format [localize "STR_A3A_fn_siteUpgrades_truckNoSpawn", _siteName]] call _fnc_hint;
+    [format [localize (_strBase + "truckNoSpawn"), _siteName]] call _fnc_hint;
     false;
 };
 _veh enableSimulation false;
@@ -84,7 +114,7 @@ if (_spawnPos isEqualTo []) then {
 _veh enableSimulation true;
 
 [_veh, teamPlayer] call A3A_fnc_AIVEHinit;
-_veh setVariable ["A3A_siteUpgradeTruck", _marker, true];         // exempts it from the garbage cleaner
+_veh setVariable ["A3A_siteUpgradeTruck", _marker, true];         // exempts it from the garbage cleaner, town trucks too
 
 // Driver only, no FIAinit (the truck should not become a High Command squad)
 private _crewGroup = createGroup [teamPlayer, true];
@@ -106,17 +136,16 @@ _veh lockCargo true;
 { _veh lockTurret [_x, true] } forEach allTurrets [_veh, false];
 _driver action ["engineOn", _veh];
 
-A3A_siteUpgradeTrucks set [_marker, [_level, _price, _veh]];
-publicVariable "A3A_siteUpgradeTrucks";
+[_veh] call _fnc_register;
 
 // Map marker for everyone, moved by the loops below
-private _mapMarker = createMarker [format ["A3A_siteTruck_%1", _marker], getPos _veh];
+private _mapMarker = createMarker [format ["A3A_siteTruck_%1_%2", _marker, _townId], getPos _veh];
 _mapMarker setMarkerShape "ICON";
 _mapMarker setMarkerType "n_motor_inf";
 _mapMarker setMarkerColor colorTeamPlayer;
-_mapMarker setMarkerText format [localize "STR_A3A_fn_siteUpgrades_truckMarker", _level];
+_mapMarker setMarkerText format [localize (_strBase + "truckMarker"), _what];
 
-Info_4("Site upgrade truck %1 for level %2 of %3 spawned at %4", typeOf _veh, _level, _marker, _spawnPos);
+Info_4("Upgrade truck %1 for %2 of %3 spawned at %4", typeOf _veh, _what, _marker, _spawnPos);
 
 /////////////
 // Helpers //
@@ -201,8 +230,8 @@ if (_outcome == "") then {
         waitUntil { sleep 0.5; abs speed _veh < 1 || { time > _stopEnd } || { !alive _veh } };
         _veh engineOn false;
     };
-    [format [localize "STR_A3A_fn_siteUpgrades_truckArrived", _siteName, A3A_siteUpgradeTruckWait, _level]] call _fnc_hint;
-    Info_2("Site upgrade truck reached %1 for level %2", _marker, _level);
+    [format [localize (_strBase + "truckArrived"), _siteName, A3A_siteUpgradeTruckWait, _what]] call _fnc_hint;
+    Info_2("Upgrade truck reached %1 for %2", _marker, _what);
 
     private _left = A3A_siteUpgradeTruckWait;
     private _paused = false;
@@ -215,22 +244,22 @@ if (_outcome == "") then {
         private _enemyNear = [getPosATL _veh] call A3A_fnc_enemyNearCheck;
         if (_enemyNear isNotEqualTo _paused) then {
             _paused = _enemyNear;
-            [format [localize (["STR_A3A_fn_siteUpgrades_truckResumed", "STR_A3A_fn_siteUpgrades_truckPaused"] select _paused), _siteName, _left]] call _fnc_hint;
+            [format [localize (_strBase + (["truckResumed", "truckPaused"] select _paused)), _siteName, _left]] call _fnc_hint;
         };
         if (!_paused) then { _left = _left - 1 };
     };
 };
 
-// The site may have changed under the truck (admin, another source of levels): only the ordered next level is installed
-if (_outcome == "" && { [_marker, _level, false] call A3A_fnc_siteUpgradeRefusal != "" }) then { _outcome = "siteChanged" };
+// The site may have changed under the truck (admin, another source of levels or upgrades): only what was ordered is installed
+if (_outcome == "" && { call _fnc_refusal != "" }) then { _outcome = "siteChanged" };
 
 if (_outcome == "") then {
-    [_marker, _level] call A3A_fnc_siteLevelSet;
-    [format [localize "STR_A3A_fn_siteUpgrades_truckDone", _siteName, _level]] call _fnc_hint;
-    Info_2("Site %1 raised to level %2 by its upgrade truck", _marker, _level);
+    if (_isTown) then { [_marker, _townId] call A3A_fnc_townUpgradeSet } else { [_marker, _level] call A3A_fnc_siteLevelSet };
+    [format [localize (_strBase + "truckDone"), _siteName, _what]] call _fnc_hint;
+    Info_2("%1 got %2 from its upgrade truck", _marker, _what);
 } else {
-    [format [localize ("STR_A3A_fn_siteUpgrades_truckLost_" + _outcome), _siteName, _level]] call _fnc_hint;
-    Info_3("Site upgrade truck for level %1 of %2 lost: %3", _level, _marker, _outcome);
+    [format [localize (_strBase + "truckLost_" + _outcome), _siteName, _what]] call _fnc_hint;
+    Info_3("Upgrade truck for %1 of %2 lost: %3", _what, _marker, _outcome);
 };
 
 /////////////
