@@ -17118,7 +17118,7 @@
         <Original>Local workers: up to 3 HR per tick, shared over all resources of the map</Original>
       </Key>
       <Key ID="STR_A3A_fn_siteUpgrades_bonus_resource_5">
-        <Original>Fortified compound: +50% garrison limit, rebuilding the destroyed site is free</Original>
+        <Original>Income boost: up to 2000 € per tick, shared over all resources of the map</Original>
       </Key>
       <Key ID="STR_A3A_fn_siteUpgrades_bonus_resource_7">
         <Original>Company town: the nearest rebel town within 2 km gets +1 support per tick and loses half as much from civilian deaths</Original>
