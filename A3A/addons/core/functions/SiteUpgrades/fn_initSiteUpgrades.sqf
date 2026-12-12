@@ -52,12 +52,12 @@ A3A_siteUpgradeTruckWait = 120;            // seconds the truck unloads at the s
 // Highest level sold per type. Raised release by release, the save keeps any level up to 7
 A3A_siteUpgradeLevelCap = createHashMapFromArray [["resource", 7], ["factory", 7], ["seaport", 7]];
 
-// Level bonuses. Resources: 3 Local workers, 5 Fortified compound, 7 Company town.
+// Level bonuses. Resources: 3 Local workers, 5 Income boost, 7 Company town.
 // Seaports: 3 Smugglers, 5 Foreign volunteers, 7 Landing point. Factories: 3 Workshop, 5 and 7 more vehicles to build
 A3A_siteUpgradeResHRPool = 3;               // Local workers: this HR per tick shared over all resources of the map
 A3A_siteUpgradeSeaHR = 0.5;                 // Foreign volunteers: HR per tick per seaport
 A3A_siteUpgradeHRCap = 5;                   // Most HR per tick from site upgrades
-A3A_siteUpgradeFortifiedGarrison = 0.5;     // Fortified compound: added to the garrison limit multiplier
+A3A_siteUpgradeResMoneyPool = 2000;         // Income boost: this money per tick shared over all resources of the map
 A3A_siteUpgradeCompanyTownRange = 2000;     // Company town: the nearest rebel town within this range
 A3A_siteUpgradeSmugglerMags = 5;            // Smugglers: magazines per seaport every second tick
 A3A_siteUpgradeLandingDiscount = 0.1;       // Landing point: off rebel AI unit prices per level 7 seaport
