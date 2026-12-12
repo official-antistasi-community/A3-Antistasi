@@ -2094,11 +2094,10 @@ class A3A_MainDialog : A3A_TabbedDialog
                 };
 
                 // Admin action buttons: three rows (y = 58, 70 and 82, 10 high, 2 apart) ending at 92 like the
-                // right column. The first two rows have two columns (x = 8 and 32, 22 wide), the third one button
-                // across both columns (46 wide).
-                //   Player Management | Take Command     white
-                //   Garbage Clean     | Persistent Save  yellow (Clean all / Clean HQ swap in over this row)
-                //   Take Over Location                   yellow
+                // right column, each with two columns (x = 8 and 32, 22 wide).
+                //   Player Management  | Take Command     white
+                //   Garbage Clean      | Persistent Save  yellow (Clean all / Clean HQ swap in over this row)
+                //   Take Over Location | Cheat Menu       yellow
                 // The admin tab update sets every label as two lines of structured text with its colour,
                 // because a shortcut button neither breaks a two word label reliably nor centres it vertically
                 class PlayerManagementButton : A3A_AdminShortcutButton
@@ -2192,7 +2191,19 @@ class A3A_MainDialog : A3A_TabbedDialog
                     onButtonClick = "[""switchTab"", [""admintakeover""]] call A3A_GUI_fnc_mainDialog;";
                     x = 8 * GRID_W;
                     y = 82 * GRID_H;
-                    w = 46 * GRID_W;
+                    w = 22 * GRID_W;
+                    h = 10 * GRID_H;
+                };
+
+                // Opens the Cheat Menu subtab: set money and HR, finish factory builds and junkyard repairs
+                class AdminCheatButton : A3A_AdminShortcutButton
+                {
+                    idc = A3A_IDC_ADMINCHEATBUTTON;
+                    text = $STR_antistasi_dialogs_main_admin_cheat_button;
+                    onButtonClick = "[""switchTab"", [""admincheat""]] call A3A_GUI_fnc_mainDialog;";
+                    x = 32 * GRID_W;
+                    y = 82 * GRID_H;
+                    w = 22 * GRID_W;
                     h = 10 * GRID_H;
                 };
 
@@ -2761,6 +2772,150 @@ class A3A_MainDialog : A3A_TabbedDialog
                     y = 80 * GRID_H;
                     w = 36 * GRID_W;
                     h = 12 * GRID_H;
+                };
+            };
+        };
+
+        // Admin: cheat menu. Two amount rows (label, edit box, button) and two action rows (label, button),
+        // nothing overlaps and nothing is hidden by script
+        class AdminCheatTab : A3A_DefaultControlsGroup
+        {
+            idc = A3A_IDC_ADMINCHEATTAB;
+            show = false;
+
+            class controls
+            {
+                class AdminCheatLabel : A3A_SectionLabelRight
+                {
+                    idc = -1;
+                    text = $STR_antistasi_dialogs_main_admin_cheat_title;
+                    x = 8 * GRID_W;
+                    y = 8 * GRID_H;
+                    w = 144 * GRID_W;
+                    h = 4 * GRID_H;
+                };
+
+                class AdminCheatBackground : A3A_Background
+                {
+                    idc = -1;
+                    x = 8 * GRID_W;
+                    y = 12 * GRID_H;
+                    w = 144 * GRID_W;
+                    h = 54 * GRID_H;
+                };
+
+                class AdminCheatMoneyLabel : A3A_Text
+                {
+                    idc = -1;
+                    text = $STR_antistasi_dialogs_main_admin_cheat_money_label;
+                    sizeEx = GUI_TEXT_SIZE_MEDIUM;
+                    x = 12 * GRID_W;
+                    y = 17 * GRID_H;
+                    w = 62 * GRID_W;
+                    h = 6 * GRID_H;
+                };
+
+                class AdminCheatMoneyEdit : A3A_Edit
+                {
+                    idc = A3A_IDC_ADMINCHEATMONEYEDIT;
+                    style = ST_RIGHT;
+                    text = "0";
+                    maxChars = 7;
+                    sizeEx = GUI_TEXT_SIZE_MEDIUM;
+                    x = 76 * GRID_W;
+                    y = 17 * GRID_H;
+                    w = 26 * GRID_W;
+                    h = 6 * GRID_H;
+                };
+
+                class AdminCheatMoneyButton : A3A_Button
+                {
+                    idc = -1;
+                    text = $STR_antistasi_dialogs_main_admin_cheat_money_button;
+                    onButtonClick = "[""setMoney""] call A3A_GUI_fnc_adminCheatTab;";
+                    x = 106 * GRID_W;
+                    y = 16 * GRID_H;
+                    w = 42 * GRID_W;
+                    h = 8 * GRID_H;
+                };
+
+                class AdminCheatHrLabel : A3A_Text
+                {
+                    idc = -1;
+                    text = $STR_antistasi_dialogs_main_admin_cheat_hr_label;
+                    sizeEx = GUI_TEXT_SIZE_MEDIUM;
+                    x = 12 * GRID_W;
+                    y = 29 * GRID_H;
+                    w = 62 * GRID_W;
+                    h = 6 * GRID_H;
+                };
+
+                class AdminCheatHrEdit : A3A_Edit
+                {
+                    idc = A3A_IDC_ADMINCHEATHREDIT;
+                    style = ST_RIGHT;
+                    text = "0";
+                    maxChars = 4;
+                    sizeEx = GUI_TEXT_SIZE_MEDIUM;
+                    x = 76 * GRID_W;
+                    y = 29 * GRID_H;
+                    w = 26 * GRID_W;
+                    h = 6 * GRID_H;
+                };
+
+                class AdminCheatHrButton : A3A_Button
+                {
+                    idc = -1;
+                    text = $STR_antistasi_dialogs_main_admin_cheat_hr_button;
+                    onButtonClick = "[""setHr""] call A3A_GUI_fnc_adminCheatTab;";
+                    x = 106 * GRID_W;
+                    y = 28 * GRID_H;
+                    w = 42 * GRID_W;
+                    h = 8 * GRID_H;
+                };
+
+                class AdminCheatFactoriesLabel : A3A_Text
+                {
+                    idc = -1;
+                    text = $STR_antistasi_dialogs_main_admin_cheat_factories_label;
+                    sizeEx = GUI_TEXT_SIZE_MEDIUM;
+                    x = 12 * GRID_W;
+                    y = 41 * GRID_H;
+                    w = 90 * GRID_W;
+                    h = 6 * GRID_H;
+                };
+
+                class AdminCheatFactoriesButton : A3A_Button
+                {
+                    idc = -1;
+                    text = $STR_antistasi_dialogs_main_admin_cheat_factories_button;
+                    onButtonClick = "[""completeFactories""] call A3A_GUI_fnc_adminCheatTab;";
+                    x = 106 * GRID_W;
+                    y = 40 * GRID_H;
+                    w = 42 * GRID_W;
+                    h = 8 * GRID_H;
+                };
+
+                class AdminCheatJunkyardLabel : A3A_Text
+                {
+                    idc = -1;
+                    text = $STR_antistasi_dialogs_main_admin_cheat_junkyard_label;
+                    sizeEx = GUI_TEXT_SIZE_MEDIUM;
+                    x = 12 * GRID_W;
+                    y = 53 * GRID_H;
+                    w = 90 * GRID_W;
+                    h = 6 * GRID_H;
+                };
+
+                class AdminCheatJunkyardButton : A3A_Button
+                {
+                    idc = -1;
+                    text = $STR_antistasi_dialogs_main_admin_cheat_junkyard_button;
+                    onButtonClick = "[""repairJunkyard""] call A3A_GUI_fnc_adminCheatTab;";
+                    x = 106 * GRID_W;
+                    y = 52 * GRID_H;
+                    w = 42 * GRID_W;
+                    h = 8 * GRID_H;
                 };
             };
         };
