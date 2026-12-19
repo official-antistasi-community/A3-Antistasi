@@ -23,9 +23,9 @@ _unit spawn {
         ["speaker", speaker _this],
         ["pitch", pitch _this]
     ];
-    _newPlayer = [_group, "a3a_unit_player", getMarkerPos "respawn_guerrila", [],0, "NONE", _identity] call A3A_fnc_createUnit;
+    private _newPlayer = [_group, "a3a_unit_player", getMarkerPos "respawn_guerrila", [],0, "NONE", _identity] call A3A_fnc_createUnit;
     selectPlayer _newPlayer;
-    _tasks = _this call BIS_fnc_tasksUnit;
+    private _tasks = _this call BIS_fnc_tasksUnit;
     { [_x, false] call BIS_fnc_taskSetCurrent } forEach _tasks;
     [_this] joinSilent grpNull;
     _newPlayer joinAsSilent [_group, 1];
