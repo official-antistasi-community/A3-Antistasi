@@ -16,7 +16,7 @@ if (isMultiplayer) exitWith {_unit setVariable ["respawning",false]; _unit setDa
 
 _unit spawn {
     sleep 15;
-    _group = group _this;
+    private _group = group _this;
     private _identity = createHashMapFromArray [
         ["firstName", name _this],
         ["face", face _this], 
