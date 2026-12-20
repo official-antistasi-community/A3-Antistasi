@@ -161,6 +161,8 @@ if (currentWaypoint _group > 0) then
     detach _parachute;
     deleteVehicle _parachute;
 
+    waitUntil {sleep 1; _crate getVariable ["A3A_cargoLoaded", false]};
+
     // Crate has landed
     [_crate] call _onCrateLanding;
 } else {
@@ -172,7 +174,9 @@ if (currentWaypoint _group > 0) then
 
     sleep 1;
 
-    private _crateSpawnAt = _plane modelToWorld [random [-50, 0, 50], random [-50, 0, 50], 10];
+    private _crashedAt = getPosATL _plane;
+    private _crateSpawnAt = [_crashedAt, 40, 100, 20, 20] call A3A_fnc_findEmptyPos;
+    if (_crateSpawnAt isEqualTo []) then { _crateSpawnAt = _crashedAt vectorAdd [random 40, random 40, 10] };
 
     if (surfaceIsWater _crateSpawnAt) then {
         // Shipment lost if aircraft crashes into water
@@ -183,14 +187,13 @@ if (currentWaypoint _group > 0) then
         private _newDescription = localize "STR_A3A_fn_mission_supplydrop_shotdown_text";
         private _newTitle = localize "STR_A3A_fn_mission_conv_gunshop_title";
         [_taskId, [_newDescription, _newTitle, ""]] call BIS_fnc_taskSetDescription;
-        [_taskId, _crateSpawnAt] call BIS_fnc_taskSetDestination;
+        [_taskId, _crashedAt] call BIS_fnc_taskSetDestination;
         [_taskId, "ASSIGNED", true] call BIS_fnc_taskSetState;
 
         // Create crate
         private _crate = [_crateSpawnAt, [0, 0, 0]] call _createCrate;
 
-        // Takes time to add all items to crate. If _onCrateLanding is called too early, _fnc_cleanup will get called due to the inventory size difference
-        sleep 6;
+        waitUntil {sleep 1; _crate getVariable ["A3A_cargoLoaded", false]};
 
         [_crate] call _onCrateLanding;
     };
