@@ -78,7 +78,7 @@ _wp2 setWaypointSpeed "FULL";
 _wp2 setWaypointStatements ["true", "if !(local this) exitWith {}; deleteVehicle (vehicle this); {deleteVehicle _x} forEach thisList"];
 
 private _createCrate = {
-    params ["_spawnPosition", "_spawnVelocity"];
+    params ["_spawnPosition", "_spawnVelocity", "_crashPenalty"];
 
     private _crate = createVehicle [A3A_faction_occ get "ammobox", _spawnPosition, [], 0, "CAN_COLLIDE"];
     _crate setVelocity _spawnVelocity;
@@ -86,7 +86,7 @@ private _createCrate = {
     _crate setMass 1000;            // twice normal, just to increase fall rate and land closer to target
 
     // Add items. Might take a while, spawn to avoid fucking up the timings
-    [_crate, _gear] spawn A3A_fnc_setCargoItems;
+    [_crate, _gear, _crashPenalty] spawn A3A_fnc_setCargoItems;
 
     _crate;
 };
@@ -138,7 +138,7 @@ waitUntil {sleep 1; (currentWaypoint _group > 0) || (!alive _plane) || (!canMove
 if (currentWaypoint _group > 0) then
 {
     // drop the fucking box
-    private _crate = [_plane modelToWorld [0,-10,-10], (velocity _plane vectorMultiply 0.5)] call _createCrate;
+    private _crate = [_plane modelToWorld [0,-10,-10], (velocity _plane vectorMultiply 0.5), false] call _createCrate;
 
     sleep 3;
 
@@ -191,7 +191,7 @@ if (currentWaypoint _group > 0) then
         [_taskId, "ASSIGNED", true] call BIS_fnc_taskSetState;
 
         // Create crate
-        private _crate = [_crateSpawnAt, [0, 0, 0]] call _createCrate;
+        private _crate = [_crateSpawnAt, [0, 0, 0], true] call _createCrate;
 
         waitUntil {sleep 1; _crate getVariable ["A3A_cargoLoaded", false]};
 
