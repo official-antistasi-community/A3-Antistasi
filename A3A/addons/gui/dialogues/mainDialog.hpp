@@ -989,6 +989,20 @@ class A3A_MainDialog : A3A_TabbedDialog
                             h = 8 * GRID_H;
                         };
 
+                        // Left of FireMissionButton, above MountButton (same x as the buttons below it).
+                        // Enabled by fn_commanderTab "updateSingleGroupView" only while the squad is at the HQ
+                        class RearmButton : A3A_Button
+                        {
+                            idc = A3A_IDC_HCREARMBUTTON;
+                            text = $STR_antistasi_dialogs_main_hc_rearm;
+                            tooltip = $STR_antistasi_dialogs_main_hc_rearm_tooltip;
+                            onButtonClick = "[""groupRearmButtonClicked""] call A3A_GUI_fnc_commanderTab";
+                            x = 2 * GRID_H;
+                            y = 30 * GRID_H;
+                            w = 24 * GRID_W;
+                            h = 8 * GRID_H;
+                        };
+
                         class MountButton : A3A_Button
                         {
                             idc = -1;

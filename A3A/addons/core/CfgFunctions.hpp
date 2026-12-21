@@ -803,6 +803,9 @@ class CfgFunctions
             class customSquadUnits {};
             class dismissPlayerGroup {};
             class dismissSquad {};
+            class hcSquadRearm {};
+            class hcSquadRearmPlan {};
+            class rearmUnitApply {};
             class enemyNearCheck {};
             class equipRebel {};
             class FIAinit {};

@@ -232,6 +232,16 @@ switch (_mode) do
             _groupFastTravelButton ctrlSetTooltip (_prettyString joinString ",\n\n");
         };
 
+        // Rearm from the faction munitions reserve, only for a squad at the HQ
+        private _groupRearmButton = _display displayCtrl A3A_IDC_HCREARMBUTTON;
+        private _atHQ = (leader _group) distance2D (getMarkerPos respawnTeamPlayer) <= A3A_HQ_SERVICE_RANGE;
+        _groupRearmButton ctrlEnable _atHQ;
+        _groupRearmButton ctrlSetTooltip (if (_atHQ) then {
+            localize "STR_antistasi_dialogs_main_hc_rearm_tooltip"
+        } else {
+            format [localize "STR_antistasi_dialogs_main_hc_rearm_far_tooltip", A3A_HQ_SERVICE_RANGE]
+        });
+
         private _groupCountText = _display displayCtrl A3A_IDC_HCGROUPCOUNT;
         _groupCountText ctrlSetText format ["%1 / %2", _ableToCombat, _aliveUnits];
 
@@ -910,6 +920,42 @@ switch (_mode) do
         // TODO UI-update: might need a slight delay here, tab gets updated before squad has been completely dismissed
         // leaving it visible in the list even though it should be gone
         ["update"] call FUNC(commanderTab);
+    };
+
+    case ("groupRearmButtonClicked"):
+    {
+        // Shows the price and asks before the server spends munitions (A3A_fnc_hcSquadRearm).
+        // BIS_fnc_guiMessage waits for the answer, so this part runs scheduled
+        private _display = findDisplay A3A_IDD_MAINDIALOG;
+        private _commanderMap = _display displayCtrl A3A_IDC_COMMANDERMAP;
+        private _group = _commanderMap getVariable ["selectedGroup", grpNull];
+        if (isNull _group) exitWith {};
+        [_group, _display] spawn {
+            params ["_group", "_display"];
+            private _title = localize "STR_antistasi_dialogs_main_hc_rearm_title";
+            if ((leader _group) distance2D (getMarkerPos respawnTeamPlayer) > A3A_HQ_SERVICE_RANGE) exitWith {
+                [_title, format [localize "STR_antistasi_dialogs_main_hc_rearm_far_tooltip", A3A_HQ_SERVICE_RANGE]] call A3A_fnc_customHint;
+            };
+
+            ([_group] call A3A_fnc_hcSquadRearmPlan) params ["_infantry", "_infantryCost", "_vehicles", "_vehicleCost"];
+            private _total = ceil (_infantryCost + _vehicleCost);
+            if (_total <= 0) exitWith {
+                [_title, format [localize "STR_antistasi_dialogs_main_hc_rearm_nothing", groupId _group, A3A_HQ_SERVICE_RANGE]] call A3A_fnc_customHint;
+            };
+            private _reserve = floor (server getVariable ["ammoFIA", 0]);
+            if (_reserve <= 0) exitWith {
+                [_title, format [localize "STR_antistasi_dialogs_main_hc_rearm_empty", _total]] call A3A_fnc_customHint;
+            };
+
+            private _text = format [
+                localize "STR_antistasi_dialogs_main_hc_rearm_confirm",
+                groupId _group, count _infantry, ceil _infantryCost, count _vehicles, ceil _vehicleCost, _total, _reserve
+            ];
+            if (_reserve < _total) then { _text = _text + localize "STR_antistasi_dialogs_main_hc_rearm_confirm_short" };
+            private _confirmed = [parseText _text, _title, true, true, _display] call BIS_fnc_guiMessage;
+            if !(_confirmed) exitWith {};
+            [_group, player] remoteExec ["A3A_fnc_hcSquadRearm", 2];
+        };
     };
 
     case ("groupFastTravelButtonClicked"):

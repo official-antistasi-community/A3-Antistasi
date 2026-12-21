@@ -3102,6 +3102,38 @@
         <Russian>Количество человек в группе\nБоеспособных / Всего</Russian>
         <Czech>Počet jednotek ve skupině\nBojeschopných / celkový počet jednotek</Czech>
       </Key>
+      <Key ID="STR_antistasi_dialogs_main_hc_rearm">
+        <Original>Rearm</Original>
+        <Polish>Dozbrój</Polish>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_hc_rearm_title">
+        <Original>Rearm squad</Original>
+        <Polish>Uzupełnienie amunicji oddziału</Polish>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_hc_rearm_tooltip">
+        <Original>Rearm the squad's soldiers and vehicles from the faction munitions reserve. You are shown the price first.</Original>
+        <Polish>Uzupełnij amunicję żołnierzy i pojazdów oddziału z rezerwy amunicji frakcji. Najpierw zobaczysz cenę.</Polish>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_hc_rearm_far_tooltip">
+        <Original>The squad leader has to be within %1 m of the HQ to rearm.</Original>
+        <Polish>Dowódca oddziału musi być w odległości do %1 m od HQ, aby uzupełnić amunicję.</Polish>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_hc_rearm_confirm">
+        <Original>Are you sure you want to rearm %1 from the faction munitions reserve?&lt;br/&gt;&lt;br/&gt;Soldiers (%2): %3 munitions&lt;br/&gt;Vehicles (%4): %5 munitions&lt;br/&gt;&lt;br/&gt;Price: %6 munitions&lt;br/&gt;Reserve: %7 munitions</Original>
+        <Polish>Czy na pewno chcesz uzupełnić amunicję %1 z rezerwy amunicji frakcji?&lt;br/&gt;&lt;br/&gt;Żołnierze (%2): %3 amunicji&lt;br/&gt;Pojazdy (%4): %5 amunicji&lt;br/&gt;&lt;br/&gt;Cena: %6 amunicji&lt;br/&gt;Rezerwa: %7 amunicji</Polish>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_hc_rearm_confirm_short">
+        <Original>&lt;br/&gt;&lt;br/&gt;The reserve does not cover all of it. The squad gets what the reserve has, soldiers first.</Original>
+        <Polish>&lt;br/&gt;&lt;br/&gt;Rezerwa nie wystarczy na wszystko. Oddział dostanie tyle, ile jest w rezerwie, najpierw żołnierze.</Polish>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_hc_rearm_nothing">
+        <Original>%1 needs no ammunition. Only soldiers and vehicles within %2 m of the HQ are rearmed.</Original>
+        <Polish>%1 nie potrzebuje amunicji. Uzupełniani są tylko żołnierze i pojazdy w odległości do %2 m od HQ.</Polish>
+      </Key>
+      <Key ID="STR_antistasi_dialogs_main_hc_rearm_empty">
+        <Original>The faction munitions reserve is empty. A full rearm would cost %1 munitions.</Original>
+        <Polish>Rezerwa amunicji frakcji jest pusta. Pełne uzupełnienie kosztowałoby %1 amunicji.</Polish>
+      </Key>
       <Key ID="STR_antistasi_dialogs_main_hc_vehicle">
         <Original>Vehicle</Original>
         <German>Fahrzeuge</German>

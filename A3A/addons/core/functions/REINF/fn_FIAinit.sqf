@@ -37,6 +37,11 @@ _unit setUnitTrait ["audibleCoef",0.8];
 if !(_typeX isEqualTo FactionGet(reb,"unitUnarmed")) then {
 	[_unit, [0,1] select (leader _unit != player)] call A3A_fnc_equipRebel;
 };
+// Rounds per magazine type the soldier starts with. The Rearm button of the High Command squad view fills him
+// back up to this (A3A_fnc_hcSquadRearmPlan)
+private _startAmmo = createHashMap;
+{ _startAmmo set [_x # 0, (_startAmmo getOrDefault [_x # 0, 0]) + (_x # 1)] } forEach magazinesAmmoFull _unit;
+_unit setVariable ["A3A_rearmLoadout", _startAmmo, true];
 _unit selectWeapon (primaryWeapon _unit);
 
 if (player == leader _unit) then {
