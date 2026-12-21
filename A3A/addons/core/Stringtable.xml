@@ -17113,6 +17113,22 @@
         <Original>The munitions reserve did not cover a full load.</Original>
         <Polish>Rezerwa amunicji nie wystarczyła na pełny zapas.</Polish>
       </Key>
+      <Key ID="STR_A3A_fn_hcSquadRearm_title">
+        <Original>Rearm squad</Original>
+        <Polish>Uzupełnienie amunicji oddziału</Polish>
+      </Key>
+      <Key ID="STR_A3A_fn_hcSquadRearm_infantry">
+        <Original>Soldiers rearmed for %1 munitions from the faction reserve.</Original>
+        <Polish>Żołnierze uzupełnili amunicję za %1 amunicji z rezerwy frakcji.</Polish>
+      </Key>
+      <Key ID="STR_A3A_fn_hcSquadRearm_vehicles">
+        <Original>Vehicles rearmed for %1 munitions from the faction reserve.</Original>
+        <Polish>Pojazdy uzbrojono za %1 amunicji z rezerwy frakcji.</Polish>
+      </Key>
+      <Key ID="STR_A3A_fn_hcSquadRearm_nothing">
+        <Original>The squad needed no ammunition.</Original>
+        <Polish>Oddział nie potrzebował amunicji.</Polish>
+      </Key>
       <Key ID="STR_A3A_fn_resourceProduction_title">
         <Original>Resource production</Original>
       </Key>
