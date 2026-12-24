@@ -33,7 +33,16 @@ private _cfg = configFile >> "CfgVehicles";
     _catsRequiringUpdate pushBackUnique _cat;
     if (_cat < 0) then {Info_1("Unsoported category: %1", str _x); continue};
     private _vehUID = [] call HR_GRG_fnc_genVehUID;
-    (HR_GRG_Vehicles#_cat) set [_vehUID, [cfgDispName(_x), _x, _lockUID, "", [[1,-1,nil],[0,[[],[]],-1],[]], "", [false, false]]];
+
+    private _fuelState = [1, 0, nil];
+    private _maxFuelCargo = getNumber (_cfg >> _x >> "transportFuel");
+    private _maxAceFuelCargo = getNumber (_cfg >> _x >> "ace_refuel_fuelCargo");
+    if (_maxFuelCargo > 0 || _maxAceFuelCargo > 0) then {
+        _fuelState set [1, 1];
+        _fuelState set [2, _maxAceFuelCargo];
+    };
+
+    (HR_GRG_Vehicles#_cat) set [_vehUID, [cfgDispName(_x), _x, _lockUID, "", [_fuelState,[0,[[],[]],-1],[]], "", [false, false]]];
 
     private _source = [
         [_x] call HR_GRG_fnc_isAmmoSource

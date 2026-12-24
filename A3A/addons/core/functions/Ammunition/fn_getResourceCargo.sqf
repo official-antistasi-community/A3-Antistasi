@@ -19,13 +19,13 @@ private _isSource = switch (_search) do {
         false
     };
     case "repair": {
-        if (getNumber (_vehCfg/"transportFuel") > 0) exitWith {true};
-        if (getNumber (_vehCfg/"ace_refuel_fuelCargo") > 0) exitWith {true};
+        if (getNumber (_vehCfg/"transportRepair") > 0) exitWith {true};
+        if (getNumber (_vehCfg/"ace_repair_canRepair") > 0) exitWith {true};
         false
     };
     case "refuel": {
-        if (getNumber (_vehCfg/"transportRepair") > 0) exitWith {true};
-        if (getNumber (_vehCfg/"ace_repair_canRepair") > 0) exitWith {true};
+        if (getNumber (_vehCfg/"transportFuel") > 0) exitWith {true};
+        if (getNumber (_vehCfg/"ace_refuel_fuelCargo") > 0) exitWith {true};
         false;
     };
 };
