@@ -39,6 +39,18 @@ private _layer = ["A3A_infoCenter"] call BIS_fnc_rscLayer;
 private _titleStr = localize "STR_A3A_fn_undercover_title";
 ([] call A3A_fnc_canGoUndercover) params ["_canUndercover", "_reasonNotEnum", "_shortReasonNot", "_longReasonNot"];
 
+private _setVehicleReported = {
+    params ["_veh"];
+
+    _veh setVariable ["A3A_reported", true, true];
+
+    private _undercoverRammingHandle = _veh getVariable "undercoverRammingHandle";
+    if (isNil "_undercoverRammingHandle") exitWith {};
+
+    _veh removeEventHandler ["EpeContactStart", _undercoverRammingHandle];
+    _veh setVariable ["undercoverRammingHandle", nil];
+};
+
 if(!_canUndercover) exitWith
 {
     [localize "STR_A3A_fn_undercover_title", _longReasonNot] call A3A_fnc_customHint;
@@ -46,7 +58,7 @@ if(!_canUndercover) exitWith
     {
         if !(isNull (objectParent player)) then
         {
-            (objectParent player) setVariable ["A3A_reported", true, true];
+            [objectParent player] call _setVehicleReported;
             {
                 if ((isPlayer _x) && (captive _x)) then
                 {
@@ -224,9 +236,9 @@ switch (_reason) do
     case "Reported":
     {
         [_titleStr, localize "STR_A3A_fn_undercover_goUn_reported"] call A3A_fnc_customHint;
-        if (vehicle player != player) then
+        if !(isNull objectParent player) then
         {
-            (objectParent player) setVariable ["A3A_reported", true, true];
+            [objectParent player] call _setVehicleReported;
         }
         else
         {
@@ -252,12 +264,12 @@ switch (_reason) do
     case "SpotBombTruck":
     {
         [_titleStr, localize "STR_A3A_fn_undercover_goUn_no_explo"] call A3A_fnc_customHint;
-        (objectParent player) setVariable ["A3A_reported", true, true];
+        [objectParent player] call _setVehicleReported;
     };
     case "Highway":
     {
         [_titleStr, localize "STR_A3A_fn_undercover_goUn_no_distance"] call A3A_fnc_customHint;
-        (objectParent player) setVariable ["A3A_reported", true, true];
+        [objectParent player] call _setVehicleReported;
     };
     case "clothes":
     {
@@ -292,7 +304,7 @@ switch (_reason) do
 
         if !(isNull objectParent player) then
         {
-            (objectParent player) setVariable ["A3A_reported", true, true];
+            [objectParent player] call _setVehicleReported;
         }
         else
         {
@@ -304,7 +316,7 @@ switch (_reason) do
         private _veh = objectParent player;
         private _detectedBy = _veh getVariable "NoFlyZoneDetected";
         [_titleStr, format [localize "STR_A3A_fn_undercover_goUn_detect_airspace", [_detectedBy] call A3A_fnc_localizar]] call A3A_fnc_customHint;
-        _veh setVariable ["A3A_reported", true, true];
+        [_veh] call _setVehicleReported;
         _veh setVariable ["NoFlyZoneDetected", nil, true];
     };
     default
