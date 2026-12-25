@@ -5,7 +5,7 @@ if ((isPlayer _unit) or (player != leader group player)) exitWith {};
 if !([_unit] call A3A_fnc_canFight) exitWith {};
 //_helping = _unit getVariable "helping";
 if (_unit getVariable ["helping",false]) exitWith {_unit groupChat localize "STR_A3A_fn_ai_autoLoot_noHelping"};
-_rearming = _unit getVariable ["rearming", false];
+private _rearming = _unit getVariable ["rearming", false];
 if (_rearming) exitWith {_unit groupChat localize "STR_A3A_fn_ai_autoLoot_noDoing"; _unit setVariable ["rearming",false]};
 if (_unit == gunner _truckX) exitWith {_unit groupChat localize "STR_A3A_fn_ai_autoLoot_noStatic"};
 if (!canMove _truckX) exitWith {_unit groupChat localize "STR_A3A_fn_ai_autoLoot_noRepairs"};
