@@ -21,6 +21,26 @@ player addEventHandler ["GetInMan", {
     if (!_exit) then {
         if ((typeOf _veh) in undercoverVehicles) then {
             if !(_veh getVariable ["A3A_reported", false]) then {
+                if !(isNil {_veh getVariable "undercoverRammingHandle"}) exitWith {};
+
+                private _handle = _veh addEventHandler ["EpeContactStart", { 
+                    if !(alive _hitObject) exitWith {};
+
+                    private _veh = _this select 0;
+                    if ((speed _veh) < 10) exitWith {};
+
+                    private _hitObject = _this select 1;
+                    private _sideOfHit = _hitObject getVariable ["ownerSide", side _hitObject];
+                    if ((_sideOfHit isNotEqualTo Invaders) && (_sideOfHit isNotEqualTo Occupants)) exitWith {};
+
+                    if !(_hitObject isKindOf "LandVehicle") exitWith {};
+
+                    _veh setVariable ["A3A_reported", true, true];
+                    _veh removeEventHandler [_thisEvent, _thisEventHandler];
+                    _veh setVariable ["undercoverRammingHandle", nil];
+                }];
+                _veh setVariable ["undercoverRammingHandle", _handle];
+
                 [] spawn A3A_fnc_goUndercover;
             };
         };
