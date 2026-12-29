@@ -414,7 +414,7 @@ SA_Pickup_Tow_Ropes = {
 		private ["_attachedObj","_helper"];
 		{
 			// When helper is deleted, check for adding to HQ garrison
-			private _cargo = _x getVariable "SA_Cargo";
+			private _cargo = _x getVariable ["SA_Cargo",objNull];
 			if (alive _cargo) then { [_cargo] remoteExec ["A3A_fnc_rebelVehPlacedWorker", 2] };
 
 			_attachedObj = _x;
