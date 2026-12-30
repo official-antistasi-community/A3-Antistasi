@@ -25,7 +25,6 @@
 
     License: APL-ND
 */
-#pragma hemtt ignore_variables ["HR_GRG_keyHint"]
 #include "defines.inc"
 #include "\a3\ui_f\hpp\definedikcodes.inc"
 params [
@@ -61,6 +60,7 @@ HR_GRG_callBackFeedback = "";
 HR_GRG_EH_EF = -1;
 HR_GRG_EH_keyDown = -1;
 HR_GRG_EH_KeyUp = -1;
+HR_GRG_keyHint = scriptNull;
 
 //define private use function
 HR_GRG_cleanUp = {
@@ -68,7 +68,7 @@ HR_GRG_cleanUp = {
     removeMissionEventHandler ["EachFrame", HR_GRG_EH_EF];
     findDisplay 46 displayRemoveEventHandler ["KeyDown", HR_GRG_EH_keyDown];
     findDisplay 46 displayRemoveEventHandler ["KeyUp", HR_GRG_EH_keyUp];
-    terminate HR_GRG_keyHint;
+    if (!isNil "HR_GRG_keyHint" && {!isNull HR_GRG_keyHint}) then { terminate HR_GRG_keyHint };
 
     //remove display vehicle
     { detach _x; deleteVehicle _x } forEach (attachedObjects HR_GRG_dispVehicle);
