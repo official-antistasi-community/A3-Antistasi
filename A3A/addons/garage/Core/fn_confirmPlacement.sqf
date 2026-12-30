@@ -68,7 +68,7 @@ HR_GRG_cleanUp = {
     removeMissionEventHandler ["EachFrame", HR_GRG_EH_EF];
     findDisplay 46 displayRemoveEventHandler ["KeyDown", HR_GRG_EH_keyDown];
     findDisplay 46 displayRemoveEventHandler ["KeyUp", HR_GRG_EH_keyUp];
-    if (!isNil "HR_GRG_keyHint" && {!isNull HR_GRG_keyHint}) then { terminate HR_GRG_keyHint };
+    terminate HR_GRG_keyHint;
 
     //remove display vehicle
     { detach _x; deleteVehicle _x } forEach (attachedObjects HR_GRG_dispVehicle);
