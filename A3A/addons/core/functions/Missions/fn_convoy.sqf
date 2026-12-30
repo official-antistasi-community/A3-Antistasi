@@ -262,7 +262,7 @@ if (tolower _convoyType in ["ammunition", "gunshop"]) then
     [_crate] call A3A_Logistics_fnc_addLoadAction;
 
     if (_convoyType == "Ammunition") exitWith { [_crate] spawn A3A_fnc_fillLootCrate };
-    [_crate, _gunshopItems] call A3A_fnc_setCargoItems;
+    [_crate, _gunshopItems, false] call A3A_fnc_setCargoItems;
 };
 
 // Initial escort vehicles, 0-1 for SP, 1-2 for 10+
