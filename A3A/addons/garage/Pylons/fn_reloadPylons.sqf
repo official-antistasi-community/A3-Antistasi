@@ -76,7 +76,7 @@ HR_GRG_DefaultPylons = [];
     _presetComboCtrl lbSetData [_index, str _attachement];
 
     //get all mags used by default presets
-    _loadoutMags = _attachement apply { getText (configFile >> "CfgMagazines" >> _x >> "pylonWeapon") };
+    private _loadoutMags = _attachement apply { getText (configFile >> "CfgMagazines" >> _x >> "pylonWeapon") };
     {HR_GRG_DefaultPylons pushBackUnique _x} forEach _loadoutMags;
 
 } forEach (configProperties [(_pylonsCfg >> "Presets")]);

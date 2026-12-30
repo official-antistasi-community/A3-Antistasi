@@ -32,7 +32,7 @@ private _cat = HR_GRG_Vehicles#_catIndex;
 private _veh = _cat get _vehUID;
 private _lock = _veh#2;
 private _owner = _veh#5;
-_success = call {
+private _success = call {
     if ( _lock isEqualTo "" ) exitWith { true };
     if ( _lock isEqualTo _UID) exitWith { _UID = ""; true };
     if (_player call HR_GRG_canOverrideLock) exitWith { _UID = ""; Info_5("Commander unlock | Vehicle ID: %1 | Owner: %2 [%3] | Commander: %4 [%5]",_vehUID,_owner,_lock,name _player,_UID); true };

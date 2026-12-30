@@ -366,7 +366,7 @@ HR_GRG_EH_EF = addMissionEventHandler ["EachFrame", {
         //player in vehicle
         HR_GRG_dispSquare params ["_adjustment", "_square", "_diameter"];
         _square params ["_a","_b"];
-        _nearObjects = HR_GRG_dispVehicle nearObjects ["CAManBase", _diameter];
+        private _nearObjects = HR_GRG_dispVehicle nearObjects ["CAManBase", _diameter];
         private _inArea = _nearObjects inAreaArray [HR_GRG_dispVehicle modelToWorldVisual _adjustment, _a, _b, HR_GRG_dir, true];
         if (_inArea isNotEqualTo []) exitWith { true call _hide; HR_GRG_validPlacement = 2 };
 

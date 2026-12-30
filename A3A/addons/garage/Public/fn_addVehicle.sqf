@@ -104,8 +104,8 @@ if ((_vehicle getVariable ["SA_Tow_Ropes",objNull]) isNotEqualTo objNull) exitWi
     //crewed
 private _isUAV = unitIsUAV _vehicle;
 private _exit = false;
-if ( ( {alive _x} count (crew _vehicle) ) > 0) then { _exit = true };
-{ if ( ( {alive _x} count (crew _x) ) > 0) exitWith {_exit = true} } forEach attachedObjects _vehicle;
+if ((crew _vehicle) findIf {alive _x} isNotEqualTo -1) then { _exit = true };
+{ if ((crew _x) findIf {alive _x} isNotEqualTo -1) exitWith {_exit = true} } forEach attachedObjects _vehicle;
 if (_exit && (!_isUAV)) exitWith { ["STR_HR_GRG_Feedback_addVehicle_Crewed"] remoteExec ["HR_GRG_fnc_Hint", _client]; false };
 if (_isUAV && (crew _vehicle isNotEqualTo [] && {side _vehicle isNotEqualTo side _player})) exitWith {  ["STR_HR_GRG_Feedback_addVehicle_HostileUAV"] remoteExec ["HR_GRG_fnc_Hint", _client]; false };
 

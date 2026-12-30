@@ -35,12 +35,12 @@ for "_i" from 1 to lbSize _presetCtrl -1 do {
 
 private _equiped = [];
 { _equiped pushBack (_x#1) } forEach HR_GRG_Pylons;
-if ( ( { (_x isNotEqualTo "") } count _equiped ) isEqualTo 0 ) then { _equiped = [] };
+if (_equiped findIf {_x isNotEqualTo ""} isEqualTo -1) then { _equiped = [] };
 
 //if we are updating from new pylons
 if (_blockPylonChange) exitWith {
     Trace("Pylon change blocked, only preset control updated");
-    _selIndex = _loudouts findIf { _x isEqualTo _equiped};
+    private _selIndex = _loudouts findIf { _x isEqualTo _equiped};
     _presetCtrl lbSetCurSel _selIndex;
 };
 

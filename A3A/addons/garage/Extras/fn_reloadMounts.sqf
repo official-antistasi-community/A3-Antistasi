@@ -57,7 +57,7 @@ private _usedCapacity = 0;
     [_static, _staticData#4] call HR_GRG_fnc_setState;
     _static enableSimulation false;
     _static allowDamage false;
-    _loadInfo = [HR_GRG_previewVeh, _static] call A3A_Logistics_fnc_canLoad;
+    private _loadInfo = [HR_GRG_previewVeh, _static] call A3A_Logistics_fnc_canLoad;
     if (_loadInfo isEqualType 0) exitWith {};
     (_loadInfo + [true]) call A3A_Logistics_fnc_load;
 

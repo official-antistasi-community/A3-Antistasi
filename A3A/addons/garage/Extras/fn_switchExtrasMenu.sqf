@@ -49,5 +49,5 @@ private _text = switch _index do {
     case 3: {localize "STR_HR_GRG_Generic_Pylons"};
     default {""};
 };
-_textCtrl = _disp displayCtrl HR_GRG_IDC_ExtrasText;
+private _textCtrl = _disp displayCtrl HR_GRG_IDC_ExtrasText;
 _textCtrl ctrlSetStructuredText text _text;

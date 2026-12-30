@@ -34,7 +34,7 @@ if (_removeMounts) then {_localVehicleList deleteAt HR_GRG_STATICINDEX;};
     private _catIndex = _forEachIndex;
     private _hashMap = _x;
     {
-        _veh = _hashMap get _x;
+        private _veh = _hashMap get _x;
         if ((_veh#3) isEqualTo _UID) then {_toRemove pushBack [_catIndex, _x, _veh]};
     } forEach keys _x;
 } forEach _localVehicleList;

@@ -35,7 +35,7 @@ private _disp = findDisplay HR_GRG_IDD_Garage;
 
 //refresh new category
 private _disp = findDisplay HR_GRG_IDD_Garage;
-_newCtrl = _disp displayCtrl (HR_GRG_IDC_CatUndercoverCar + _index);
+private _newCtrl = _disp displayCtrl (HR_GRG_IDC_CatUndercoverCar + _index);
 [_newCtrl, _index] call HR_GRG_fnc_reloadCategory;
 
 //activate new category
@@ -56,7 +56,7 @@ private _text = switch _index do {
     case 7: {localize "STR_HR_GRG_Generic_Static"};
     default {""};
 };
-_textCtrl = _disp displayCtrl HR_GRG_IDC_CatText;
+private _textCtrl = _disp displayCtrl HR_GRG_IDC_CatText;
 _textCtrl ctrlSetStructuredText text _text;
 
 [true] spawn HR_GRG_fnc_toggleConfirmBttn;

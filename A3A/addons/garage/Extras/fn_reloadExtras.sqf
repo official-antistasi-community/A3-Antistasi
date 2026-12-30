@@ -94,21 +94,21 @@ private _badInit = HR_GRG_curTexture isEqualTo [];
             _ctrlExtraTexture lbSetPicture [_index,checkboxTextures select ((HR_GRG_curTexture#0) isEqualTo _cfgName)];
         };
     };
-} forEach (configProperties [(configFile >> "CfgVehicles" >> _class >> "textureSources"),"isclass _x",true]);
+} forEach (configProperties [(configFile >> "CfgVehicles" >> _class >> "textureSources"),"isClass _x",true]);
 lbSort _ctrlExtraTexture;
 
 //animations
 {
-    _configName = configName _x;
-    _displayName = getText (_x >> "displayName");
+    private _configName = configName _x;
+    private _displayName = getText (_x >> "displayName");
     if (_displayName != "") then {
-        _textures = getArray (_x >> "textures");
-        _index = _ctrlExtraAnim lbAdd _displayName;
+        private _textures = getArray (_x >> "textures");
+        private _index = _ctrlExtraAnim lbAdd _displayName;
         _ctrlExtraAnim lbSetData [_index,_configName];
         private _phase = ceil (HR_GRG_PreviewVeh animationPhase _configName);
         _ctrlExtraAnim lbSetPicture [_index,checkboxTextures#_phase];
     };
-} forEach (configProperties [(configFile >> "CfgVehicles" >> _class >> "animationSources"),"isclass _x",true]);
+} forEach (configProperties [(configFile >> "CfgVehicles" >> _class >> "animationSources"),"isClass _x",true]);
 lbSort _ctrlExtraAnim;
 
 HR_GRG_curAnims = _customisation#1;
@@ -249,7 +249,7 @@ private _gunner = [];
 private _commander = [];
 private _cargo = [];
 {
-    _return = call {
+    private _return = call {
         if ((_x#2) > -1) exitWith {0};
         if ((_x#1) isEqualTo "driver") exitWith {1};
         if ((_x#1) isEqualTo "commander") exitWith {2};
@@ -294,10 +294,9 @@ private _cargoInfo = composeText [
 
 //general
 private _topSpeed = cfgMaxSpeed(_class);
-private _horsePower = cfgEnginePower(_class);
 private _mass = HR_GRG_previewVeh getVariable ["default_mass", getMass HR_GRG_previewVeh];
 { _mass = _mass + getMass _x } forEach attachedObjects HR_GRG_previewVeh; //the only thing attached is mounts
-_generalInfo = composeText [
+private _generalInfo = composeText [
     image SpeedIcon," ", localize "STR_HR_GRG_InfoPanel_Speed"," ", str _topSpeed, lineBreak
     ,image MassIcon," ",localize "STR_HR_GRG_InfoPanel_Mass"," ", str _mass
 ];
