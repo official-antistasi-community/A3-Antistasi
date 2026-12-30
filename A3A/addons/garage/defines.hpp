@@ -56,10 +56,6 @@
 #define ST_DOWN           0x04
 #define ST_UP             0x08
 #define ST_VCENTER        0x0C
-#define ST_GROUP_BOX       96
-#define ST_GROUP_BOX2      112
-#define ST_ROUNDED_CORNER  ST_GROUP_BOX + ST_CENTER
-#define ST_ROUNDED_CORNER2 ST_GROUP_BOX2 + ST_CENTER
 
 #define ST_TYPE           0xF0
 #define ST_SINGLE         0x00
@@ -68,6 +64,8 @@
 #define ST_PICTURE        0x30
 #define ST_FRAME          0x40
 #define ST_BACKGROUND     0x50
+#define ST_GROUP_BOX      0x60
+#define ST_GROUP_BOX2     0x70
 #define ST_HUD_BACKGROUND 0x80
 #define ST_TILE_PICTURE   0x90
 #define ST_WITH_RECT      0xA0
@@ -77,7 +75,9 @@
 #define ST_NO_RECT        0x200
 #define ST_KEEP_ASPECT_RATIO  0x800
 
-#define ST_TITLE          ST_TITLE_BAR + ST_CENTER
+#define ST_TITLE           ST_TITLE_BAR + ST_CENTER
+#define ST_ROUNDED_CORNER  ST_GROUP_BOX + ST_CENTER
+#define ST_ROUNDED_CORNER2 ST_GROUP_BOX2 + ST_CENTER
 
 // Slider styles
 #define SL_DIR            0x400
