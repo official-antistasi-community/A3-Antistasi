@@ -11,7 +11,7 @@ Arguments:
 */
 
 params ["_vehicle", "_items", "_penalty"];
-_vehicle setVariable ["A3A_cargoLoaded", false, true];
+_vehicle setVariable ["cargoLoaded", false];
 
 clearMagazineCargoGlobal _vehicle;
 clearWeaponCargoGlobal _vehicle;
@@ -36,4 +36,4 @@ if (load _vehicle > 1) then {
     [_vehicle, _reqMaxLoad] remoteExec ["setMaxLoad", 2];
 };
 
-_vehicle setVariable ["A3A_cargoLoaded", true, true];
+_vehicle setVariable ["cargoLoaded", true];

@@ -85,8 +85,7 @@ private _createCrate = {
     _crate allowDamage false;
     _crate setMass 1000;            // twice normal, just to increase fall rate and land closer to target
 
-    // Add items. Might take a while, spawn to avoid fucking up the timings
-    [_crate, _gear, _crashPenalty] spawn A3A_fnc_setCargoItems;
+    [_crate, _gear, _crashPenalty] call A3A_fnc_setCargoItems;
 
     _crate;
 };
@@ -161,7 +160,7 @@ if (currentWaypoint _group > 0) then
     detach _parachute;
     deleteVehicle _parachute;
 
-    waitUntil {sleep 1; _crate getVariable ["A3A_cargoLoaded", false]};
+    waitUntil {sleep 1; _crate getVariable ["cargoLoaded", false]};
 
     // Crate has landed
     [_crate] call _onCrateLanding;
@@ -175,7 +174,7 @@ if (currentWaypoint _group > 0) then
     sleep 1;
 
     private _crashedAt = getPosATL _plane;
-    private _crateSpawnAt = [_crashedAt, 40, 100, 20, 20] call A3A_fnc_findEmptyPos;
+    private _crateSpawnAt = [_crashedAt, 40, 100, 1.5, 20] call A3A_fnc_findEmptyPos;
     if (_crateSpawnAt isEqualTo []) then { _crateSpawnAt = _crashedAt vectorAdd [random 40, random 40, 10] };
 
     if (surfaceIsWater _crateSpawnAt) then {
@@ -193,7 +192,7 @@ if (currentWaypoint _group > 0) then
         // Create crate
         private _crate = [_crateSpawnAt, [0, 0, 0], true] call _createCrate;
 
-        waitUntil {sleep 1; _crate getVariable ["A3A_cargoLoaded", false]};
+        waitUntil {sleep 1; _crate getVariable ["cargoLoaded", false]};
 
         [_crate] call _onCrateLanding;
     };
