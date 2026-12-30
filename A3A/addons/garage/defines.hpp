@@ -56,10 +56,6 @@
 #define ST_DOWN           0x04
 #define ST_UP             0x08
 #define ST_VCENTER        0x0C
-#define ST_GROUP_BOX       96
-#define ST_GROUP_BOX2      112
-#define ST_ROUNDED_CORNER  ST_GROUP_BOX + ST_CENTER
-#define ST_ROUNDED_CORNER2 ST_GROUP_BOX2 + ST_CENTER
 
 #define ST_TYPE           0xF0
 #define ST_SINGLE         0x00
@@ -79,7 +75,9 @@
 #define ST_NO_RECT        0x200
 #define ST_KEEP_ASPECT_RATIO  0x800
 
-#define ST_TITLE          ST_TITLE_BAR + ST_CENTER
+#define ST_TITLE           ST_TITLE_BAR + ST_CENTER
+#define ST_ROUNDED_CORNER  ST_GROUP_BOX + ST_CENTER
+#define ST_ROUNDED_CORNER2 ST_GROUP_BOX2 + ST_CENTER
 
 // Slider styles
 #define SL_DIR            0x400
@@ -157,7 +155,7 @@ class HR_GRG_RscStructuredText
         color = "#FFFFFF";
         align = "left";
         valign = "middle";
-        shadow = false;
+        shadow = 0;
         shadowColor = "#F5F5F5";
         size = "1";
     };
@@ -220,7 +218,6 @@ class HR_GRG_RscButton
     onMouseEnter = "(_this select 0) ctrlSetTextColor [0.85,0.85,0.55,1]";
     onMouseExit = "(_this select 0) ctrlSetTextColor [1,1,1,1]";
 };
-class ctrlButtonPictureKeepAspect;
 
 class HR_GRG_RscFrame
 {
@@ -399,7 +396,7 @@ class HR_GRG_RscCombo
     colorSelectBackground[] = {0.53,0.53,0.53,0.75};
     arrowEmpty = "\A3\ui_f\data\GUI\RscCommon\RscCombo\arrow_combo_ca.paa";
     arrowFull = "\A3\ui_f\data\GUI\RscCommon\RscCombo\arrow_combo_active_ca.paa";
-    wholeHeight = 0.45 * safeZoneH;
+    wholeHeight = QUOTE(0.45 * safeZoneH);
     colorActive[] = {1,0,0,1};
 };
 class HR_GRG_RscComboBlckBG : HR_GRG_RscCombo

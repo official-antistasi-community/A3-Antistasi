@@ -111,7 +111,7 @@ if (_pylonsDisabled isNotEqualTo "") then {
 
 //hide all extras menus and info panel
 {
-    _ctrl = _disp displayCtrl _x;
+    private _ctrl = _disp displayCtrl _x;
     _ctrl ctrlEnable false;
     _ctrl ctrlShow false;
 } forEach [HR_GRG_IDC_ExtraMounts,HR_GRG_IDC_ExtraTexture,HR_GRG_IDC_ExtraAnim,HR_GRG_IDC_ExtraPylonsContainer];
@@ -126,8 +126,8 @@ HR_GRG_EachFrame = addMissionEventHandler ["EachFrame", {
 }];
 
 //keyBind hints
-_keyBindCtrl = _disp displayCtrl HR_GRG_IDC_KeyBindHint;
-_keyBindText = composeText [
+private _keyBindCtrl = _disp displayCtrl HR_GRG_IDC_KeyBindHint;
+private _keyBindText = composeText [
     image cameraIcon,"",localize "STR_HR_GRG_Feedback_Cam_Controls", lineBreak
     ,"    ",image moveIcon,"",localize "STR_HR_GRG_Feedback_Cam_Rotate",lineBreak
     ,"    ",image zoomIcon,"",localize "STR_HR_GRG_Feedback_Cam_Zoom"

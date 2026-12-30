@@ -41,7 +41,7 @@ params [
 if (!isClass (configFile >> "CfgVehicles" >> _class)) exitWith {HR_GRG_placing = false};
 if (isNil "HR_GRG_curTexture") then {HR_GRG_curTexture = []};
 if (isNil "HR_GRG_curAnims") then {HR_GRG_curAnims = []};
-if (!isNil "HR_GRG_placing" && {HR_GRG_placing}) exitWith {Error_1("already placing, params: %1", _this)};
+if (!isNil "HR_GRG_placing" && {HR_GRG_placing}) exitWith {Error_1("already placing, params: %1",_this)};
 HR_GRG_placing = true;
 
 //define global variables
@@ -60,6 +60,7 @@ HR_GRG_callBackFeedback = "";
 HR_GRG_EH_EF = -1;
 HR_GRG_EH_keyDown = -1;
 HR_GRG_EH_KeyUp = -1;
+HR_GRG_keyHint = scriptNull;
 
 //define private use function
 HR_GRG_cleanUp = {
@@ -296,7 +297,7 @@ HR_GRG_EH_keyDown = findDisplay 46 displayAddEventHandler ["KeyDown", {
         } forEach HR_GRG_CP_mounts;
 
         //set pylons loudout
-        if !(HR_GRG_CP_pylons isEqualTo []) then {
+        if (HR_GRG_CP_pylons isNotEqualTo []) then {
             {
                 _x params ["_pylonIndex", "_mag", "_forced", "_turret"];
                 _veh setPylonLoadout [_pylonIndex, _mag, _forced, _turret]
@@ -365,9 +366,9 @@ HR_GRG_EH_EF = addMissionEventHandler ["EachFrame", {
         //player in vehicle
         HR_GRG_dispSquare params ["_adjustment", "_square", "_diameter"];
         _square params ["_a","_b"];
-        _nearObjects = HR_GRG_dispVehicle nearObjects ["CAManBase", _diameter];
+        private _nearObjects = HR_GRG_dispVehicle nearObjects ["CAManBase", _diameter];
         private _inArea = _nearObjects inAreaArray [HR_GRG_dispVehicle modelToWorldVisual _adjustment, _a, _b, HR_GRG_dir, true];
-        if !(_inArea isEqualTo []) exitWith { true call _hide; HR_GRG_validPlacement = 2 };
+        if (_inArea isNotEqualTo []) exitWith { true call _hide; HR_GRG_validPlacement = 2 };
 
         HR_GRG_validPlacement = 0;
         false call _hide;
